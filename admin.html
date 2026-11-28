@@ -3,108 +3,355 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#111418" />
+  <meta name="theme-color" content="#ffffff" />
   <title>Admin Control Panel | Nirala Engineers</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* Dedicated Admin Dashboard Styles */
     :root {
-      --admin-bg: #0b0d10;
-      --admin-card-bg: #14181d;
-      --admin-card-hover: #1a2027;
-      --admin-border: rgba(216, 179, 93, 0.2);
-      --admin-gold: #d8b35d;
-      --admin-gold-hover: #e5c374;
-      --admin-text: #e1e7ec;
-      --admin-muted: #8b949e;
-      --admin-success: #2ea043;
-      --admin-danger: #f85149;
+      --bg-canvas: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #b7831d;
+      --accent-hover: #9a6c14;
+      --accent-soft: #fef9ec;
+      --accent-border: #f0d799;
+      --navy: #1e293b;
+      --navy-hover: #0f172a;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #bbf7d0;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --warning-border: #fde68a;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --danger-border: #fecaca;
+      --sidebar-w: 268px;
+      --topbar-h: 72px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.16);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: light;
+      scroll-behavior: smooth;
     }
 
     body.admin-body {
-      background: var(--admin-bg);
-      color: var(--admin-text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      min-height: 100vh;
       margin: 0;
-      padding-top: 80px;
+      padding: 0;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .admin-header {
-      background: rgba(17, 20, 24, 0.95);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--admin-border);
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-canvas);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* App Shell Layout */
+    .admin-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .admin-sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
       position: fixed;
       top: 0;
       left: 0;
-      right: 0;
-      height: 70px;
+      bottom: 0;
       z-index: 1000;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .admin-header-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-    }
-
-    .admin-brand {
+    .sidebar-brand {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       gap: 12px;
-      text-decoration: none;
-      color: #fff;
+      min-height: var(--topbar-h);
     }
 
-    .admin-brand img {
+    .sidebar-brand img {
       width: 40px;
       height: 40px;
       object-fit: contain;
-      border-radius: 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      flex-shrink: 0;
     }
 
-    .admin-brand-title {
-      font-size: 1.05rem;
+    .sidebar-brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .sidebar-brand-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .sidebar-brand-sub {
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    .admin-brand-badge {
-      font-size: 0.7rem;
-      background: rgba(216, 179, 93, 0.15);
-      color: var(--admin-gold);
-      border: 1px solid var(--admin-border);
-      padding: 2px 8px;
-      border-radius: 12px;
-      font-weight: 600;
+      color: var(--accent);
       text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
-    .admin-nav-actions {
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .sidebar-group-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 0 12px 6px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .menu-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .menu-item.active {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border-color: var(--accent-border);
+      font-weight: 700;
+    }
+
+    .menu-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .menu-icon {
+      width: 22px;
+      text-align: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .menu-count {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .menu-item.active .menu-count {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 950;
+    }
+
+    .sidebar-backdrop.open {
+      display: block;
+    }
+
+    /* Main Column */
+    .admin-main-wrap {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Top Header */
+    .admin-topbar {
+      height: var(--topbar-h);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 28px;
+    }
+
+    .topbar-left {
       display: flex;
       align-items: center;
       gap: 14px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 1.2rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .topbar-title-group {
+      min-width: 0;
+    }
+
+    .topbar-breadcrumb {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .topbar-heading {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
     }
 
     .status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.8rem;
-      padding: 4px 10px;
-      border-radius: 20px;
-      background: rgba(46, 160, 67, 0.15);
-      color: #3fb950;
-      border: 1px solid rgba(46, 160, 67, 0.3);
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+      white-space: nowrap;
     }
 
     .status-badge.offline {
-      background: rgba(248, 81, 73, 0.15);
-      color: #f85149;
-      border-color: rgba(248, 81, 73, 0.3);
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
     }
 
     .status-dot {
@@ -114,1408 +361,1263 @@
       background: currentColor;
     }
 
+    /* Buttons */
     .admin-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
-      text-decoration: none;
-      border: none;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      white-space: nowrap;
     }
 
     .admin-btn-primary {
-      background: var(--admin-gold);
-      color: #0b0d10;
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
     }
     .admin-btn-primary:hover {
-      background: var(--admin-gold-hover);
+      background: var(--navy-hover);
+      transform: translateY(-1px);
+    }
+
+    .admin-btn-gold {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+    .admin-btn-gold:hover {
+      background: var(--accent-hover);
       transform: translateY(-1px);
     }
 
     .admin-btn-outline {
-      background: transparent;
-      color: var(--admin-text);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
     }
     .admin-btn-outline:hover {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: var(--admin-gold);
-      color: var(--admin-gold);
+      background: var(--bg-subtle);
+      border-color: var(--accent);
+      color: var(--accent-hover);
     }
 
     .admin-btn-danger {
-      background: rgba(248, 81, 73, 0.15);
-      color: var(--admin-danger);
-      border: 1px solid rgba(248, 81, 73, 0.3);
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
     }
     .admin-btn-danger:hover {
-      background: var(--admin-danger);
-      color: #fff;
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
     }
 
-    /* Tabs Bar */
-    .admin-tabs-bar {
+    .admin-btn-sm {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+    }
+
+    /* Main Content Area */
+    .admin-content {
+      padding: 26px 28px 56px;
+      max-width: 1420px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .section-panel {
+      display: none;
+    }
+    .section-panel.active {
+      display: block;
+      animation: fadeUp 0.2s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Overview KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
       display: flex;
-      gap: 12px;
-      margin: 25px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding-bottom: 12px;
-    }
-
-    .admin-tab {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--admin-muted);
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 600;
+      flex-direction: column;
+      gap: 10px;
       cursor: pointer;
-      display: inline-flex;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .kpi-top {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      transition: all 0.2s ease;
+      justify-content: space-between;
     }
 
-    .admin-tab:hover {
-      color: var(--admin-text);
-      background: rgba(255, 255, 255, 0.03);
+    .kpi-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
     }
 
-    .admin-tab.active {
-      background: rgba(216, 179, 93, 0.12);
-      color: var(--admin-gold);
-      border-color: var(--admin-border);
+    .kpi-link {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-hover);
     }
 
-    .admin-tab-count {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--admin-text);
-      padding: 2px 7px;
-      border-radius: 12px;
-      font-size: 0.75rem;
+    .kpi-val {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.1;
     }
 
-    .admin-tab.active .admin-tab-count {
-      background: var(--admin-gold);
-      color: #0b0d10;
+    .kpi-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
     }
 
-    /* Controls Bar */
-    .admin-controls-row {
+    /* Overview Split Panels */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+    }
+
+    .surface-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .surface-card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .surface-card-head h2 {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .quick-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .quick-action-tile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+    }
+
+    .quick-action-tile:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .quick-action-tile-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .quick-action-tile strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .quick-action-tile span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .system-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .system-info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+    }
+
+    .system-info-row span:first-child {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .system-info-row strong {
+      color: var(--text-primary);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+    }
+
+    /* Controls Toolbar (Search + Filter Pills + Action Buttons) */
+    .section-toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .toolbar-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
       flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 24px;
-      background: var(--admin-card-bg);
-      padding: 16px 20px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.07);
     }
 
-    .admin-search-wrap {
-      flex: 1;
-      min-width: 260px;
-      max-width: 450px;
+    .search-box {
       position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 460px;
     }
 
-    .admin-search-input {
-      width: 100%;
-      background: rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 6px;
-      padding: 9px 14px 9px 36px;
-      color: #fff;
-      font-size: 0.9rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    .admin-search-input:focus {
-      border-color: var(--admin-gold);
-    }
-
-    .admin-search-icon {
+    .search-box-icon {
       position: absolute;
       left: 12px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--admin-muted);
+      color: var(--text-muted);
       pointer-events: none;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
     }
 
-    .admin-actions-group {
+    .search-input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      outline: none;
+      transition: all 0.16s ease;
+    }
+
+    .search-input:focus {
+      background: var(--bg-surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(183, 131, 29, 0.14);
+    }
+
+    .toolbar-actions {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
-    /* Grid of Items */
-    .admin-items-grid {
+    .filter-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .filter-pill.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .results-summary {
+      margin-left: auto;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Catalog Cards Grid */
+    .items-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 22px;
-      margin-bottom: 40px;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
     }
 
-    .admin-item-card {
-      background: var(--admin-card-bg);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
+    .item-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s, border-color 0.2s;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
-    .admin-item-card:hover {
+    .item-card:hover {
       transform: translateY(-2px);
-      border-color: rgba(216, 179, 93, 0.4);
-      background: var(--admin-card-hover);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-border);
     }
 
-    .admin-card-media {
-      height: 195px;
-      background: radial-gradient(circle at 50% 50%, rgba(32, 40, 52, 0.7) 0%, rgba(11, 14, 18, 0.98) 100%);
+    .item-card-media {
+      height: 190px;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+      border-bottom: 1px solid var(--border);
       position: relative;
-      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px;
+      padding: 12px;
+      overflow: hidden;
     }
 
-    .admin-card-media img,
-    .admin-card-media video {
+    .item-card-media img,
+    .item-card-media video {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      border-radius: 6px;
     }
 
-    .admin-item-card:hover .admin-card-media img,
-    .admin-item-card:hover .admin-card-media video {
-      transform: scale(1.05);
-    }
-
-    .admin-card-badge {
+    .item-card-badge {
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(0, 0, 0, 0.75);
-      color: var(--admin-gold);
-      border: 1px solid rgba(216, 179, 93, 0.4);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 4px;
-      letter-spacing: 0.5px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .admin-card-content {
+    .item-card-type-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid var(--accent-border);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .item-card-body {
       padding: 16px;
       flex: 1;
       display: flex;
       flex-direction: column;
     }
 
-    .admin-card-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin: 0 0 8px;
-      color: #fff;
+    .item-card-title {
+      margin: 0 0 6px;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--text-primary);
     }
 
-    .admin-card-desc {
-      font-size: 0.85rem;
-      color: var(--admin-muted);
-      line-height: 1.45;
+    .item-card-desc {
       margin: 0 0 12px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
       flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
-    .admin-specs-summary-strip {
-      background: rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 6px;
-      padding: 8px 10px;
-      margin-bottom: 12px;
-      font-size: 0.78rem;
-      display: flex;
-      justify-content: space-between;
-      color: var(--admin-gold);
-    }
-
-    .admin-tags-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    .admin-tag-pill {
-      font-size: 0.7rem;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--admin-muted);
-      padding: 2px 7px;
-      border-radius: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .admin-card-footer {
+    .item-specs-strip {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 8px 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-hover);
     }
 
-    .admin-card-footer-btns {
+    .item-tags-row {
       display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .item-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .item-card-footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-card-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-hover);
+    }
+    .item-card-link:hover {
+      text-decoration: underline;
+    }
+
+    .item-card-actions {
+      display: flex;
+      align-items: center;
       gap: 8px;
     }
 
-    /* Custom Sleek Dark/Gold Scrollbars */
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0d1117;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(216, 179, 93, 0.35);
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(216, 179, 93, 0.65);
+    .empty-grid-state {
+      grid-column: 1 / -1;
+      background: var(--bg-surface);
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--text-muted);
     }
 
-    /* Modal Styles - Spacious & Full-Page Workspace */
+    /* Backup & Sync Grid */
+    .backup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .backup-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .backup-card h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .backup-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .backup-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    /* Light Theme Modal */
     .admin-modal-backdrop {
       display: none;
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(4, 6, 8, 0.88);
-      backdrop-filter: blur(10px);
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
       z-index: 2000;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      transition: padding 0.25s ease;
     }
 
     .admin-modal-backdrop.open {
       display: flex;
     }
 
-    .admin-modal-backdrop.fullscreen-active {
-      padding: 0;
-    }
-
     .admin-modal-window {
-      background: #12161c;
-      border: 1px solid rgba(216, 179, 93, 0.35);
-      border-radius: 14px;
-      width: 96vw;
-      max-width: 1200px;
-      height: 92vh;
-      max-height: 94vh;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(216, 179, 93, 0.08);
+      box-shadow: var(--shadow-lg);
       overflow: hidden;
-      animation: modalFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-      transition: all 0.25s ease;
+      animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Full-Page Workspace Mode */
-    .admin-modal-window.fullscreen-mode {
-      width: 100vw;
-      max-width: 100vw;
-      height: 100vh;
-      max-height: 100vh;
-      border-radius: 0;
-      border: none;
-    }
-
-    @keyframes modalFadeIn {
-      from { opacity: 0; transform: scale(0.97) translateY(10px); }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.97) translateY(8px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .admin-modal-header {
-      padding: 14px 24px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      background: linear-gradient(180deg, rgba(25, 30, 38, 0.8) 0%, rgba(18, 22, 28, 0.9) 100%);
-    }
-
-    .modal-header-info {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .modal-header-badge {
-      font-size: 0.68rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      font-weight: 700;
-      color: var(--admin-gold);
-      background: rgba(216, 179, 93, 0.12);
-      border: 1px solid rgba(216, 179, 93, 0.3);
-      padding: 2px 7px;
-      border-radius: 4px;
-      align-self: flex-start;
-    }
-
-    .admin-modal-header h3 {
-      margin: 0;
-      font-size: 1.25rem;
-      color: #fff;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .modal-header-tools {
-      display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .modal-tool-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--admin-muted);
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s ease;
+    .modal-header-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 4px;
     }
 
-    .modal-tool-btn:hover {
-      background: rgba(216, 179, 93, 0.15);
-      border-color: var(--admin-gold);
-      color: var(--admin-gold);
+    .admin-modal-header h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-primary);
     }
 
     .admin-modal-close {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--admin-muted);
       width: 34px;
       height: 34px;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 1.3rem;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
-      cursor: pointer;
-      line-height: 1;
-      transition: all 0.2s;
     }
-
     .admin-modal-close:hover {
-      background: rgba(248, 81, 73, 0.2);
-      border-color: var(--admin-danger);
-      color: #fff;
-    }
-
-    /* Inner Modal Tabs for Products - Sleek & No Ugly Windows Scrollbar */
-    .modal-subtabs-bar {
-      display: flex;
-      gap: 8px;
-      background: #0d1015;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 10px 24px 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    .modal-subtabs-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .modal-subtab-btn {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-bottom: none;
-      border-radius: 8px 8px 0 0;
-      color: var(--admin-muted);
-      padding: 9px 16px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .modal-subtab-btn:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .modal-subtab-btn.active {
-      color: #0b0d10;
-      background: var(--admin-gold);
-      border-color: var(--admin-gold);
-      font-weight: 700;
-      box-shadow: 0 -2px 10px rgba(216, 179, 93, 0.25);
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
     }
 
     .admin-modal-body {
-      padding: 24px 28px;
+      padding: 22px;
       overflow-y: auto;
       flex: 1;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(216, 179, 93, 0.35) #0d1117;
     }
 
-    .admin-modal-body::-webkit-scrollbar {
-      width: 7px;
-    }
-    .admin-modal-body::-webkit-scrollbar-track {
-      background: #0d1117;
-    }
-    .admin-modal-body::-webkit-scrollbar-thumb {
-      background: rgba(216, 179, 93, 0.35);
-      border-radius: 4px;
-    }
-
-    .modal-tab-content {
-      display: none;
-      animation: tabFadeIn 0.18s ease-out;
-    }
-
-    @keyframes tabFadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .modal-tab-content.active {
-      display: block;
-    }
-
-    .form-group {
+    .media-type-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
       margin-bottom: 18px;
+      background: var(--bg-subtle);
+      padding: 5px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
     }
 
-    .form-group label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--admin-text);
-      margin-bottom: 6px;
-      letter-spacing: 0.3px;
-    }
-
-    .form-group input,
-    .form-group textarea,
-    .form-group select {
-      width: 100%;
-      background: #090c10;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+    .media-type-btn {
+      padding: 9px 12px;
       border-radius: 6px;
-      padding: 10px 14px;
-      color: #fff;
-      font-size: 0.9rem;
-      outline: none;
-      box-sizing: border-box;
-      font-family: inherit;
-      transition: all 0.2s;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .form-group input:focus,
-    .form-group textarea:focus,
-    .form-group select:focus {
-      border-color: var(--admin-gold);
-      box-shadow: 0 0 0 3px rgba(216, 179, 93, 0.15);
-      background: #0d1117;
+    .media-type-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
     }
 
-    .form-group small {
-      display: block;
-      color: var(--admin-muted);
-      font-size: 0.75rem;
-      margin-top: 5px;
+    .media-type-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 14px;
     }
 
-    /* Key-Value Dynamic Parameters Builder */
-    .params-builder-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .form-group {
       margin-bottom: 16px;
     }
 
-    .params-header-row {
-      display: grid;
-      grid-template-columns: 1fr 1.3fr 36px;
-      gap: 10px;
-      padding: 6px 12px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--admin-gold);
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      background: rgba(0, 0, 0, 0.3);
-      border-radius: 6px;
-      margin-bottom: 4px;
-    }
-
-    .param-row-item {
-      display: grid;
-      grid-template-columns: 1fr 1.3fr 36px;
-      gap: 10px;
-      align-items: center;
-      background: rgba(0, 0, 0, 0.3);
-      padding: 8px 12px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      transition: border-color 0.2s;
-    }
-
-    .param-row-item:hover {
-      border-color: rgba(216, 179, 93, 0.3);
-    }
-
-    .param-row-item input {
-      background: #090c10;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 5px;
-      padding: 8px 10px;
-      color: #fff;
-      font-size: 0.85rem;
-      width: 100%;
-      box-sizing: border-box;
-      outline: none;
-    }
-
-    .param-row-item input:focus {
-      border-color: var(--admin-gold);
-    }
-
-    .param-remove-btn {
-      background: rgba(248, 81, 73, 0.12);
-      color: var(--admin-danger);
-      border: 1px solid rgba(248, 81, 73, 0.25);
-      border-radius: 5px;
-      width: 34px;
-      height: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 1.1rem;
-      transition: all 0.2s;
-    }
-    .param-remove-btn:hover {
-      background: var(--admin-danger);
-      color: #fff;
-    }
-
-    /* Manufactured Sub-Types Builder */
-    .types-builder-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    .type-card-item {
-      background: #0f1318;
-      border: 1px solid rgba(216, 179, 93, 0.25);
-      border-left: 4px solid var(--admin-gold);
-      border-radius: 8px;
-      padding: 16px 18px;
-      position: relative;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-    }
-
-    .type-card-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .type-card-badge-preview {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .type-pill {
-      font-size: 0.72rem;
-      background: rgba(216, 179, 93, 0.18);
-      color: var(--admin-gold);
-      border: 1px solid rgba(216, 179, 93, 0.35);
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    .type-delete-action-btn {
-      background: rgba(248, 81, 73, 0.12);
-      border: 1px solid rgba(248, 81, 73, 0.25);
-      color: var(--admin-danger);
-      padding: 5px 12px;
-      border-radius: 5px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.2s;
-    }
-
-    .type-delete-action-btn:hover {
-      background: var(--admin-danger);
-      color: #fff;
-    }
-
-    .type-fields-grid-3 {
-      display: grid;
-      grid-template-columns: 130px 180px 1fr;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .field-label-mini {
+    .form-group label {
       display: block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--admin-muted);
-      margin-bottom: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
     }
 
-    .empty-builder-state {
-      background: rgba(0, 0, 0, 0.2);
-      border: 2px dashed rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      padding: 36px 20px;
-      text-align: center;
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      outline: none;
+      transition: all 0.16s ease;
     }
 
-    .empty-builder-state .empty-icon {
-      font-size: 2.2rem;
-      margin-bottom: 8px;
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(183, 131, 29, 0.14);
     }
 
-    .empty-builder-state h4 {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
-      color: #fff;
+    .form-group small {
+      display: block;
+      margin-top: 5px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
     }
 
-    .empty-builder-state p {
-      margin: 0 0 16px;
-      color: var(--admin-muted);
-      font-size: 0.85rem;
-      max-width: 500px;
-      margin-left: auto;
-      margin-right: auto;
+    .media-preview-box {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-top: 8px;
+    }
+
+    .media-preview-box img,
+    .media-preview-box video {
+      width: 64px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
     }
 
     .admin-modal-footer {
-      padding: 14px 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #0d1015;
+      justify-content: flex-end;
+      gap: 10px;
     }
 
-    .modal-footer-status {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      color: var(--admin-muted);
-    }
-
-    .modal-footer-btns {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    /* Toast Notification */
+    /* Toast */
     .admin-toast {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: #1f262e;
-      border: 1px solid var(--admin-border);
-      color: #fff;
-      padding: 12px 20px;
-      border-radius: 8px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      background: var(--navy);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
       display: flex;
       align-items: center;
       gap: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
       z-index: 3000;
       transform: translateY(100px);
       opacity: 0;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      visibility: hidden;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .admin-toast.show {
       transform: translateY(0);
       opacity: 1;
+      visibility: visible;
     }
 
-    /* =========================================================
-       COMPREHENSIVE RESPONSIVE DESIGN SYSTEM (LAPTOP & MOBILE)
-       ========================================================= */
-
-    /* Global Container Optimization for Admin */
-    body.admin-body .container {
-      width: min(1440px, calc(100% - 48px));
-      max-width: 1440px;
-    }
-
-    /* Large Laptops & Desktops (>= 1280px) */
-    @media (min-width: 1280px) {
-      .admin-items-grid {
-        grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-        gap: 26px;
+    /* Responsive Breakpoints */
+    @media (max-width: 1100px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .admin-modal-window {
-        max-width: 1180px;
-        height: 90vh;
+      .overview-grid {
+        grid-template-columns: 1fr;
       }
     }
 
-    /* Standard Laptops & Tablets (769px to 1279px) */
-    @media (max-width: 1279px) and (min-width: 769px) {
-      .admin-items-grid {
-        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-        gap: 20px;
+    @media (max-width: 900px) {
+      .admin-sidebar {
+        transform: translateX(-100%);
       }
-      .admin-nav-actions a.admin-btn {
-        padding: 7px 12px;
-        font-size: 0.82rem;
+      .admin-sidebar.open {
+        transform: translateX(0);
       }
-      .admin-search-wrap {
-        max-width: 380px;
+      .admin-main-wrap {
+        margin-left: 0;
       }
-    }
-
-    /* Tablet & Small Screens (<= 1024px) */
-    @media (max-width: 1024px) {
-      .admin-header-inner {
-        gap: 12px;
+      .mobile-menu-btn {
+        display: inline-flex;
       }
-      .nav-extra-link {
-        display: none !important; /* Keep primary live website button */
+      .admin-topbar {
+        padding: 0 16px;
+      }
+      .admin-content {
+        padding: 18px 16px 40px;
       }
     }
 
-    /* Mobile Devices (<= 768px) */
-    @media (max-width: 768px) {
-      body.admin-body {
-        padding-top: 66px;
-      }
-
-      body.admin-body .container {
-        width: calc(100% - 24px) !important;
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-      }
-
-      /* Compact Fixed Header */
-      .admin-header {
-        height: 60px;
-      }
-
-      .admin-brand {
-        gap: 8px;
-      }
-
-      .admin-brand img {
-        width: 32px;
-        height: 32px;
-      }
-
-      .admin-brand-title {
-        font-size: 0.92rem;
-      }
-
-      .admin-brand-badge {
-        display: none;
-      }
-
-      .admin-nav-actions {
-        gap: 8px;
-      }
-
-      .status-badge {
-        padding: 3px 8px;
-        font-size: 0.72rem;
-      }
-
-      .admin-nav-actions a.admin-btn {
-        padding: 6px 10px;
-        font-size: 0.78rem;
-      }
-
-      .nav-extra-link {
-        display: none !important;
-      }
-
-      /* Main Workspace Padding */
-      main.container {
-        padding-top: 18px !important;
-        padding-bottom: 40px !important;
-      }
-
-      .admin-title-row {
-        flex-direction: column !important;
-        align-items: stretch !important;
-        gap: 12px !important;
-      }
-
-      .admin-title-heading {
-        font-size: 1.35rem !important;
-        line-height: 1.3 !important;
-      }
-
-      .admin-title-sub {
-        font-size: 0.84rem !important;
-        line-height: 1.5 !important;
-      }
-
-      #downloadBackupBtn {
-        width: 100%;
-        justify-content: center;
-        padding: 10px 14px;
-        font-size: 0.85rem;
-      }
-
-      /* Swipeable Tabs Bar */
-      .admin-tabs-bar {
-        overflow-x: auto;
-        white-space: nowrap;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        display: flex;
-        gap: 8px;
-        margin: 16px 0;
-        padding-bottom: 6px;
-      }
-
-      .admin-tabs-bar::-webkit-scrollbar {
-        display: none;
-      }
-
-      .admin-tab {
-        padding: 8px 14px;
-        font-size: 0.85rem;
-        flex-shrink: 0;
-      }
-
-      .admin-tab-count {
-        font-size: 0.7rem;
-        padding: 2px 6px;
-      }
-
-      /* Controls Row: Stacked on Mobile */
-      .admin-controls-row {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 12px;
-        gap: 12px;
-        margin-bottom: 18px;
-      }
-
-      .admin-search-wrap {
-        min-width: 100% !important;
-        max-width: 100% !important;
-      }
-
-      .admin-search-input {
-        padding: 10px 14px 10px 36px;
-        font-size: 0.88rem;
-      }
-
-      .admin-actions-group {
-        width: 100%;
-      }
-
-      #addNewItemBtn {
-        width: 100%;
-        justify-content: center;
-        padding: 11px 16px;
-        font-size: 0.92rem;
-      }
-
-      /* Single-Column Card Grid */
-      .admin-items-grid {
-        grid-template-columns: 1fr !important;
-        gap: 16px;
-      }
-
-      .admin-item-card {
-        border-radius: 12px;
-      }
-
-      .admin-card-media {
-        height: 175px;
-      }
-
-      .admin-card-content {
-        padding: 14px;
-      }
-
-      .admin-card-title {
-        font-size: 1.05rem;
-      }
-
-      .admin-card-desc {
-        font-size: 0.82rem;
-      }
-
-      .admin-specs-summary-strip {
-        font-size: 0.74rem;
-        padding: 6px 8px;
-      }
-
-      .admin-card-footer {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-      }
-
-      .admin-card-footer-btns {
-        display: flex;
-        width: 100%;
-        gap: 8px;
-      }
-
-      .admin-card-footer-btns .admin-btn {
-        flex: 1;
-        justify-content: center;
-        padding: 10px 12px;
-        font-size: 0.88rem;
-      }
-
-      .admin-card-footer-btns .admin-btn-danger {
-        flex: 0 0 46px;
-        padding: 10px 0;
-      }
-
-      /* Fullscreen Mobile Modal Workspace */
-      .admin-modal-backdrop {
-        padding: 0 !important;
-      }
-
-      .admin-modal-window {
-        width: 100vw !important;
-        max-width: 100vw !important;
-        height: 100vh !important;
-        max-height: 100vh !important;
-        border-radius: 0 !important;
-        border: none !important;
-      }
-
-      .admin-modal-header {
-        padding: 12px 16px;
-      }
-
-      .admin-modal-header h3 {
-        font-size: 1.05rem;
-      }
-
-      #modalFullscreenBtn {
-        display: none !important;
-      }
-
-      .admin-modal-close {
-        width: 38px;
-        height: 38px;
-        font-size: 1.5rem;
-      }
-
-      .modal-subtabs-bar {
-        padding: 8px 14px 0;
-        gap: 6px;
-      }
-
-      .modal-subtab-btn {
-        padding: 8px 12px;
-        font-size: 0.78rem;
-      }
-
-      .admin-modal-body {
-        padding: 16px 14px 24px;
-      }
-
+    @media (max-width: 640px) {
+      .kpi-grid,
+      .quick-actions-grid,
       .form-row {
-        grid-template-columns: 1fr !important;
-        gap: 12px !important;
+        grid-template-columns: 1fr;
       }
-
-      .param-row-item {
-        grid-template-columns: 1fr 36px;
-        gap: 8px;
+      .items-grid {
+        grid-template-columns: 1fr;
       }
-
-      .param-row-item input:nth-child(2) {
-        grid-column: 1 / 2;
-      }
-
-      .param-row-item .param-remove-btn {
-        grid-column: 2 / 3;
-        grid-row: 1 / 3;
-        height: 100%;
-      }
-
-      .params-header-row {
+      .status-badge span#backendStatusText {
         display: none;
       }
-
-      .type-fields-grid-3 {
-        grid-template-columns: 1fr !important;
-        gap: 10px !important;
+      .topbar-right .admin-btn {
+        padding: 8px 12px;
+        font-size: 0.8rem;
       }
-
-      .admin-modal-footer {
-        padding: 12px 16px;
-        flex-direction: column-reverse;
-        gap: 10px;
-      }
-
-      .modal-footer-btns {
-        width: 100%;
-        display: flex;
-        gap: 8px;
-      }
-
-      .modal-footer-btns .admin-btn {
-        flex: 1;
-        justify-content: center;
-        padding: 11px 14px;
-      }
-
-      .modal-footer-status {
-        width: 100%;
-        justify-content: center;
-        font-size: 0.75rem;
-      }
-
-      /* Mobile Centered Toast */
       .admin-toast {
         left: 16px;
         right: 16px;
         bottom: 16px;
         justify-content: center;
-        font-size: 0.85rem;
-        padding: 10px 16px;
       }
     }
   </style>
 </head>
 <body class="admin-body">
 
-  <!-- Header -->
-  <header class="admin-header">
-    <div class="container admin-header-inner">
-      <a href="index.html" class="admin-brand">
-        <img src="images/ne logo 2026.jpeg" alt="Nirala Logo" />
-        <div>
-          <span class="admin-brand-title">NIRALA ENGINEERS</span>
-          <span class="admin-brand-badge">Static Backend Manager</span>
+  <div class="admin-shell">
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin Navigation Menu">
+      <a href="index.html" class="sidebar-brand">
+        <img src="images/ne logo 2026.jpeg" alt="Nirala Engineers Logo" />
+        <div class="sidebar-brand-text">
+          <span class="sidebar-brand-title">NIRALA ENGINEERS</span>
+          <span class="sidebar-brand-sub">Admin Panel</span>
         </div>
       </a>
 
-      <div class="admin-nav-actions">
-        <div id="backendStatusBadge" class="status-badge">
-          <span class="status-dot"></span>
-          <span id="backendStatusText">Checking Backend...</span>
+      <div class="sidebar-scroll">
+        <div>
+          <div class="sidebar-group-label">Catalog &amp; Content Menu</div>
+          <nav class="sidebar-nav">
+            <button type="button" class="menu-item active" data-section="overview">
+              <span class="menu-item-left">
+                <span class="menu-icon">📊</span>
+                <span>Dashboard Overview</span>
+              </span>
+            </button>
+            <button type="button" class="menu-item" data-section="products">
+              <span class="menu-item-left">
+                <span class="menu-icon">📦</span>
+                <span>Gear Products</span>
+              </span>
+              <span class="menu-count" id="menuCountProducts">0</span>
+            </button>
+            <button type="button" class="menu-item" data-section="spares">
+              <span class="menu-item-left">
+                <span class="menu-icon">⚙️</span>
+                <span>Machine Spares</span>
+              </span>
+              <span class="menu-count" id="menuCountSpares">0</span>
+            </button>
+            <button type="button" class="menu-item" data-section="gallery">
+              <span class="menu-item-left">
+                <span class="menu-icon">🎬</span>
+                <span>Media Gallery</span>
+              </span>
+              <span class="menu-count" id="menuCountGallery">0</span>
+            </button>
+            <button type="button" class="menu-item" data-section="backup">
+              <span class="menu-item-left">
+                <span class="menu-icon">💾</span>
+                <span>Backup &amp; Sync</span>
+              </span>
+            </button>
+          </nav>
         </div>
-        <a href="index.html" target="_blank" class="admin-btn admin-btn-outline" title="Open live public website">
-          <span>🌐 Live Site ↗</span>
-        </a>
-        <a href="products.html" target="_blank" class="admin-btn admin-btn-outline nav-extra-link" title="Open live Products page">
-          <span>Products ↗</span>
-        </a>
-        <a href="spares-machine-manufacturers.html" target="_blank" class="admin-btn admin-btn-outline nav-extra-link" title="Open live Spares page">
-          <span>Spares ↗</span>
-        </a>
-        <a href="gallery.html" target="_blank" class="admin-btn admin-btn-outline nav-extra-link" title="Open live Gallery page">
-          <span>Gallery ↗</span>
-        </a>
-      </div>
-    </div>
-  </header>
 
-  <!-- Main Workspace -->
-  <main class="container" style="padding-top: 30px; padding-bottom: 60px;">
-    
-    <div class="admin-title-row" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 12px;">
-      <div>
-        <h1 class="admin-title-heading" style="font-size: 1.8rem; margin: 0 0 6px; color: #fff;">Catalog &amp; Engineering Specifications Manager</h1>
-        <p class="admin-title-sub" style="margin: 0; color: var(--admin-muted); font-size: 0.95rem;">
-          Directly manage product technical parameters, DIN/AGMA capability matrices, manufactured sub-types, machine spares, and gallery.
-        </p>
-      </div>
-      
-      <div class="admin-title-actions" style="display: flex; gap: 10px;">
-        <button type="button" id="downloadBackupBtn" class="admin-btn admin-btn-outline" title="Download current JSON as local backup">
-          <span>📥 Download Backup JSON</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Navigation Tabs -->
-    <div class="admin-tabs-bar">
-      <button type="button" class="admin-tab active" data-tab="products">
-        <span>📦 Gear Products &amp; Specs</span>
-        <span class="admin-tab-count" id="productsCountBadge">14</span>
-      </button>
-      <button type="button" class="admin-tab" data-tab="spares">
-        <span>⚙️ Machine Spares</span>
-        <span class="admin-tab-count" id="sparesCountBadge">28</span>
-      </button>
-      <button type="button" class="admin-tab" data-tab="gallery">
-        <span>🎬 Media Gallery</span>
-        <span class="admin-tab-count" id="galleryCountBadge">18</span>
-      </button>
-    </div>
-
-    <!-- Controls Row -->
-    <div class="admin-controls-row">
-      <div class="admin-search-wrap">
-        <span class="admin-search-icon">🔍</span>
-        <input type="text" id="adminSearchInput" class="admin-search-input" placeholder="Search by title, parameter, tag, or category..." />
-      </div>
-
-      <div class="admin-actions-group">
-        <button type="button" id="addNewItemBtn" class="admin-btn admin-btn-primary">
-          <span>+ Add New Product</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Dynamic Items Container -->
-    <div class="admin-items-grid" id="adminItemsGrid">
-      <!-- Items dynamically populated by JS -->
-    </div>
-
-  </main>
-
-  <!-- Comprehensive Add / Edit Modal -->
-  <div class="admin-modal-backdrop" id="itemModal">
-    <div class="admin-modal-window" id="itemModalWindow">
-      <div class="admin-modal-header">
-        <div class="modal-header-info">
-          <span class="modal-header-badge" id="modalBadge">CATALOG SPECIFICATIONS</span>
-          <h3 id="modalTitle">Edit Item</h3>
+        <div>
+          <div class="sidebar-group-label">Live Website Pages</div>
+          <nav class="sidebar-nav">
+            <a href="index.html" target="_blank" class="menu-item">
+              <span class="menu-item-left"><span class="menu-icon">🌐</span><span>Home Page</span></span>
+              <span style="font-size: 0.78rem; color: var(--text-muted);">↗</span>
+            </a>
+            <a href="products.html" target="_blank" class="menu-item">
+              <span class="menu-item-left"><span class="menu-icon">🔩</span><span>Products Page</span></span>
+              <span style="font-size: 0.78rem; color: var(--text-muted);">↗</span>
+            </a>
+            <a href="spares-machine-manufacturers.html" target="_blank" class="menu-item">
+              <span class="menu-item-left"><span class="menu-icon">🏭</span><span>Machine Spares</span></span>
+              <span style="font-size: 0.78rem; color: var(--text-muted);">↗</span>
+            </a>
+            <a href="gallery.html" target="_blank" class="menu-item">
+              <span class="menu-item-left"><span class="menu-icon">🖼️</span><span>Gallery Page</span></span>
+              <span style="font-size: 0.78rem; color: var(--text-muted);">↗</span>
+            </a>
+          </nav>
         </div>
-        <div class="modal-header-tools">
-          <button type="button" class="modal-tool-btn" id="modalFullscreenBtn" title="Toggle Full Page Workspace Mode">
-            <span id="fullscreenBtnIcon">⛶</span> <span id="fullscreenBtnText">Full Page</span>
+      </div>
+
+      <div class="sidebar-footer">
+        <div style="font-weight: 700; color: var(--text-primary); margin-bottom: 2px;">Nirala Static CMS</div>
+        <div>IndexedDB + JSON Backend Sync</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="admin-main-wrap">
+      <!-- Top Bar -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Navigation Menu">☰</button>
+          <div class="topbar-title-group">
+            <div class="topbar-breadcrumb" id="topbarBreadcrumb">ADMIN / DASHBOARD OVERVIEW</div>
+            <h1 class="topbar-heading" id="topbarHeading">Dashboard Overview</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div id="backendStatusBadge" class="status-badge" title="Backend connection status">
+            <span class="status-dot"></span>
+            <span id="backendStatusText">Checking...</span>
+          </div>
+          <button type="button" id="topbarPrimaryBtn" class="admin-btn admin-btn-gold">
+            <span>+ Add New Product</span>
           </button>
-          <button type="button" class="admin-modal-close" id="modalCloseBtn" title="Close (Esc)">&times;</button>
         </div>
-      </div>
+      </header>
 
-      <!-- Inner Subtabs for Products -->
-      <div class="modal-subtabs-bar" id="productSubtabsBar">
-        <button type="button" class="modal-subtab-btn active" data-subtab="basic"><span>📋</span> 1. Basic Info</button>
-        <button type="button" class="modal-subtab-btn" data-subtab="scope"><span>⚙️</span> 2. Specification &amp; Technical Scope</button>
-        <button type="button" class="modal-subtab-btn" data-subtab="matrix"><span>📊</span> 3. Capability Matrix (DIN / AGMA)</button>
-        <button type="button" class="modal-subtab-btn" data-subtab="types"><span>🏭</span> 4. Manufactured Types / Sub-Families</button>
-      </div>
+      <!-- Main Content -->
+      <main class="admin-content">
 
-      <form id="itemForm" class="admin-modal-body">
-        <input type="hidden" id="editIndex" value="-1" />
-        <input type="hidden" id="editType" value="product" />
+        <!-- SECTION 1: DASHBOARD OVERVIEW -->
+        <section class="section-panel active" id="section-overview">
+          <div class="kpi-grid">
+            <button type="button" class="kpi-card" onclick="switchSection('products')">
+              <div class="kpi-top">
+                <div class="kpi-icon">📦</div>
+                <span class="kpi-link">Manage →</span>
+              </div>
+              <div class="kpi-val" id="kpiProducts">0</div>
+              <div class="kpi-label">Gear Product Families</div>
+            </button>
 
-        <!-- ==============================================
-             SUBTAB 1: BASIC INFORMATION
-             ============================================== -->
-        <div class="modal-tab-content active" id="subtab-basic">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="itemTitle">Title / Name *</label>
-              <input type="text" id="itemTitle" required placeholder="e.g. Sprockets" />
-            </div>
+            <button type="button" class="kpi-card" onclick="switchSection('spares')">
+              <div class="kpi-top">
+                <div class="kpi-icon">⚙️</div>
+                <span class="kpi-link">Manage →</span>
+              </div>
+              <div class="kpi-val" id="kpiSpares">0</div>
+              <div class="kpi-label">Machine Spares</div>
+            </button>
 
-            <div class="form-group" id="categoryGroup">
-              <label for="itemCategory">Category *</label>
-              <input type="text" id="itemCategory" required placeholder="e.g. transmission / cylindrical" />
-            </div>
-          </div>
+            <button type="button" class="kpi-card" onclick="switchSection('gallery')">
+              <div class="kpi-top">
+                <div class="kpi-icon">📷</div>
+                <span class="kpi-link">Manage →</span>
+              </div>
+              <div class="kpi-val" id="kpiPhotos">0</div>
+              <div class="kpi-label">Gallery Photos</div>
+            </button>
 
-          <div class="form-row">
-            <div class="form-group" id="badgeGroup">
-              <label for="itemBadge">Badge / ID Tag</label>
-              <input type="text" id="itemBadge" placeholder="e.g. #03 or SPARE 01" />
-            </div>
-
-            <div class="form-group" id="linkGroup">
-              <label for="itemLink">Target Page Link</label>
-              <input type="text" id="itemLink" placeholder="e.g. sprockets.html or spur-gear.html" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="itemImage">Image / Video File Path or Photo Upload *</label>
-            <div style="display: flex; gap: 10px; margin-bottom: 8px;">
-              <input type="text" id="itemImage" required placeholder="e.g. images/stage-1-inspection.jpg or select file" style="flex: 1;" />
-              <label class="admin-btn admin-btn-outline" style="cursor: pointer; margin: 0; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; padding: 0 16px;">
-                <span>📁 Select Image File</span>
-                <input type="file" id="itemImageFileInput" accept="image/*" style="display: none;" />
-              </label>
-            </div>
-            <div id="itemImagePreviewBox" style="display: none; align-items: center; gap: 12px; padding: 10px 14px; background: rgba(0,0,0,0.3); border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 8px;">
-              <img id="itemImagePreviewThumb" src="" alt="Preview" style="width: 50px; height: 50px; object-fit: contain; border-radius: 6px; background: #000;" />
-              <div style="flex: 1; font-size: 12px; color: var(--admin-muted);" id="itemImagePreviewInfo">Image loaded</div>
-              <button type="button" class="admin-btn admin-btn-danger" style="padding: 4px 8px; font-size: 11px;" id="itemImageClearBtn">Clear</button>
-            </div>
-            <small>Select any photo from your computer (auto-compressed) or use an existing file path.</small>
-          </div>
-
-          <div class="form-group">
-            <label for="itemDesc">Catalog Description *</label>
-            <textarea id="itemDesc" rows="3" required placeholder="Detailed engineering overview..."></textarea>
-          </div>
-
-          <div class="form-group" id="tagsGroup">
-            <label for="itemTags">Technical Tags (comma-separated)</label>
-            <input type="text" id="itemTags" placeholder="e.g. ROLLER CHAIN, DUPLEX / TRIPLEX, INDUCTION HARDENED" />
-          </div>
-        </div>
-
-        <!-- ==============================================
-             SUBTAB 2: SPECIFICATION & TECHNICAL SCOPE
-             ============================================== -->
-        <div class="modal-tab-content" id="subtab-scope">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="scopeBadge">Technical Scope Badge</label>
-              <input type="text" id="scopeBadge" placeholder="e.g. CUSTOM SPROCKETS" />
-            </div>
-            <div class="form-group">
-              <label>Parameter Rows</label>
-              <button type="button" id="addParamBtn" class="admin-btn admin-btn-outline" style="width: 100%; justify-content: center; height: 38px;">
-                <span>+ Add Parameter Row</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="scopeDesc">Scope Description Note</label>
-            <textarea id="scopeDesc" rows="2" placeholder="e.g. Client customizable technical parameters. Submit your pitch size, tooth count, shaft bore, or custom drawing for a prompt, competitive quotation."></textarea>
-          </div>
-
-          <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px;">
-            Technical Parameters (Chain Pitch, Diameter, Strand Options, Profiles, Hardening, Standards):
-          </label>
-          <div class="params-header-row">
-            <span>Parameter Name</span>
-            <span>Engineering Specification / Value</span>
-            <span></span>
-          </div>
-          <div class="params-builder-list" id="paramsBuilderList">
-            <!-- Dynamic Key-Value Parameter Rows injected here -->
-          </div>
-        </div>
-
-        <!-- ==============================================
-             SUBTAB 3: DIN / AGMA CAPABILITY MATRIX
-             ============================================== -->
-        <div class="modal-tab-content" id="subtab-matrix">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="matrixDimensions">Matrix Dimensions (e.g. Maximum Diameter)</label>
-              <input type="text" id="matrixDimensions" placeholder="e.g. DIA MAX UPTO 1000MM" />
-            </div>
-            <div class="form-group">
-              <label for="matrixPitch">Pitch Size / Module Range</label>
-              <input type="text" id="matrixPitch" placeholder="e.g. ¼’’ TO 1-1/2’’ PITCH & 6mm PITCH" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="matrixMaterialsHeader">Materials Section Headline</label>
-            <input type="text" id="matrixMaterialsHeader" placeholder="Various different materials with or without hardened teeth:" />
-          </div>
-
-          <div class="form-group">
-            <label for="matrixMaterialsList">Available Metallurgy &amp; Material Options (one per line)</label>
-            <textarea id="matrixMaterialsList" rows="8" placeholder="Carbon Steel&#10;Carburized Steel&#10;Nitrided Steel&#10;Cast Iron&#10;Ductile Iron like S.G Iron&#10;Carbon Manganese Steel&#10;Manganese Molybdenum&#10;Chromium Molybdenum&#10;Graded Cast Iron&#10;Non-Ferrous&#10;Non-Metal&#10;Case / Through / Surface Hardened Steel"></textarea>
-            <small>Enter each material on a new line.</small>
-          </div>
-        </div>
-
-        <!-- ==============================================
-             SUBTAB 4: MANUFACTURED TYPES / SUB-FAMILIES
-             ============================================== -->
-        <div class="modal-tab-content" id="subtab-types">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; background: rgba(216, 179, 93, 0.06); border: 1px solid rgba(216, 179, 93, 0.2); border-radius: 8px; padding: 12px 18px;">
-            <div>
-              <strong style="font-size: 0.98rem; color: #fff; display: block; margin-bottom: 2px;">Manufactured Types Catalog (Sub-Variants)</strong>
-              <small style="color: var(--admin-muted);">Configure Type #01, #02, etc. with engineering descriptions and features that appear on the product detail page.</small>
-            </div>
-            <button type="button" id="addTypeBtn" class="admin-btn admin-btn-primary" style="padding: 8px 16px;">
-              <span>+ Add Sub-Type</span>
+            <button type="button" class="kpi-card" onclick="switchSection('gallery')">
+              <div class="kpi-top">
+                <div class="kpi-icon">🎬</div>
+                <span class="kpi-link">Manage →</span>
+              </div>
+              <div class="kpi-val" id="kpiVideos">0</div>
+              <div class="kpi-label">Production Videos</div>
             </button>
           </div>
 
-          <div class="types-builder-list" id="typesBuilderList">
-            <!-- Dynamic Sub-type Cards injected here -->
+          <div class="overview-grid">
+            <div class="surface-card">
+              <div class="surface-card-head">
+                <h2>Quick Actions</h2>
+              </div>
+              <div class="quick-actions-grid">
+                <a href="edit-product.html?new=true" class="quick-action-tile">
+                  <div class="quick-action-tile-icon">➕</div>
+                  <div>
+                    <strong>Add Gear Product</strong>
+                    <span>Create family, specs &amp; matrix</span>
+                  </div>
+                </a>
+                <a href="edit-spare.html?new=true" class="quick-action-tile">
+                  <div class="quick-action-tile-icon">🔧</div>
+                  <div>
+                    <strong>Add Machine Spare</strong>
+                    <span>Add OEM replacement part</span>
+                  </div>
+                </a>
+                <button type="button" class="quick-action-tile" onclick="switchSection('gallery'); openGalleryModal('photo');">
+                  <div class="quick-action-tile-icon">📷</div>
+                  <div>
+                    <strong>Add Gallery Photo</strong>
+                    <span>Upload workshop photo</span>
+                  </div>
+                </button>
+                <button type="button" class="quick-action-tile" onclick="switchSection('gallery'); openGalleryModal('video');">
+                  <div class="quick-action-tile-icon">🎬</div>
+                  <div>
+                    <strong>Add Gallery Video</strong>
+                    <span>Add workshop footage clip</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="surface-card">
+              <div class="surface-card-head">
+                <h2>System &amp; Storage Status</h2>
+              </div>
+              <div class="system-info-list">
+                <div class="system-info-row">
+                  <span>Backend API Sync</span>
+                  <strong id="overviewServerStatus">Checking...</strong>
+                </div>
+                <div class="system-info-row">
+                  <span>Client Storage Engine</span>
+                  <strong>IndexedDB + localStorage</strong>
+                </div>
+                <div class="system-info-row">
+                  <span>Products Data Source</span>
+                  <strong>data/products.json</strong>
+                </div>
+                <div class="system-info-row">
+                  <span>Spares &amp; Gallery Source</span>
+                  <strong>data/spares.json &amp; gallery.json</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: GEAR PRODUCTS -->
+        <section class="section-panel" id="section-products">
+          <div class="section-toolbar">
+            <div class="toolbar-top-row">
+              <div class="search-box">
+                <span class="search-box-icon">🔍</span>
+                <input type="text" id="productsSearchInput" class="search-input" placeholder="Search gear products, specs, tags, or category..." />
+              </div>
+              <div class="toolbar-actions">
+                <a href="products.html" target="_blank" class="admin-btn admin-btn-outline">View Live Page ↗</a>
+                <a href="edit-product.html?new=true" class="admin-btn admin-btn-primary">+ Add New Product</a>
+              </div>
+            </div>
+            <div class="filter-pills-row" id="productsFilterBar">
+              <button type="button" class="filter-pill active" data-cat="all">All Products</button>
+              <button type="button" class="filter-pill" data-cat="cylindrical">Cylindrical</button>
+              <button type="button" class="filter-pill" data-cat="right-angle">Right-Angle</button>
+              <button type="button" class="filter-pill" data-cat="transmission">Transmission</button>
+              <button type="button" class="filter-pill" data-cat="precision">Precision</button>
+              <span class="results-summary" id="productsResultsCount">Showing 0 items</span>
+            </div>
+          </div>
+          <div class="items-grid" id="productsGrid"></div>
+        </section>
+
+        <!-- SECTION 3: MACHINE SPARES -->
+        <section class="section-panel" id="section-spares">
+          <div class="section-toolbar">
+            <div class="toolbar-top-row">
+              <div class="search-box">
+                <span class="search-box-icon">🔍</span>
+                <input type="text" id="sparesSearchInput" class="search-input" placeholder="Search machine spares, OEM tags, or descriptions..." />
+              </div>
+              <div class="toolbar-actions">
+                <a href="spares-machine-manufacturers.html" target="_blank" class="admin-btn admin-btn-outline">View Live Page ↗</a>
+                <a href="edit-spare.html?new=true" class="admin-btn admin-btn-primary">+ Add Machine Spare</a>
+              </div>
+            </div>
+            <div class="filter-pills-row" id="sparesFilterBar">
+              <button type="button" class="filter-pill active" data-cat="all">All Spares</button>
+              <button type="button" class="filter-pill" data-cat="sealing">Bag &amp; Sealing</button>
+              <button type="button" class="filter-pill" data-cat="wrapping">Wrapping &amp; Converting</button>
+              <button type="button" class="filter-pill" data-cat="food">Food &amp; Bakery</button>
+              <button type="button" class="filter-pill" data-cat="pharma">Pharma &amp; Conveyor</button>
+              <span class="results-summary" id="sparesResultsCount">Showing 0 items</span>
+            </div>
+          </div>
+          <div class="items-grid" id="sparesGrid"></div>
+        </section>
+
+        <!-- SECTION 4: MEDIA GALLERY -->
+        <section class="section-panel" id="section-gallery">
+          <div class="section-toolbar">
+            <div class="toolbar-top-row">
+              <div class="search-box">
+                <span class="search-box-icon">🔍</span>
+                <input type="text" id="gallerySearchInput" class="search-input" placeholder="Search gallery photos, videos, badges, or stages..." />
+              </div>
+              <div class="toolbar-actions">
+                <a href="gallery.html" target="_blank" class="admin-btn admin-btn-outline">View Live Gallery ↗</a>
+                <button type="button" class="admin-btn admin-btn-outline" onclick="openGalleryModal('video')">+ Add Video</button>
+                <button type="button" class="admin-btn admin-btn-primary" onclick="openGalleryModal('photo')">+ Add Photo</button>
+              </div>
+            </div>
+            <div class="filter-pills-row" id="galleryFilterBar">
+              <button type="button" class="filter-pill active" data-filter="all">All Media</button>
+              <button type="button" class="filter-pill" data-filter="photo">Photos Only</button>
+              <button type="button" class="filter-pill" data-filter="video">Videos Only</button>
+              <button type="button" class="filter-pill" data-filter="machining">Workshop &amp; CNC</button>
+              <button type="button" class="filter-pill" data-filter="gears">Precision Gears</button>
+              <button type="button" class="filter-pill" data-filter="gearboxes">Gearboxes &amp; Drives</button>
+              <span class="results-summary" id="galleryResultsCount">Showing 0 items</span>
+            </div>
+          </div>
+          <div class="items-grid" id="galleryGrid"></div>
+        </section>
+
+        <!-- SECTION 5: BACKUP & SYNC -->
+        <section class="section-panel" id="section-backup">
+          <div class="backup-grid">
+            <div class="backup-card">
+              <h3>📥 Export Full Catalog Backup</h3>
+              <p>Download a complete JSON snapshot containing all Gear Products, Machine Spares, and Gallery Photos &amp; Videos.</p>
+              <div class="backup-btn-group">
+                <button type="button" id="downloadBackupBtn" class="admin-btn admin-btn-primary">Download Full Backup JSON</button>
+              </div>
+            </div>
+
+            <div class="backup-card">
+              <h3>📄 Export Individual JSON Files</h3>
+              <p>Download separate dataset files matching <code>data/products.json</code>, <code>data/spares.json</code>, or <code>data/gallery.json</code>.</p>
+              <div class="backup-btn-group">
+                <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="downloadSingleDataset('products')">products.json</button>
+                <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="downloadSingleDataset('spares')">spares.json</button>
+                <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="downloadSingleDataset('gallery')">gallery.json</button>
+              </div>
+            </div>
+
+            <div class="backup-card">
+              <h3>📤 Restore / Import Backup JSON</h3>
+              <p>Restore a previously exported catalog backup file. Imported data saves to browser storage and syncs to the backend server if running.</p>
+              <div class="backup-btn-group">
+                <label class="admin-btn admin-btn-gold" style="cursor: pointer;">
+                  <span>Choose Backup JSON File</span>
+                  <input type="file" id="importBackupInput" accept=".json,application/json" style="display: none;" />
+                </label>
+              </div>
+            </div>
+
+            <div class="backup-card">
+              <h3>🔄 Reload from Server JSON</h3>
+              <p>Discard unsynced local browser cache and reload the latest <code>products.json</code>, <code>spares.json</code>, and <code>gallery.json</code> directly from the server.</p>
+              <div class="backup-btn-group">
+                <button type="button" id="syncFromServerBtn" class="admin-btn admin-btn-outline">Sync from Server Now</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Gallery Photo / Video Add & Edit Modal -->
+  <div class="admin-modal-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+    <div class="admin-modal-window">
+      <div class="admin-modal-header">
+        <div>
+          <span class="modal-header-badge" id="galleryModalBadge">MEDIA GALLERY</span>
+          <h3 id="galleryModalTitle">Add Gallery Media</h3>
+        </div>
+        <button type="button" class="admin-modal-close" id="galleryModalCloseBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="galleryForm" class="admin-modal-body">
+        <input type="hidden" id="galleryEditIndex" value="-1" />
+        <input type="hidden" id="galleryMediaType" value="photo" />
+
+        <div class="media-type-switcher" id="mediaTypeSwitcher">
+          <button type="button" class="media-type-btn active" data-media-type="photo">📷 Gallery Photo</button>
+          <button type="button" class="media-type-btn" data-media-type="video">🎬 Production Video</button>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="galleryTitle">Title *</label>
+            <input type="text" id="galleryTitle" required placeholder="e.g. CNC Gear Hobbing" />
+          </div>
+
+          <div class="form-group" id="galleryCategoryGroup">
+            <label for="galleryCategory">Gallery Category *</label>
+            <select id="galleryCategory">
+              <option value="machining">Workshop &amp; CNC (machining)</option>
+              <option value="gears">Precision Gears (gears)</option>
+              <option value="gearboxes">Gearboxes &amp; Drives (gearboxes)</option>
+            </select>
           </div>
         </div>
 
-        <div class="admin-modal-footer">
-          <div class="modal-footer-status">
-            <span>💾</span>
-            <span>All catalog changes sync live to backend storage</span>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="galleryBadge" id="galleryBadgeLabel">Badge / Tag *</label>
+            <input type="text" id="galleryBadge" required placeholder="e.g. WORKSHOP LIVE or GEAR HOBBING" />
           </div>
-          <div class="modal-footer-btns">
-            <button type="button" class="admin-btn admin-btn-outline" id="modalCancelBtn">Cancel</button>
-            <button type="submit" class="admin-btn admin-btn-primary">Save Changes to Backend</button>
+
+          <div class="form-group">
+            <label for="galleryMetaExtra" id="galleryMetaExtraLabel">Stage Label (Optional)</label>
+            <input type="text" id="galleryMetaExtra" placeholder="e.g. STAGE 01 or WORKSHOP FOOTAGE" />
           </div>
+        </div>
+
+        <div class="form-group">
+          <label for="galleryMediaSrc" id="galleryMediaSrcLabel">Image Path or Upload Photo *</label>
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <input type="text" id="galleryMediaSrc" required placeholder="e.g. images/stage-1-inspection.jpg" style="flex: 1;" />
+            <label id="galleryUploadLabel" class="admin-btn admin-btn-outline" style="cursor: pointer; margin: 0;">
+              <span>📁 Upload Photo</span>
+              <input type="file" id="galleryFileInput" accept="image/*" style="display: none;" />
+            </label>
+          </div>
+          <div class="media-preview-box" id="galleryPreviewBox">
+            <img id="galleryPreviewImg" src="" alt="Preview" style="display: none;" />
+            <video id="galleryPreviewVideo" src="" muted controls style="display: none;"></video>
+            <div style="flex: 1; min-width: 0; font-size: 0.78rem; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" id="galleryPreviewInfo">Media ready</div>
+            <button type="button" class="admin-btn admin-btn-danger admin-btn-sm" id="galleryClearMediaBtn">Clear</button>
+          </div>
+          <small id="galleryMediaHelp">Upload a photo from your computer (auto-compressed) or enter a repository file path.</small>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="galleryDesc">Description</label>
+          <textarea id="galleryDesc" rows="3" placeholder="Describe the operation, component, or machinery shown..."></textarea>
+        </div>
+
+        <div class="admin-modal-footer" style="margin: 20px -22px -22px;">
+          <button type="button" class="admin-btn admin-btn-outline" id="galleryModalCancelBtn">Cancel</button>
+          <button type="submit" class="admin-btn admin-btn-primary">Save Media Item</button>
         </div>
       </form>
     </div>
@@ -1530,750 +1632,726 @@
   <script src="catalog-storage.js"></script>
   <script>
     // State Store
-    let currentTab = 'products'; // 'products' | 'spares' | 'gallery'
+    let currentSection = 'overview';
+    let productsCategoryFilter = 'all';
+    let sparesCategoryFilter = 'all';
+    let galleryTypeFilter = 'all';
+
     let productsData = [];
     let sparesData = [];
     let galleryData = { videos: [], photos: [] };
     let isServerMode = false;
 
-    // Toast Notification Helper
-    function showToast(msg, isSuccess = true) {
-      const toast = document.getElementById('adminToast');
-      const toastMsg = document.getElementById('toastMessage');
-      const toastIcon = document.getElementById('toastIcon');
-      
-      toastMsg.textContent = msg;
-      toastIcon.textContent = isSuccess ? '✅' : '⚠️';
-      toast.className = `admin-toast ${isSuccess ? 'success' : ''} show`;
-      
-      setTimeout(() => {
-        toast.classList.remove('show');
-      }, 3500);
+    const SECTION_META = {
+      overview: {
+        breadcrumb: 'ADMIN / DASHBOARD OVERVIEW',
+        heading: 'Dashboard Overview',
+        btnText: '+ Add New Product',
+        action: () => { window.location.href = 'edit-product.html?new=true'; }
+      },
+      products: {
+        breadcrumb: 'ADMIN / GEAR PRODUCTS & SPECS',
+        heading: 'Gear Products & Specifications',
+        btnText: '+ Add New Product',
+        action: () => { window.location.href = 'edit-product.html?new=true'; }
+      },
+      spares: {
+        breadcrumb: 'ADMIN / MACHINE SPARES',
+        heading: 'OEM Machine Spares',
+        btnText: '+ Add Machine Spare',
+        action: () => { window.location.href = 'edit-spare.html?new=true'; }
+      },
+      gallery: {
+        breadcrumb: 'ADMIN / MEDIA GALLERY',
+        heading: 'Workshop Photos & Videos',
+        btnText: '+ Add Gallery Photo',
+        action: () => openGalleryModal('photo')
+      },
+      backup: {
+        breadcrumb: 'ADMIN / BACKUP & SYNC',
+        heading: 'Backup, Restore & Server Sync',
+        btnText: '📥 Download Backup',
+        action: () => document.getElementById('downloadBackupBtn').click()
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    // Check Backend Server Status
+    function showToast(msg, isSuccess = true) {
+      const toast = document.getElementById('adminToast');
+      document.getElementById('toastMessage').textContent = msg;
+      document.getElementById('toastIcon').textContent = isSuccess ? '✅' : '⚠️';
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    // Mobile Sidebar Drawer
+    const sidebar = document.getElementById('adminSidebar');
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+
+    function closeMobileSidebar() {
+      sidebar.classList.remove('open');
+      sidebarBackdrop.classList.remove('open');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      sidebarBackdrop.classList.toggle('open');
+    });
+    sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+
+    // Switch Active Menu Section
+    window.switchSection = function(sectionName, updateHash = true) {
+      if (!SECTION_META[sectionName]) sectionName = 'overview';
+      currentSection = sectionName;
+
+      document.querySelectorAll('.menu-item[data-section]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-section') === sectionName);
+      });
+
+      document.querySelectorAll('.section-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === `section-${sectionName}`);
+      });
+
+      const meta = SECTION_META[sectionName];
+      document.getElementById('topbarBreadcrumb').textContent = meta.breadcrumb;
+      document.getElementById('topbarHeading').textContent = meta.heading;
+      const topBtn = document.getElementById('topbarPrimaryBtn');
+      topBtn.querySelector('span').textContent = meta.btnText;
+      topBtn.onclick = meta.action;
+
+      if (updateHash && window.location.hash !== `#${sectionName}`) {
+        history.replaceState(null, '', `#${sectionName}`);
+      }
+
+      closeMobileSidebar();
+      renderCurrentSection();
+    };
+
+    document.querySelectorAll('.menu-item[data-section]').forEach(btn => {
+      btn.addEventListener('click', () => switchSection(btn.getAttribute('data-section')));
+    });
+
+    function readInitialSectionFromUrl() {
+      const hash = (window.location.hash || '').replace('#', '').toLowerCase();
+      const queryTab = (new URLSearchParams(window.location.search).get('tab') || '').toLowerCase();
+      const target = hash || queryTab || 'overview';
+      return SECTION_META[target] ? target : 'overview';
+    }
+
+    window.addEventListener('hashchange', () => {
+      const target = readInitialSectionFromUrl();
+      if (target !== currentSection) switchSection(target, false);
+    });
+
+    // Check Backend Status
     async function checkBackendStatus() {
       const badge = document.getElementById('backendStatusBadge');
       const text = document.getElementById('backendStatusText');
+      const overviewStatus = document.getElementById('overviewServerStatus');
       try {
         const res = await fetch('/api/status', { cache: 'no-store' });
         if (res.ok) {
           isServerMode = true;
           badge.className = 'status-badge';
-          text.textContent = 'Server Live (JSON Sync)';
+          text.textContent = 'Server Live · JSON Sync';
+          if (overviewStatus) overviewStatus.textContent = 'Online (/api/*)';
           return true;
         }
       } catch (e) {}
       isServerMode = false;
       badge.className = 'status-badge offline';
       text.textContent = 'Standalone Mode (Local)';
+      if (overviewStatus) overviewStatus.textContent = 'Offline (Local Storage)';
       return false;
     }
 
-    // Load Data
+    // Load Datasets
     async function loadAllData() {
       await checkBackendStatus();
 
-      // 1. Products via NiralaStorage (IndexedDB + localStorage + JSON)
       try {
-        if (window.NiralaStorage) {
-          productsData = await window.NiralaStorage.getProducts();
-        } else {
-          productsData = JSON.parse(localStorage.getItem('nirala_products') || '[]');
-          if (productsData.length === 0) {
-            const res = await fetch('data/products.json', { cache: 'no-store' });
-            productsData = await res.json();
-          }
-        }
+        productsData = window.NiralaStorage
+          ? await window.NiralaStorage.getProducts()
+          : await (await fetch('data/products.json', { cache: 'no-store' })).json();
       } catch (e) {
         productsData = JSON.parse(localStorage.getItem('nirala_products') || '[]');
       }
 
-      // 2. Spares via NiralaStorage (IndexedDB + localStorage + JSON)
       try {
-        if (window.NiralaStorage) {
-          sparesData = await window.NiralaStorage.getSpares();
-        } else {
-          sparesData = JSON.parse(localStorage.getItem('nirala_spares') || '[]');
-          if (sparesData.length === 0) {
-            const res = await fetch('data/spares.json', { cache: 'no-store' });
-            sparesData = await res.json();
-          }
-        }
+        sparesData = window.NiralaStorage
+          ? await window.NiralaStorage.getSpares()
+          : await (await fetch('data/spares.json', { cache: 'no-store' })).json();
       } catch (e) {
         sparesData = JSON.parse(localStorage.getItem('nirala_spares') || '[]');
       }
 
-      // 3. Gallery via NiralaStorage (IndexedDB + localStorage + JSON)
       try {
-        if (window.NiralaStorage) {
-          galleryData = await window.NiralaStorage.getGallery();
-        } else {
-          galleryData = JSON.parse(localStorage.getItem('nirala_gallery') || 'null');
-          if (!galleryData || !Array.isArray(galleryData.photos)) {
-            const res = await fetch(isServerMode ? '/api/gallery' : 'data/gallery.json', { cache: 'no-store' });
-            galleryData = await res.json();
-          }
-        }
+        galleryData = window.NiralaStorage
+          ? await window.NiralaStorage.getGallery()
+          : await (await fetch('data/gallery.json', { cache: 'no-store' })).json();
       } catch (e) {
         galleryData = JSON.parse(localStorage.getItem('nirala_gallery') || '{"videos":[],"photos":[]}');
       }
 
-      updateCountBadges();
-      renderItems();
+      if (!Array.isArray(productsData)) productsData = [];
+      if (!Array.isArray(sparesData)) sparesData = [];
+      if (!galleryData || typeof galleryData !== 'object') galleryData = { videos: [], photos: [] };
+      if (!Array.isArray(galleryData.videos)) galleryData.videos = [];
+      if (!Array.isArray(galleryData.photos)) galleryData.photos = [];
+
+      updateCounts();
+      switchSection(readInitialSectionFromUrl(), false);
     }
 
-    function updateCountBadges() {
-      document.getElementById('productsCountBadge').textContent = productsData.length;
-      document.getElementById('sparesCountBadge').textContent = sparesData.length;
-      document.getElementById('galleryCountBadge').textContent = (galleryData.videos.length + galleryData.photos.length);
+    function updateCounts() {
+      const pLen = productsData.length;
+      const sLen = sparesData.length;
+      const phLen = galleryData.photos.length;
+      const vLen = galleryData.videos.length;
+
+      document.getElementById('menuCountProducts').textContent = pLen;
+      document.getElementById('menuCountSpares').textContent = sLen;
+      document.getElementById('menuCountGallery').textContent = phLen + vLen;
+
+      document.getElementById('kpiProducts').textContent = pLen;
+      document.getElementById('kpiSpares').textContent = sLen;
+      document.getElementById('kpiPhotos').textContent = phLen;
+      document.getElementById('kpiVideos').textContent = vLen;
     }
 
-    // Persist changes to backend JSON and localStorage
-    async function saveCurrentDataset() {
-      if (currentTab === 'products') {
-        if (window.NiralaStorage) {
-          await window.NiralaStorage.saveProducts(productsData, true);
-        } else {
-          localStorage.setItem('nirala_products', JSON.stringify(productsData));
-        }
-        showToast('Products & Engineering Specs saved!');
-      } else if (currentTab === 'spares') {
-        if (window.NiralaStorage) {
-          await window.NiralaStorage.saveSpares(sparesData, true);
-        } else {
-          localStorage.setItem('nirala_spares', JSON.stringify(sparesData));
-        }
-        showToast('Machine Spares saved!');
-      } else if (currentTab === 'gallery') {
-        if (window.NiralaStorage) {
-          await window.NiralaStorage.saveGallery(galleryData, true);
-        } else {
-          localStorage.setItem('nirala_gallery', JSON.stringify(galleryData));
-          if (isServerMode) {
-            await fetch('/api/gallery', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(galleryData)
-            });
-          }
-        }
-        showToast('Gallery media saved!');
+    async function persistDataset(datasetName) {
+      if (datasetName === 'products') {
+        if (window.NiralaStorage) await window.NiralaStorage.saveProducts(productsData, true);
+        else localStorage.setItem('nirala_products', JSON.stringify(productsData));
+        showToast('Products catalog updated!');
+      } else if (datasetName === 'spares') {
+        if (window.NiralaStorage) await window.NiralaStorage.saveSpares(sparesData, true);
+        else localStorage.setItem('nirala_spares', JSON.stringify(sparesData));
+        showToast('Machine spares catalog updated!');
+      } else if (datasetName === 'gallery') {
+        if (window.NiralaStorage) await window.NiralaStorage.saveGallery(galleryData, true);
+        else localStorage.setItem('nirala_gallery', JSON.stringify(galleryData));
+        showToast('Media gallery updated!');
       }
-      updateCountBadges();
-      renderItems();
+      updateCounts();
+      renderCurrentSection();
     }
 
-    // Render Cards Grid
-    function renderItems() {
-      const container = document.getElementById('adminItemsGrid');
-      const q = (document.getElementById('adminSearchInput').value || '').toLowerCase().trim();
-      container.innerHTML = '';
+    function renderCurrentSection() {
+      if (currentSection === 'products') renderProducts();
+      else if (currentSection === 'spares') renderSpares();
+      else if (currentSection === 'gallery') renderGallery();
+    }
 
-      if (currentTab === 'products') {
-        const filtered = productsData.filter(p => 
-          !q || p.title.toLowerCase().includes(q) || 
-          (p.description || '').toLowerCase().includes(q) || 
-          (p.category || '').toLowerCase().includes(q) ||
-          (p.parameters || []).some(param => param.key.toLowerCase().includes(q) || param.val.toLowerCase().includes(q))
-        );
+    // Render Products (uses real index in productsData!)
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const q = (document.getElementById('productsSearchInput').value || '').toLowerCase().trim();
 
-        if (filtered.length === 0) {
-          container.innerHTML = `<div style="grid-column: 1/-1; padding: 40px; text-align: center; color: var(--admin-muted);">No products match your search.</div>`;
-          return;
-        }
-
-        filtered.forEach((item, index) => {
-          const card = document.createElement('div');
-          card.className = 'admin-item-card';
-          const paramCount = (item.parameters || []).length;
-          const typeCount = (item.manufacturedTypes || []).length;
-
-          card.innerHTML = `
-            <div class="admin-card-media">
-              <span class="admin-card-badge">${item.id || '#' + (index + 1)} · ${item.categoryLabel || item.category}</span>
-              <img src="${item.image}" alt="${item.title}" onerror="this.src='images/stage-1-inspection.jpg'" />
-            </div>
-            <div class="admin-card-content">
-              <h3 class="admin-card-title">${item.title}</h3>
-              <p class="admin-card-desc">${item.description}</p>
-              
-              <div class="admin-specs-summary-strip">
-                <span>⚙️ ${paramCount} Technical Specs</span>
-                <span>🏭 ${typeCount} Sub-Types</span>
-              </div>
-
-              <div class="admin-tags-row">
-                ${(item.tags || []).map(t => `<span class="admin-tag-pill">${t}</span>`).join('')}
-              </div>
-              <div class="admin-card-footer">
-                <a href="${item.link || 'sprockets.html'}" target="_blank" style="color: var(--admin-gold); font-size: 0.8rem; text-decoration: none;">View Page ↗</a>
-                <div class="admin-card-footer-btns">
-                  <a href="edit-product.html?index=${index}" class="admin-btn admin-btn-primary" style="text-decoration: none;">✏️ Edit Product</a>
-                  <button type="button" class="admin-btn admin-btn-danger" onclick="deleteProduct(${index})">🗑️</button>
-                </div>
-              </div>
-            </div>
-          `;
-          container.appendChild(card);
+      const entries = productsData
+        .map((item, realIndex) => ({ item, realIndex }))
+        .filter(({ item }) => {
+          const matchesCat = productsCategoryFilter === 'all' || (item.category || '').toLowerCase() === productsCategoryFilter;
+          const matchesQuery = !q ||
+            (item.title || '').toLowerCase().includes(q) ||
+            (item.description || '').toLowerCase().includes(q) ||
+            (item.category || '').toLowerCase().includes(q) ||
+            (item.tags || []).some(t => t.toLowerCase().includes(q)) ||
+            (item.parameters || []).some(p => (p.key || '').toLowerCase().includes(q) || (p.val || '').toLowerCase().includes(q));
+          return matchesCat && matchesQuery;
         });
 
-      } else if (currentTab === 'spares') {
-        const filtered = sparesData.filter(s => 
-          !q || s.title.toLowerCase().includes(q) || (s.description || '').toLowerCase().includes(q) || (s.badge || '').toLowerCase().includes(q)
-        );
+      document.getElementById('productsResultsCount').textContent = `Showing ${entries.length} of ${productsData.length}`;
+      grid.innerHTML = '';
 
-        if (filtered.length === 0) {
-          container.innerHTML = `<div style="grid-column: 1/-1; padding: 40px; text-align: center; color: var(--admin-muted);">No machine spares match your search.</div>`;
-          return;
-        }
+      if (entries.length === 0) {
+        grid.innerHTML = `<div class="empty-grid-state"><strong>No gear products match your filter.</strong><br/>Try clearing the search box or choosing "All Products".</div>`;
+        return;
+      }
 
-        filtered.forEach((item, index) => {
-          const card = document.createElement('div');
-          card.className = 'admin-item-card';
-          card.innerHTML = `
-            <div class="admin-card-media">
-              <span class="admin-card-badge">${item.badge || 'SPARE ' + (index + 1)}</span>
-              <img src="${item.image}" alt="${item.title}" onerror="this.src='images/stage-2-turning.jpg'" />
+      entries.forEach(({ item, realIndex }) => {
+        const card = document.createElement('article');
+        card.className = 'item-card';
+        const paramCount = (item.parameters || []).length;
+        const typeCount = (item.manufacturedTypes || []).length;
+        const badgeText = escapeHtml(item.id || `#${String(realIndex + 1).padStart(2, '0')}`);
+        const catText = escapeHtml(item.categoryLabel || item.category || 'Gear');
+
+        card.innerHTML = `
+          <div class="item-card-media">
+            <span class="item-card-badge">${badgeText}</span>
+            <span class="item-card-type-pill">${catText}</span>
+            <img src="${escapeHtml(item.image || 'images/stage-1-inspection.jpg')}" alt="${escapeHtml(item.title)}" onerror="this.onerror=null;this.src='images/stage-1-inspection.jpg'" />
+          </div>
+          <div class="item-card-body">
+            <h3 class="item-card-title">${escapeHtml(item.title)}</h3>
+            <p class="item-card-desc">${escapeHtml(item.description || '')}</p>
+            <div class="item-specs-strip">
+              <span>⚙️ ${paramCount} Technical Specs</span>
+              <span>🏭 ${typeCount} Sub-Types</span>
             </div>
-            <div class="admin-card-content">
-              <h3 class="admin-card-title">${item.title}</h3>
-              <p class="admin-card-desc">${item.description}</p>
-              <div class="admin-tags-row">
-                ${(item.tags || []).map(t => `<span class="admin-tag-pill">${t}</span>`).join('')}
-              </div>
-              <div class="admin-card-footer">
-                <small style="color: var(--admin-muted);">Category: <code>${item.category}</code></small>
-                <div class="admin-card-footer-btns">
-                  <a href="edit-spare.html?index=${index}" class="admin-btn admin-btn-primary" style="text-decoration: none;">✏️ Edit Spare</a>
-                  <button type="button" class="admin-btn admin-btn-danger" onclick="deleteSpare(${index})">🗑️</button>
-                </div>
+            <div class="item-tags-row">
+              ${(item.tags || []).slice(0, 4).map(t => `<span class="item-tag">${escapeHtml(t)}</span>`).join('')}
+            </div>
+            <div class="item-card-footer">
+              <a href="${escapeHtml(item.link || 'products.html')}" target="_blank" class="item-card-link">View Page ↗</a>
+              <div class="item-card-actions">
+                <a href="edit-product.html?index=${realIndex}" class="admin-btn admin-btn-primary admin-btn-sm">✏️ Edit</a>
+                <button type="button" class="admin-btn admin-btn-danger admin-btn-sm" onclick="deleteProduct(${realIndex})">🗑️</button>
               </div>
             </div>
-          `;
-          container.appendChild(card);
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Render Spares (uses real index in sparesData!)
+    function renderSpares() {
+      const grid = document.getElementById('sparesGrid');
+      const q = (document.getElementById('sparesSearchInput').value || '').toLowerCase().trim();
+
+      const entries = sparesData
+        .map((item, realIndex) => ({ item, realIndex }))
+        .filter(({ item }) => {
+          const matchesCat = sparesCategoryFilter === 'all' || (item.category || '').toLowerCase() === sparesCategoryFilter;
+          const matchesQuery = !q ||
+            (item.title || '').toLowerCase().includes(q) ||
+            (item.description || '').toLowerCase().includes(q) ||
+            (item.badge || '').toLowerCase().includes(q) ||
+            (item.category || '').toLowerCase().includes(q) ||
+            (item.tags || []).some(t => t.toLowerCase().includes(q));
+          return matchesCat && matchesQuery;
         });
 
-      } else if (currentTab === 'gallery') {
-        const items = [
-          ...galleryData.videos.map((v, i) => ({ ...v, _type: 'video', _idx: i, image: v.videoSrc })),
-          ...galleryData.photos.map((p, i) => ({ ...p, _type: 'photo', _idx: i, image: p.img }))
-        ];
+      document.getElementById('sparesResultsCount').textContent = `Showing ${entries.length} of ${sparesData.length}`;
+      grid.innerHTML = '';
 
-        const filtered = items.filter(g => 
-          !q || g.title.toLowerCase().includes(q) || (g.desc || '').toLowerCase().includes(q) || (g.badge || g.tag || '').toLowerCase().includes(q)
-        );
+      if (entries.length === 0) {
+        grid.innerHTML = `<div class="empty-grid-state"><strong>No machine spares match your filter.</strong><br/>Try clearing your search or selecting "All Spares".</div>`;
+        return;
+      }
 
-        if (filtered.length === 0) {
-          container.innerHTML = `<div style="grid-column: 1/-1; padding: 40px; text-align: center; color: var(--admin-muted);">No gallery items match your search.</div>`;
-          return;
-        }
+      entries.forEach(({ item, realIndex }) => {
+        const card = document.createElement('article');
+        card.className = 'item-card';
+        const badgeText = escapeHtml(item.badge || `SPARE ${realIndex + 1}`);
+        const catText = escapeHtml((item.category || 'sealing').toUpperCase());
 
-        filtered.forEach(item => {
-          const card = document.createElement('div');
-          card.className = 'admin-item-card';
-          const isVideo = item._type === 'video';
-          card.innerHTML = `
-            <div class="admin-card-media">
-              <span class="admin-card-badge">${isVideo ? '🎬 VIDEO' : '📷 PHOTO'} · ${item.badge || item.tag || 'GALLERY'}</span>
-              ${isVideo ? 
-                `<video src="${item.videoSrc}" muted preload="metadata"></video>` : 
-                `<img src="${item.img}" alt="${item.title}" onerror="this.src='images/stage-1-inspection.jpg'" />`
-              }
+        card.innerHTML = `
+          <div class="item-card-media">
+            <span class="item-card-badge">${badgeText}</span>
+            <span class="item-card-type-pill">${catText}</span>
+            <img src="${escapeHtml(item.image || 'images/stage-2-turning.jpg')}" alt="${escapeHtml(item.title)}" onerror="this.onerror=null;this.src='images/stage-2-turning.jpg'" />
+          </div>
+          <div class="item-card-body">
+            <h3 class="item-card-title">${escapeHtml(item.title)}</h3>
+            <p class="item-card-desc">${escapeHtml(item.description || '')}</p>
+            <div class="item-tags-row">
+              ${(item.tags || []).slice(0, 4).map(t => `<span class="item-tag">${escapeHtml(t)}</span>`).join('')}
             </div>
-            <div class="admin-card-content">
-              <h3 class="admin-card-title">${item.title}</h3>
-              <p class="admin-card-desc">${item.desc || ''}</p>
-              <div class="admin-card-footer">
-                <small style="color: var(--admin-muted);">${isVideo ? item.duration : (item.stage || 'Captures')}</small>
-                <div class="admin-card-footer-btns">
-                  <button type="button" class="admin-btn admin-btn-outline" onclick="editGalleryItem('${item._type}', ${item._idx})">✏️ Edit</button>
-                  <button type="button" class="admin-btn admin-btn-danger" onclick="deleteGalleryItem('${item._type}', ${item._idx})">🗑️</button>
-                </div>
+            <div class="item-card-footer">
+              <span style="font-size: 0.78rem; color: var(--text-muted); font-family: 'DM Mono', monospace;">#${realIndex + 1} · ${escapeHtml(item.category || '')}</span>
+              <div class="item-card-actions">
+                <a href="edit-spare.html?index=${realIndex}" class="admin-btn admin-btn-primary admin-btn-sm">✏️ Edit</a>
+                <button type="button" class="admin-btn admin-btn-danger admin-btn-sm" onclick="deleteSpare(${realIndex})">🗑️</button>
               </div>
             </div>
-          `;
-          container.appendChild(card);
-        });
-      }
+          </div>
+        `;
+        grid.appendChild(card);
+      });
     }
 
-    // Main Tab Switching
-    document.querySelectorAll('.admin-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        currentTab = tab.getAttribute('data-tab');
-        
-        const addBtn = document.getElementById('addNewItemBtn');
-        if (currentTab === 'products') addBtn.innerHTML = '<span>+ Add New Product</span>';
-        else if (currentTab === 'spares') addBtn.innerHTML = '<span>+ Add New Machine Spare</span>';
-        else if (currentTab === 'gallery') addBtn.innerHTML = '<span>+ Add New Gallery Media</span>';
+    // Render Media Gallery (Photos & Videos)
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      const q = (document.getElementById('gallerySearchInput').value || '').toLowerCase().trim();
 
-        document.getElementById('adminSearchInput').value = '';
-        renderItems();
+      const combined = [
+        ...galleryData.videos.map((v, i) => ({ ...v, _type: 'video', _idx: i })),
+        ...galleryData.photos.map((p, i) => ({ ...p, _type: 'photo', _idx: i }))
+      ];
+
+      const filtered = combined.filter(item => {
+        let matchesFilter = true;
+        if (galleryTypeFilter === 'photo') matchesFilter = item._type === 'photo';
+        else if (galleryTypeFilter === 'video') matchesFilter = item._type === 'video';
+        else if (galleryTypeFilter !== 'all') matchesFilter = item._type === 'photo' && (item.category || '').toLowerCase() === galleryTypeFilter;
+
+        const matchesQuery = !q ||
+          (item.title || '').toLowerCase().includes(q) ||
+          (item.desc || '').toLowerCase().includes(q) ||
+          (item.badge || item.tag || '').toLowerCase().includes(q) ||
+          (item.stage || item.duration || '').toLowerCase().includes(q);
+        return matchesFilter && matchesQuery;
+      });
+
+      document.getElementById('galleryResultsCount').textContent = `Showing ${filtered.length} of ${combined.length}`;
+      grid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-grid-state"><strong>No gallery media matches your filter.</strong><br/>Click "+ Add Photo" or "+ Add Video" to add media.</div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const isVideo = item._type === 'video';
+        const card = document.createElement('article');
+        card.className = 'item-card';
+        const badgeText = escapeHtml(isVideo ? (item.tag || 'VIDEO') : (item.badge || 'PHOTO'));
+        const metaRight = escapeHtml(isVideo ? (item.duration || 'WORKSHOP FOOTAGE') : (item.stage || (item.category || 'gallery').toUpperCase()));
+
+        card.innerHTML = `
+          <div class="item-card-media">
+            <span class="item-card-badge">${badgeText}</span>
+            <span class="item-card-type-pill">${isVideo ? '🎬 VIDEO' : '📷 PHOTO'}</span>
+            ${isVideo
+              ? `<video src="${escapeHtml(item.videoSrc || '')}" muted preload="metadata" controls></video>`
+              : `<img src="${escapeHtml(item.img || 'images/stage-1-inspection.jpg')}" alt="${escapeHtml(item.title)}" onerror="this.onerror=null;this.src='images/stage-1-inspection.jpg'" />`
+            }
+          </div>
+          <div class="item-card-body">
+            <h3 class="item-card-title">${escapeHtml(item.title)}</h3>
+            <p class="item-card-desc">${escapeHtml(item.desc || '')}</p>
+            <div class="item-card-footer">
+              <span style="font-size: 0.78rem; color: var(--text-muted); font-family: 'DM Mono', monospace;">${metaRight}</span>
+              <div class="item-card-actions">
+                <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="editGalleryItem('${item._type}', ${item._idx})">✏️ Edit</button>
+                <button type="button" class="admin-btn admin-btn-danger admin-btn-sm" onclick="deleteGalleryItem('${item._type}', ${item._idx})">🗑️</button>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Delete Handlers (receive real array index)
+    window.deleteProduct = function(realIndex) {
+      const target = productsData[realIndex];
+      if (!target) return;
+      if (confirm(`Delete product "${target.title}"? This removes it from the catalog.`)) {
+        productsData.splice(realIndex, 1);
+        persistDataset('products');
+      }
+    };
+
+    window.deleteSpare = function(realIndex) {
+      const target = sparesData[realIndex];
+      if (!target) return;
+      if (confirm(`Delete machine spare "${target.title}"?`)) {
+        sparesData.splice(realIndex, 1);
+        persistDataset('spares');
+      }
+    };
+
+    window.deleteGalleryItem = function(type, realIndex) {
+      const isVideo = type === 'video';
+      const target = isVideo ? galleryData.videos[realIndex] : galleryData.photos[realIndex];
+      if (!target) return;
+      if (confirm(`Delete gallery ${isVideo ? 'video' : 'photo'} "${target.title}"?`)) {
+        if (isVideo) galleryData.videos.splice(realIndex, 1);
+        else galleryData.photos.splice(realIndex, 1);
+        persistDataset('gallery');
+      }
+    };
+
+    // Filter Pills & Search Listeners
+    document.querySelectorAll('#productsFilterBar .filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#productsFilterBar .filter-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        productsCategoryFilter = pill.getAttribute('data-cat');
+        renderProducts();
       });
     });
+    document.getElementById('productsSearchInput').addEventListener('input', renderProducts);
 
-    // Search Input
-    document.getElementById('adminSearchInput').addEventListener('input', () => {
-      renderItems();
-    });
-
-    // Modal & Subtabs Handling
-    const modal = document.getElementById('itemModal');
-    const modalWindow = document.getElementById('itemModalWindow');
-    const modalCloseBtn = document.getElementById('modalCloseBtn');
-    const modalCancelBtn = document.getElementById('modalCancelBtn');
-    const modalFullscreenBtn = document.getElementById('modalFullscreenBtn');
-    const fullscreenBtnIcon = document.getElementById('fullscreenBtnIcon');
-    const fullscreenBtnText = document.getElementById('fullscreenBtnText');
-    const itemForm = document.getElementById('itemForm');
-    const productSubtabsBar = document.getElementById('productSubtabsBar');
-    let isFullscreenMode = false;
-
-    function toggleFullscreenModal() {
-      isFullscreenMode = !isFullscreenMode;
-      modalWindow.classList.toggle('fullscreen-mode', isFullscreenMode);
-      modal.classList.toggle('fullscreen-active', isFullscreenMode);
-      if (isFullscreenMode) {
-        fullscreenBtnIcon.textContent = '🗗';
-        fullscreenBtnText.textContent = 'Windowed View';
-        modalFullscreenBtn.setAttribute('title', 'Switch to Windowed Popup');
-      } else {
-        fullscreenBtnIcon.textContent = '⛶';
-        fullscreenBtnText.textContent = 'Full Page';
-        modalFullscreenBtn.setAttribute('title', 'Switch to Full Page Workspace');
-      }
-    }
-    if (modalFullscreenBtn) {
-      modalFullscreenBtn.addEventListener('click', toggleFullscreenModal);
-    }
-
-    // Keyboard navigation: Escape key closes modal
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('open')) {
-        closeModal();
-      }
-    });
-
-    function switchModalSubtab(subtabId) {
-      document.querySelectorAll('.modal-subtab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-subtab') === subtabId);
-      });
-      document.querySelectorAll('.modal-tab-content').forEach(content => {
-        content.classList.toggle('active', content.id === `subtab-${subtabId}`);
-      });
-      if (subtabId === 'types') {
-        checkTypesEmptyState();
-      }
-    }
-
-    document.querySelectorAll('.modal-subtab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        switchModalSubtab(btn.getAttribute('data-subtab'));
+    document.querySelectorAll('#sparesFilterBar .filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#sparesFilterBar .filter-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        sparesCategoryFilter = pill.getAttribute('data-cat');
+        renderSpares();
       });
     });
+    document.getElementById('sparesSearchInput').addEventListener('input', renderSpares);
 
-    function openModal(title, isProduct = false) {
-      document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalBadge').textContent = isProduct ? 'PRODUCT SPECIFICATIONS & SUB-FAMILIES' : 'CATALOG ITEM';
-      productSubtabsBar.style.display = isProduct ? 'flex' : 'none';
-      switchModalSubtab('basic');
-      modal.classList.add('open');
-      if (isProduct) {
-        checkTypesEmptyState();
-      }
+    document.querySelectorAll('#galleryFilterBar .filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#galleryFilterBar .filter-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        galleryTypeFilter = pill.getAttribute('data-filter');
+        renderGallery();
+      });
+    });
+    document.getElementById('gallerySearchInput').addEventListener('input', renderGallery);
+
+    // ==========================================
+    // GALLERY MODAL (PHOTO & VIDEO SUPPORT)
+    // ==========================================
+    const galleryModal = document.getElementById('galleryModal');
+    const galleryForm = document.getElementById('galleryForm');
+    const galleryMediaSrcInput = document.getElementById('galleryMediaSrc');
+    const galleryFileInput = document.getElementById('galleryFileInput');
+
+    function setGalleryMediaTypeUI(type, lockType = false) {
+      const isVideo = type === 'video';
+      document.getElementById('galleryMediaType').value = isVideo ? 'video' : 'photo';
+
+      document.querySelectorAll('#mediaTypeSwitcher .media-type-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-media-type') === type);
+        btn.disabled = lockType;
+      });
+
+      document.getElementById('galleryCategoryGroup').style.display = isVideo ? 'none' : 'block';
+      document.getElementById('galleryBadgeLabel').textContent = isVideo ? 'Video Tag / Category *' : 'Photo Badge *';
+      document.getElementById('galleryBadge').placeholder = isVideo ? 'e.g. GEAR HOBBING' : 'e.g. WORKSHOP LIVE';
+      document.getElementById('galleryMetaExtraLabel').textContent = isVideo ? 'Duration / Label' : 'Stage Label (Optional)';
+      document.getElementById('galleryMetaExtra').placeholder = isVideo ? 'e.g. WORKSHOP FOOTAGE' : 'e.g. STAGE 01';
+      document.getElementById('galleryMediaSrcLabel').textContent = isVideo ? 'Video File Path / URL *' : 'Image Path or Upload Photo *';
+      document.getElementById('galleryMediaSrc').placeholder = isVideo ? 'e.g. images/tested.mp4' : 'e.g. images/stage-1-inspection.jpg';
+      document.getElementById('galleryUploadLabel').style.display = isVideo ? 'none' : 'inline-flex';
+      document.getElementById('galleryMediaHelp').textContent = isVideo
+        ? 'Enter the path to an MP4/WebM video file in the images/ folder or a direct video URL.'
+        : 'Upload a photo from your computer (auto-compressed) or enter an image file path.';
+
+      updateGalleryPreview(galleryMediaSrcInput.value.trim(), type);
     }
 
-    function closeModal() {
-      modal.classList.remove('open');
-      if (isFullscreenMode) {
-        toggleFullscreenModal();
-      }
-      itemForm.reset();
-      document.getElementById('editIndex').value = '-1';
-      document.getElementById('paramsBuilderList').innerHTML = '';
-      document.getElementById('typesBuilderList').innerHTML = '';
-      const fInput = document.getElementById('itemImageFileInput');
-      if (fInput) fInput.value = '';
-      updateModalImagePreview('');
-    }
+    function updateGalleryPreview(src, type) {
+      const box = document.getElementById('galleryPreviewBox');
+      const img = document.getElementById('galleryPreviewImg');
+      const vid = document.getElementById('galleryPreviewVideo');
+      const info = document.getElementById('galleryPreviewInfo');
 
-    function updateModalImagePreview(src) {
-      const box = document.getElementById('itemImagePreviewBox');
-      const thumb = document.getElementById('itemImagePreviewThumb');
-      const info = document.getElementById('itemImagePreviewInfo');
-      if (!box || !thumb || !info) return;
-      if (src && (src.startsWith('data:image') || src.startsWith('images/') || src.startsWith('http'))) {
-        thumb.src = src;
-        info.textContent = src.startsWith('data:image') ? 'Uploaded & Compressed Image Ready' : src;
-        box.style.display = 'flex';
-      } else {
+      if (!src) {
         box.style.display = 'none';
+        img.style.display = 'none';
+        vid.style.display = 'none';
+        return;
+      }
+
+      box.style.display = 'flex';
+      if (type === 'video') {
+        img.style.display = 'none';
+        vid.style.display = 'block';
+        vid.src = src;
+        info.textContent = src;
+      } else {
+        vid.style.display = 'none';
+        img.style.display = 'block';
+        img.src = src;
+        info.textContent = src.startsWith('data:image') ? 'Compressed photo ready for upload' : src;
       }
     }
 
-    const itemImageInput = document.getElementById('itemImage');
-    const itemImageFileInput = document.getElementById('itemImageFileInput');
-    const itemImageClearBtn = document.getElementById('itemImageClearBtn');
-
-    if (itemImageInput) {
-      itemImageInput.addEventListener('input', () => {
-        updateModalImagePreview(itemImageInput.value.trim());
+    document.querySelectorAll('#mediaTypeSwitcher .media-type-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        setGalleryMediaTypeUI(btn.getAttribute('data-media-type'), false);
       });
-    }
-
-    if (itemImageFileInput) {
-      itemImageFileInput.addEventListener('change', async (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        showToast('Compressing image...');
-        let compressed = '';
-        if (window.NiralaStorage && typeof window.NiralaStorage.compressImage === 'function') {
-          compressed = await window.NiralaStorage.compressImage(file);
-        } else {
-          compressed = await new Promise(res => {
-            const reader = new FileReader();
-            reader.onload = ev => res(ev.target.result);
-            reader.readAsDataURL(file);
-          });
-        }
-        itemImageInput.value = compressed;
-        updateModalImagePreview(compressed);
-        showToast('Photo uploaded & compressed successfully!');
-      });
-    }
-
-    if (itemImageClearBtn) {
-      itemImageClearBtn.addEventListener('click', () => {
-        itemImageInput.value = '';
-        if (itemImageFileInput) itemImageFileInput.value = '';
-        updateModalImagePreview('');
-      });
-    }
-
-    modalCloseBtn.addEventListener('click', closeModal);
-    modalCancelBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
     });
 
-    // Dynamic Parameter Row Injection
-    function addParamRow(key = '', val = '') {
-      const container = document.getElementById('paramsBuilderList');
-      const row = document.createElement('div');
-      row.className = 'param-row-item';
-      row.innerHTML = `
-        <input type="text" class="param-key-input" placeholder="PARAMETER (e.g. MAXIMUM DIAMETER)" value="${key}" required />
-        <input type="text" class="param-val-input" placeholder="SPECIFICATION (e.g. DIA MAX UPTO 1000MM)" value="${val}" required />
-        <button type="button" class="param-remove-btn" title="Remove Parameter" onclick="this.closest('.param-row-item').remove()">&times;</button>
-      `;
-      container.appendChild(row);
-    }
-    document.getElementById('addParamBtn').addEventListener('click', () => addParamRow());
-
-    // Check Manufactured Types Empty State
-    function checkTypesEmptyState() {
-      const container = document.getElementById('typesBuilderList');
-      const cards = container.querySelectorAll('.type-card-item');
-      let emptyMsg = container.querySelector('.empty-builder-state');
-      if (cards.length === 0) {
-        if (!emptyMsg) {
-          emptyMsg = document.createElement('div');
-          emptyMsg.className = 'empty-builder-state';
-          emptyMsg.innerHTML = `
-            <div class="empty-icon">🏭</div>
-            <h4>No Manufactured Sub-Types Added Yet</h4>
-            <p>Configure sub-variants (like Type A Plate, Type B Hub, Type C Double Hub) that appear on the product specification page.</p>
-            <button type="button" class="admin-btn admin-btn-primary" onclick="addTypeCard()">+ Add First Sub-Type</button>
-          `;
-          container.appendChild(emptyMsg);
-        }
-      } else if (emptyMsg) {
-        emptyMsg.remove();
-      }
-    }
-
-    // Dynamic Sub-Type Card Injection
-    function addTypeCard(t = {}) {
-      const container = document.getElementById('typesBuilderList');
-      const emptyMsg = container.querySelector('.empty-builder-state');
-      if (emptyMsg) emptyMsg.remove();
-
-      const card = document.createElement('div');
-      card.className = 'type-card-item';
-      const existingCards = container.querySelectorAll('.type-card-item').length;
-      const defaultNum = t.num || `TYPE #${String(existingCards + 1).padStart(2, '0')}`;
-      const defaultBadge = t.badge || '';
-      const defaultTitle = t.title || '';
-
-      card.innerHTML = `
-        <div class="type-card-top-bar">
-          <div class="type-card-badge-preview">
-            <span class="type-pill">${defaultNum}</span>
-            <strong style="color: #fff; font-size: 0.95rem;">${defaultTitle || 'New Manufactured Sub-Type'}</strong>
-          </div>
-          <button type="button" class="type-delete-action-btn" title="Remove Sub-Type" onclick="this.closest('.type-card-item').remove(); checkTypesEmptyState();">
-            <span>&times; Remove Sub-Type</span>
-          </button>
-        </div>
-        <div class="type-fields-grid-3">
-          <div>
-            <label class="field-label-mini">Variant Code</label>
-            <input type="text" class="type-num-input" placeholder="e.g. TYPE #01" value="${defaultNum}" oninput="this.closest('.type-card-item').querySelector('.type-pill').textContent = this.value || 'TYPE'" />
-          </div>
-          <div>
-            <label class="field-label-mini">Mini Tag / Badge</label>
-            <input type="text" class="type-badge-input" placeholder="e.g. SIMPLEX / PLATE" value="${defaultBadge}" />
-          </div>
-          <div>
-            <label class="field-label-mini">Sub-Type Title *</label>
-            <input type="text" class="type-title-input" placeholder="e.g. TYPE A SPROCKET (PLATE WHEEL)" value="${defaultTitle}" required oninput="this.closest('.type-card-item').querySelector('strong').textContent = this.value || 'New Manufactured Sub-Type'" />
-          </div>
-        </div>
-        <div style="margin-bottom: 12px;">
-          <label class="field-label-mini">Engineering Description & Scope</label>
-          <textarea class="type-desc-input" rows="2" placeholder="Sub-type engineering description, tooth hardening notes, and construction standard...">${t.desc || ''}</textarea>
-        </div>
-        <div class="form-row">
-          <div>
-            <label class="field-label-mini">Feature Tags (comma-separated)</label>
-            <input type="text" class="type-tags-input" placeholder="Plain Plate, C45 / EN8, Hardened Teeth Opt." value="${(t.tags || []).join(', ')}" />
-          </div>
-          <div>
-            <label class="field-label-mini">Action / Inquiry Link</label>
-            <input type="text" class="type-link-input" placeholder="contact.html?type=Type%20A#quote" value="${t.link || ''}" />
-          </div>
-        </div>
-      `;
-      container.appendChild(card);
-    }
-    document.getElementById('addTypeBtn').addEventListener('click', () => addTypeCard());
-
-    // Edit Product Handler - Opens Dedicated Page
-    window.editProduct = function(index) {
-      window.location.href = `edit-product.html?index=${index}`;
+    window.openGalleryModal = function(type = 'photo') {
+      galleryForm.reset();
+      document.getElementById('galleryEditIndex').value = '-1';
+      document.getElementById('galleryModalBadge').textContent = 'NEW GALLERY MEDIA';
+      document.getElementById('galleryModalTitle').textContent = type === 'video' ? 'Add Production Video' : 'Add Workshop Photo';
+      document.getElementById('galleryCategory').value = 'machining';
+      document.getElementById('galleryBadge').value = type === 'video' ? 'PRODUCTION FOOTAGE' : 'WORKSHOP LIVE';
+      document.getElementById('galleryMetaExtra').value = type === 'video' ? 'WORKSHOP FOOTAGE' : '';
+      setGalleryMediaTypeUI(type, false);
+      galleryModal.classList.add('open');
     };
 
-    window.deleteProduct = function(index) {
-      if (confirm(`Are you sure you want to delete "${productsData[index].title}"?`)) {
-        productsData.splice(index, 1);
-        saveCurrentDataset();
-      }
-    };
-
-    // Edit Spare Handler - Opens Dedicated Page
-    window.editSpare = function(index) {
-      window.location.href = `edit-spare.html?index=${index}`;
-    };
-
-    window.deleteSpare = function(index) {
-      if (confirm(`Are you sure you want to delete "${sparesData[index].title}"?`)) {
-        sparesData.splice(index, 1);
-        saveCurrentDataset();
-      }
-    };
-
-    // Edit Gallery Handler
     window.editGalleryItem = function(type, index) {
       const isVideo = type === 'video';
       const item = isVideo ? galleryData.videos[index] : galleryData.photos[index];
       if (!item) return;
 
-      document.getElementById('editIndex').value = index;
-      document.getElementById('editType').value = isVideo ? 'gallery_video' : 'gallery_photo';
-      document.getElementById('itemTitle').value = item.title;
-      document.getElementById('itemCategory').value = item.category || 'machining';
-      document.getElementById('itemBadge').value = isVideo ? item.tag : (item.badge || '');
-      document.getElementById('itemImage').value = isVideo ? item.videoSrc : item.img;
-      document.getElementById('itemDesc').value = item.desc || '';
-      document.getElementById('tagsGroup').style.display = 'none';
-      openModal(`Edit Gallery ${isVideo ? 'Video' : 'Photo'}: ${item.title}`, false);
-      updateModalImagePreview(isVideo ? '' : item.img);
+      galleryForm.reset();
+      document.getElementById('galleryEditIndex').value = String(index);
+      document.getElementById('galleryModalBadge').textContent = isVideo ? 'EDIT VIDEO CLIP' : 'EDIT GALLERY PHOTO';
+      document.getElementById('galleryModalTitle').textContent = `Edit: ${item.title || 'Media Item'}`;
+      document.getElementById('galleryTitle').value = item.title || '';
+      document.getElementById('galleryCategory').value = item.category || 'machining';
+      document.getElementById('galleryBadge').value = isVideo ? (item.tag || '') : (item.badge || '');
+      document.getElementById('galleryMetaExtra').value = isVideo ? (item.duration || 'WORKSHOP FOOTAGE') : (item.stage || '');
+      document.getElementById('galleryMediaSrc').value = isVideo ? (item.videoSrc || '') : (item.img || '');
+      document.getElementById('galleryDesc').value = item.desc || '';
+
+      setGalleryMediaTypeUI(type, true);
+      galleryModal.classList.add('open');
     };
 
-    window.deleteGalleryItem = function(type, index) {
-      const isVideo = type === 'video';
-      const item = isVideo ? galleryData.videos[index] : galleryData.photos[index];
-      if (confirm(`Delete gallery item "${item.title}"?`)) {
-        if (isVideo) galleryData.videos.splice(index, 1);
-        else galleryData.photos.splice(index, 1);
-        saveCurrentDataset();
-      }
-    };
+    function closeGalleryModal() {
+      galleryModal.classList.remove('open');
+      galleryForm.reset();
+      updateGalleryPreview('', 'photo');
+    }
 
-    // Add New Item Button
-    document.getElementById('addNewItemBtn').addEventListener('click', () => {
-      document.getElementById('editIndex').value = '-1';
-      document.getElementById('editType').value = currentTab;
-      
-      if (currentTab === 'products') {
-        window.location.href = 'edit-product.html?new=true';
-        return;
-      } else if (currentTab === 'spares') {
-        window.location.href = 'edit-spare.html?new=true';
-        return;
-      } else if (currentTab === 'gallery') {
-        document.getElementById('itemBadge').value = 'WORKSHOP LIVE';
-        document.getElementById('itemCategory').value = 'machining';
-        document.getElementById('itemLink').value = '';
-        openModal('Add New Gallery Photo / Video', false);
-      }
+    document.getElementById('galleryModalCloseBtn').addEventListener('click', closeGalleryModal);
+    document.getElementById('galleryModalCancelBtn').addEventListener('click', closeGalleryModal);
+    galleryModal.addEventListener('click', (e) => {
+      if (e.target === galleryModal) closeGalleryModal();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && galleryModal.classList.contains('open')) closeGalleryModal();
     });
 
-    // Form Submit Handler
-    itemForm.addEventListener('submit', (e) => {
+    galleryMediaSrcInput.addEventListener('input', () => {
+      updateGalleryPreview(galleryMediaSrcInput.value.trim(), document.getElementById('galleryMediaType').value);
+    });
+
+    document.getElementById('galleryClearMediaBtn').addEventListener('click', () => {
+      galleryMediaSrcInput.value = '';
+      galleryFileInput.value = '';
+      updateGalleryPreview('', document.getElementById('galleryMediaType').value);
+    });
+
+    galleryFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      showToast('Compressing photo...');
+      const compressed = window.NiralaStorage
+        ? await window.NiralaStorage.compressImage(file, 1280, 1280, 0.82)
+        : await new Promise(res => {
+            const r = new FileReader();
+            r.onload = ev => res(ev.target.result);
+            r.readAsDataURL(file);
+          });
+      galleryMediaSrcInput.value = compressed;
+      updateGalleryPreview(compressed, 'photo');
+      showToast('Photo uploaded & compressed!');
+    });
+
+    galleryForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const idx = parseInt(document.getElementById('editIndex').value, 10);
-      const type = document.getElementById('editType').value;
-      
-      const title = document.getElementById('itemTitle').value.trim();
-      const category = document.getElementById('itemCategory').value.trim();
-      const badge = document.getElementById('itemBadge').value.trim();
-      const image = document.getElementById('itemImage').value.trim();
-      const desc = document.getElementById('itemDesc').value.trim();
-      const rawTags = document.getElementById('itemTags').value.trim();
-      const tags = rawTags ? rawTags.split(',').map(t => t.trim()).filter(Boolean) : [];
-      const link = document.getElementById('itemLink').value.trim();
+      const idx = parseInt(document.getElementById('galleryEditIndex').value, 10);
+      const mediaType = document.getElementById('galleryMediaType').value;
+      const title = document.getElementById('galleryTitle').value.trim();
+      const category = document.getElementById('galleryCategory').value;
+      const badge = document.getElementById('galleryBadge').value.trim();
+      const extra = document.getElementById('galleryMetaExtra').value.trim();
+      const src = document.getElementById('galleryMediaSrc').value.trim();
+      const desc = document.getElementById('galleryDesc').value.trim();
 
-      if (type === 'products') {
-        // Collect Technical Scope Parameters
-        const paramRows = document.querySelectorAll('#paramsBuilderList .param-row-item');
-        const parameters = [];
-        paramRows.forEach(row => {
-          const k = row.querySelector('.param-key-input')?.value.trim();
-          const v = row.querySelector('.param-val-input')?.value.trim();
-          if (k && v) parameters.push({ key: k, val: v });
-        });
-
-        // Collect Matrix
-        const matrixDims = document.getElementById('matrixDimensions').value.trim();
-        const matrixPitch = document.getElementById('matrixPitch').value.trim();
-        const matrixMatHeader = document.getElementById('matrixMaterialsHeader').value.trim();
-        const rawMaterials = document.getElementById('matrixMaterialsList').value.trim();
-        const materials = rawMaterials.split('\n').map(m => m.trim().replace(/^•\s*/, '')).filter(Boolean);
-
-        // Collect Manufactured Types
-        const typeCards = document.querySelectorAll('#typesBuilderList .type-card-item');
-        const manufacturedTypes = [];
-        typeCards.forEach(c => {
-          const tNum = c.querySelector('.type-num-input')?.value.trim();
-          const tBadge = c.querySelector('.type-badge-input')?.value.trim();
-          const tTitle = c.querySelector('.type-title-input')?.value.trim();
-          const tDesc = c.querySelector('.type-desc-input')?.value.trim();
-          const tTagsRaw = c.querySelector('.type-tags-input')?.value.trim();
-          const tLink = c.querySelector('.type-link-input')?.value.trim();
-          if (tTitle) {
-            manufacturedTypes.push({
-              num: tNum || 'TYPE',
-              badge: tBadge || 'SPROCKET',
-              title: tTitle,
-              desc: tDesc || '',
-              tags: tTagsRaw ? tTagsRaw.split(',').map(t => t.trim()).filter(Boolean) : [],
-              link: tLink || 'contact.html#quote'
-            });
-          }
-        });
-
-        const existing = (idx >= 0 ? productsData[idx] : {});
-        const itemObj = {
-          ...existing,
-          id: badge || '#' + String(idx >= 0 ? idx + 1 : productsData.length + 1).padStart(2, '0'),
-          title: title,
-          category: category,
-          categoryLabel: category.charAt(0).toUpperCase() + category.slice(1),
-          image: image,
-          description: desc,
-          tags: tags,
-          link: link || 'sprockets.html',
-          scopeBadge: document.getElementById('scopeBadge').value.trim() || `CUSTOM ${title.toUpperCase()}`,
-          scopeDescription: document.getElementById('scopeDesc').value.trim(),
-          parameters: parameters,
-          matrix: {
-            dimensions: matrixDims || 'DIA MAX UPTO 1000MM',
-            pitchSize: matrixPitch || '¼’’ TO 1-1/2’’ PITCH & 6mm PITCH',
-            materialsHeader: matrixMatHeader || 'Various different materials with or without hardened teeth:',
-            materials: materials
-          },
-          manufacturedTypes: manufacturedTypes
-        };
-
-        if (idx >= 0) {
-          productsData[idx] = itemObj;
-        } else {
-          productsData.push(itemObj);
-        }
-      } else if (type === 'spares') {
-        const itemObj = {
-          id: badge || 'SPARE ' + String(idx >= 0 ? idx + 1 : sparesData.length + 1).padStart(2, '0'),
-          title: title,
-          category: category,
-          badge: badge || 'SPARE',
-          image: image,
-          description: desc,
-          tags: tags,
-          link: link || 'contact.html#quote'
-        };
-
-        if (idx >= 0) {
-          sparesData[idx] = itemObj;
-        } else {
-          sparesData.push(itemObj);
-        }
-      } else if (type === 'gallery' || type === 'gallery_photo') {
-        const itemObj = {
-          category: category || 'machining',
-          title: title,
-          desc: desc,
-          badge: badge || 'WORKSHOP LIVE',
-          img: image,
-          stage: badge || ''
-        };
-
-        if (idx >= 0 && type === 'gallery_photo') {
-          galleryData.photos[idx] = itemObj;
-        } else {
-          galleryData.photos.push(itemObj);
-        }
-      } else if (type === 'gallery_video') {
-        const itemObj = {
-          videoSrc: image,
+      if (mediaType === 'video') {
+        const videoObj = {
+          videoSrc: src,
           tag: badge || 'PRODUCTION FOOTAGE',
-          duration: 'WORKSHOP FOOTAGE',
-          title: title,
-          desc: desc
+          duration: extra || 'WORKSHOP FOOTAGE',
+          title,
+          desc
         };
-
-        if (idx >= 0) {
-          galleryData.videos[idx] = itemObj;
-        } else {
-          galleryData.videos.push(itemObj);
-        }
+        if (idx >= 0 && idx < galleryData.videos.length) galleryData.videos[idx] = videoObj;
+        else galleryData.videos.push(videoObj);
+      } else {
+        const photoObj = {
+          category: category || 'machining',
+          title,
+          desc,
+          badge: badge || 'WORKSHOP LIVE',
+          img: src,
+          stage: extra
+        };
+        if (idx >= 0 && idx < galleryData.photos.length) galleryData.photos[idx] = photoObj;
+        else galleryData.photos.push(photoObj);
       }
 
-      closeModal();
-      saveCurrentDataset();
+      closeGalleryModal();
+      await persistDataset('gallery');
     });
 
-    // Backup JSON Download Handler
+    // ==========================================
+    // BACKUP, EXPORT, IMPORT & SERVER SYNC
+    // ==========================================
+    function triggerJsonDownload(filename, dataObj) {
+      const blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
     document.getElementById('downloadBackupBtn').addEventListener('click', () => {
-      const fullBackup = {
+      triggerJsonDownload(`nirala-catalog-backup-${new Date().toISOString().split('T')[0]}.json`, {
         exportedAt: new Date().toISOString(),
         products: productsData,
         spares: sparesData,
         gallery: galleryData
-      };
-
-      const blob = new Blob([JSON.stringify(fullBackup, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `nirala-catalog-backup-${new Date().toISOString().split('T')[0]}.json`;
-      a.click();
+      });
       showToast('Full catalog backup downloaded!');
     });
 
-    // Initialize
+    window.downloadSingleDataset = function(name) {
+      if (name === 'products') triggerJsonDownload('products.json', productsData);
+      else if (name === 'spares') triggerJsonDownload('spares.json', sparesData);
+      else if (name === 'gallery') triggerJsonDownload('gallery.json', galleryData);
+      showToast(`Downloaded ${name}.json!`);
+    };
+
+    document.getElementById('importBackupInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (Array.isArray(parsed.products)) {
+          productsData = parsed.products;
+          if (window.NiralaStorage) await window.NiralaStorage.saveProducts(productsData, true);
+        }
+        if (Array.isArray(parsed.spares)) {
+          sparesData = parsed.spares;
+          if (window.NiralaStorage) await window.NiralaStorage.saveSpares(sparesData, true);
+        }
+        if (parsed.gallery && typeof parsed.gallery === 'object') {
+          galleryData = {
+            videos: Array.isArray(parsed.gallery.videos) ? parsed.gallery.videos : [],
+            photos: Array.isArray(parsed.gallery.photos) ? parsed.gallery.photos : []
+          };
+          if (window.NiralaStorage) await window.NiralaStorage.saveGallery(galleryData, true);
+        }
+        updateCounts();
+        renderCurrentSection();
+        showToast('Backup restored & synced successfully!');
+      } catch (err) {
+        showToast('Invalid JSON backup file.', false);
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('syncFromServerBtn').addEventListener('click', async () => {
+      if (!confirm('Reload catalog data from the server JSON files? Any unsaved local browser edits not yet synced to the server will be replaced.')) {
+        return;
+      }
+      if (window.NiralaStorage && typeof window.NiralaStorage.syncFromServer === 'function') {
+        const res = await window.NiralaStorage.syncFromServer();
+        productsData = Array.isArray(res.products) ? res.products : [];
+        sparesData = Array.isArray(res.spares) ? res.spares : [];
+        galleryData = res.gallery || { videos: [], photos: [] };
+        updateCounts();
+        renderCurrentSection();
+        showToast('Reloaded latest data from server JSON!');
+      }
+    });
+
+    // Boot
     loadAllData();
   </script>
 </body>

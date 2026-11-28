@@ -210,13 +210,15 @@
       }
 
       // C. Sync to backend API if active
+      this.lastServerSynced = false;
       if (syncToBackend) {
         try {
-          await fetch('/api/products', {
+          const res = await fetch('/api/products', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(productsArray)
           });
+          this.lastServerSynced = res.ok;
         } catch (e) {
           // Backend server is optional; client storage holds truth
         }
@@ -315,13 +317,15 @@
         console.warn('LocalStorage quota limit reached, relying on IndexedDB for spares.');
       }
 
+      this.lastServerSynced = false;
       if (syncToBackend) {
         try {
-          await fetch('/api/spares', {
+          const res = await fetch('/api/spares', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(sparesArray)
           });
+          this.lastServerSynced = res.ok;
         } catch (e) {}
       }
 
@@ -342,10 +346,15 @@
 
     // 8. Get Gallery: Checks IDB -> localStorage -> backend API -> static JSON
     async getGallery() {
+      const hasContent = (g) => g && (
+        (Array.isArray(g.photos) && g.photos.length > 0) ||
+        (Array.isArray(g.videos) && g.videos.length > 0)
+      );
+
       // Step A: Check IndexedDB
       try {
         const idbGallery = await idbGet(STORE_GALLERY, 'catalog');
-        if (idbGallery && Array.isArray(idbGallery.photos) && idbGallery.photos.length > 0) {
+        if (hasContent(idbGallery)) {
           return idbGallery;
         }
       } catch (e) {}
@@ -355,7 +364,7 @@
         const local = localStorage.getItem('nirala_gallery');
         if (local) {
           const parsed = JSON.parse(local);
-          if (parsed && Array.isArray(parsed.photos) && parsed.photos.length > 0) {
+          if (hasContent(parsed)) {
             idbSet(STORE_GALLERY, 'catalog', parsed);
             return parsed;
           }
@@ -367,7 +376,7 @@
         const apiRes = await fetch('/api/gallery', { cache: 'no-store' });
         if (apiRes.ok) {
           const gallery = await apiRes.json();
-          if (gallery && Array.isArray(gallery.photos) && gallery.photos.length > 0) {
+          if (hasContent(gallery)) {
             this.saveGallery(gallery, false);
             return gallery;
           }
@@ -379,7 +388,7 @@
         const jsonRes = await fetch('data/gallery.json', { cache: 'no-store' });
         if (jsonRes.ok) {
           const gallery = await jsonRes.json();
-          if (gallery && Array.isArray(gallery.photos) && gallery.photos.length > 0) {
+          if (hasContent(gallery)) {
             this.saveGallery(gallery, false);
             return gallery;
           }
@@ -407,20 +416,51 @@
         console.warn('LocalStorage quota limit reached, relying on IndexedDB for gallery.');
       }
 
+      this.lastServerSynced = false;
       if (syncToBackend) {
         try {
-          await fetch('/api/gallery', {
+          const res = await fetch('/api/gallery', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(galleryObj)
           });
+          this.lastServerSynced = res.ok;
         } catch (e) {}
       }
 
       return true;
     },
 
-    // 10. Image Compression Utility
+    // 10. Force reload catalog from server API or static JSON files into local cache
+    async syncFromServer() {
+      const fetchDataset = async (apiPath, jsonPath, fallback) => {
+        try {
+          const r = await fetch(apiPath, { cache: 'no-store' });
+          if (r.ok) return await r.json();
+        } catch (e) {}
+        try {
+          const r = await fetch(jsonPath, { cache: 'no-store' });
+          if (r.ok) return await r.json();
+        } catch (e) {}
+        return fallback;
+      };
+
+      const [products, spares, gallery] = await Promise.all([
+        fetchDataset('/api/products', 'data/products.json', []),
+        fetchDataset('/api/spares', 'data/spares.json', []),
+        fetchDataset('/api/gallery', 'data/gallery.json', { videos: [], photos: [] })
+      ]);
+
+      if (Array.isArray(products) && products.length > 0) await this.saveProducts(products, false);
+      if (Array.isArray(spares) && spares.length > 0) await this.saveSpares(spares, false);
+      if (gallery && (Array.isArray(gallery.photos) || Array.isArray(gallery.videos))) {
+        await this.saveGallery(gallery, false);
+      }
+
+      return { products, spares, gallery };
+    },
+
+    // 11. Image Compression Utility
     compressImage: compressImage
   };
 

@@ -2767,10 +2767,13 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Playlist Selection Switching
-    playlistItems.forEach(card => {
-      card.addEventListener('click', () => {
-        playlistItems.forEach(c => c.classList.remove('is-active'));
+    // Playlist Selection Switching (delegated so dynamically hydrated videos work)
+    const playlistQueue = document.querySelector('.theater-playlist-queue');
+    if (playlistQueue) {
+      playlistQueue.addEventListener('click', (e) => {
+        const card = e.target.closest('.playlist-item-card');
+        if (!card) return;
+        playlistQueue.querySelectorAll('.playlist-item-card').forEach(c => c.classList.remove('is-active'));
         card.classList.add('is-active');
 
         const videoSrc = card.getAttribute('data-video-src');
@@ -2796,7 +2799,7 @@ document.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => { frame.style.opacity = '1'; }, 200);
         }
       });
-    });
+    }
   }
 
   // Gallery Dynamic Hydration & Filter
@@ -2829,7 +2832,46 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (e) {}
     }
 
-    if (gallery && Array.isArray(gallery.photos) && gallery.photos.length > 0) {
+    if (gallery && Array.isArray(gallery.videos) && gallery.videos.length > 0) {
+      const playlistQueue = document.querySelector('.theater-playlist-queue');
+      if (playlistQueue) {
+        const headerHtml = `
+          <div class="playlist-header">
+            <h4><span>🎬</span> Production Video Playlist</h4>
+            <span class="playlist-count">${gallery.videos.length} Clip${gallery.videos.length === 1 ? '' : 's'} Available</span>
+          </div>`;
+        const cardsHtml = gallery.videos.map((v, idx) => `
+          <div
+            class="playlist-item-card ${idx === 0 ? 'is-active' : ''}"
+            data-video-src="${v.videoSrc || ''}"
+            data-video-tag="${v.tag || 'WORKSHOP'}"
+            data-video-duration="${v.duration || 'WORKSHOP FOOTAGE'}"
+            data-video-title="${v.title || 'Workshop Clip'}"
+            data-video-desc="${v.desc || ''}">
+            <div class="playlist-thumb">
+              <video src="${v.videoSrc || ''}" muted preload="metadata"></video>
+              <div class="playlist-play-icon">▶</div>
+            </div>
+            <div class="playlist-info">
+              <span class="playlist-tag">CLIP ${String(idx + 1).padStart(2, '0')}</span>
+              <h5 class="playlist-title">${v.title || 'Workshop Clip'}</h5>
+              <p class="playlist-sub">${v.tag || v.duration || 'Workshop Footage'}</p>
+            </div>
+          </div>`).join('\n');
+        playlistQueue.innerHTML = headerHtml + cardsHtml;
+
+        const firstVid = gallery.videos[0];
+        if (galleryMainVideo && firstVid.videoSrc) {
+          galleryMainVideo.src = firstVid.videoSrc;
+          if (mainVideoTag) mainVideoTag.textContent = firstVid.tag || 'WORKSHOP';
+          if (mainVideoDuration) mainVideoDuration.textContent = firstVid.duration || 'WORKSHOP FOOTAGE';
+          if (mainVideoTitle) mainVideoTitle.innerHTML = firstVid.title || '';
+          if (mainVideoDesc) mainVideoDesc.textContent = firstVid.desc || '';
+        }
+      }
+    }
+
+    if (gallery && Array.isArray(gallery.photos)) {
       photoGrid.innerHTML = gallery.photos.map(p => `
           <article class="gallery-card is-visible" data-category="${p.category || 'gears'}" data-title="${p.title || ''}" data-desc="${p.desc || ''}" data-badge="${p.badge || 'WORKSHOP'}" data-img="${p.img}">
             <div class="gallery-card-media-wrap">
@@ -2849,6 +2891,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const allCards = photoGrid.querySelectorAll('.gallery-card');
       if (galleryCountVal) galleryCountVal.textContent = allCards.length;
+
+      // Update filter badge counts dynamically
+      const videosCount = Array.isArray(gallery.videos) ? gallery.videos.length : 0;
+      const photosCount = gallery.photos.length;
+      const catCounts = gallery.photos.reduce((acc, p) => {
+        const c = p.category || 'gears';
+        acc[c] = (acc[c] || 0) + 1;
+        return acc;
+      }, {});
+      galleryFilterPills.forEach(pill => {
+        const f = pill.getAttribute('data-gallery-filter');
+        const badge = pill.querySelector('.filter-count-badge');
+        if (!badge) return;
+        if (f === 'all') badge.textContent = photosCount + videosCount;
+        else if (f === 'video') badge.textContent = videosCount;
+        else badge.textContent = catCounts[f] || 0;
+      });
     }
   }
 

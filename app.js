@@ -329,7 +329,6 @@ document.addEventListener('DOMContentLoaded', () => {
     wedgeGroups.forEach(group => {
       const isSelected = group.dataset.stage == stageId;
       group.classList.toggle('active', isSelected);
-      group.style.opacity = isSelected ? '1' : '0.45';
     });
 
     outsideCards.forEach(card => {

@@ -9,9 +9,54 @@
   <meta name="description"
     content="Nirala Engineers — High precision gears, custom-built gearboxes and CNC turned components since 1961. Vadodara, Gujarat." />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="loader/loader.css" />
+  <style>
+    html.nirala-preload-gate body {
+      background-color: #101114;
+      overflow: hidden;
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var navType = nav ? nav.type : 'navigate';
+        var seen = sessionStorage.getItem('nirala_intro_seen') === '1';
+        var ref = document.referrer || '';
+        var sameOrigin = ref && ref.indexOf(window.location.origin) === 0;
+        if (navType !== 'back_forward' && !(seen && sameOrigin && navType !== 'reload')) {
+          document.documentElement.classList.add('nirala-preload-gate');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('nirala-preload-gate');
+      }
+    })();
+  </script>
 </head>
 
 <body>
+  <!-- Premium Cinematic 3D Loading Screen Entry -->
+  <script src="loader/vendor/three.min.js"></script>
+  <script src="loader/vendor/gsap.min.js"></script>
+  <script src="loader/MechanicalGear.js"></script>
+  <script src="loader/Turbine3D.js"></script>
+  <script src="loader/LogoReveal.js"></script>
+  <script src="loader/LoadingProgress.js"></script>
+  <script src="loader/LoadingScreen.js"></script>
+  <script>
+    (function () {
+      document.documentElement.classList.remove('nirala-preload-gate');
+      if (window.NiralaLoadingScreen) {
+        var loader = new window.NiralaLoadingScreen({
+          logoSrc: 'images/ne logo 2026.jpeg',
+          minDisplayMs: 3600,
+          maxTimeoutMs: 7500,
+          skipOnInternalNav: true
+        });
+        loader.init();
+      }
+    })();
+  </script>
 
   <!-- Site Navigation Header -->
   <header class="site-header" id="siteHeader">
@@ -367,29 +412,29 @@
                   aria-label="Interactive 5-Stage Circular Production Wheel">
                   <defs>
                     <radialGradient id="grad-slice-1" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#e1c67d" />
-                      <stop offset="70%" stop-color="#c7a557" />
-                      <stop offset="100%" stop-color="#8c6d27" />
+                      <stop offset="0%" stop-color="#d4b362" />
+                      <stop offset="70%" stop-color="#b48e3b" />
+                      <stop offset="100%" stop-color="#7c5e1d" />
                     </radialGradient>
                     <radialGradient id="grad-slice-2" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#f58c5d" />
-                      <stop offset="70%" stop-color="#e86b35" />
-                      <stop offset="100%" stop-color="#a33d13" />
+                      <stop offset="0%" stop-color="#e87948" />
+                      <stop offset="70%" stop-color="#cf5724" />
+                      <stop offset="100%" stop-color="#8c330e" />
                     </radialGradient>
                     <radialGradient id="grad-slice-3" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#ed645e" />
-                      <stop offset="70%" stop-color="#d9413a" />
-                      <stop offset="100%" stop-color="#8c1c17" />
+                      <stop offset="0%" stop-color="#de554f" />
+                      <stop offset="70%" stop-color="#c23630" />
+                      <stop offset="100%" stop-color="#7c1814" />
                     </radialGradient>
                     <radialGradient id="grad-slice-4" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#b6e8e7" />
-                      <stop offset="70%" stop-color="#95d6d5" />
-                      <stop offset="100%" stop-color="#4a8786" />
+                      <stop offset="0%" stop-color="#64a3a2" />
+                      <stop offset="70%" stop-color="#407b7a" />
+                      <stop offset="100%" stop-color="#275251" />
                     </radialGradient>
                     <radialGradient id="grad-slice-5" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#8b9ba3" />
-                      <stop offset="70%" stop-color="#66767c" />
-                      <stop offset="100%" stop-color="#343f44" />
+                      <stop offset="0%" stop-color="#708088" />
+                      <stop offset="70%" stop-color="#505e64" />
+                      <stop offset="100%" stop-color="#2c363b" />
                     </radialGradient>
                   </defs>
 
@@ -399,10 +444,10 @@
                       aria-label="Stage 1: Product Development &amp; Warehouse">
                       <path class="pizza-wedge-path" fill="url(#grad-slice-1)"
                         d="M 300,80 A 220,220 0 0,1 509.2,232.0 L 371.3,276.8 A 75,75 0 0,0 300,225 Z"></path>
-                      <text x="394" y="168" class="pizza-slice-text">
-                        <tspan x="394" dy="-4" class="slice-num">STAGE 01</tspan>
-                        <tspan x="394" dy="18" class="slice-name">PRODUCT &amp;</tspan>
-                        <tspan x="394" dy="16" class="slice-name">DEVELOPMENT</tspan>
+                      <text x="388" y="176" class="pizza-slice-text">
+                        <tspan x="388" dy="-10" class="slice-num">STAGE 01</tspan>
+                        <tspan x="388" dy="17" class="slice-name">PRODUCT &amp;</tspan>
+                        <tspan x="388" dy="15" class="slice-name">DEVELOPMENT</tspan>
                       </text>
                     </g>
 
@@ -411,10 +456,10 @@
                       aria-label="Stage 2: Material &amp; Turning">
                       <path class="pizza-wedge-path" fill="url(#grad-slice-2)"
                         d="M 509.2,232.0 A 220,220 0 0,1 429.3,478.0 L 344.1,360.7 A 75,75 0 0,0 371.3,276.8 Z"></path>
-                      <text x="454" y="344" class="pizza-slice-text">
-                        <tspan x="454" dy="-4" class="slice-num">STAGE 02</tspan>
-                        <tspan x="454" dy="18" class="slice-name">MATERIAL &amp;</tspan>
-                        <tspan x="454" dy="16" class="slice-name">TURNING</tspan>
+                      <text x="444" y="340" class="pizza-slice-text">
+                        <tspan x="444" dy="-10" class="slice-num">STAGE 02</tspan>
+                        <tspan x="444" dy="17" class="slice-name">MATERIAL &amp;</tspan>
+                        <tspan x="444" dy="15" class="slice-name">TURNING</tspan>
                       </text>
                     </g>
 
@@ -423,10 +468,10 @@
                       aria-label="Stage 3: Gear Cutting &amp; Hobbing">
                       <path class="pizza-wedge-path" fill="url(#grad-slice-3)"
                         d="M 429.3,478.0 A 220,220 0 0,1 170.7,478.0 L 255.9,360.7 A 75,75 0 0,0 344.1,360.7 Z"></path>
-                      <text x="300" y="440" class="pizza-slice-text">
-                        <tspan x="300" dy="-4" class="slice-num">STAGE 03</tspan>
-                        <tspan x="300" dy="18" class="slice-name">GEAR CUTTING &amp;</tspan>
-                        <tspan x="300" dy="16" class="slice-name">HOBBING</tspan>
+                      <text x="300" y="438" class="pizza-slice-text">
+                        <tspan x="300" dy="-10" class="slice-num">STAGE 03</tspan>
+                        <tspan x="300" dy="17" class="slice-name">GEAR CUTTING &amp;</tspan>
+                        <tspan x="300" dy="15" class="slice-name">HOBBING</tspan>
                       </text>
                     </g>
 
@@ -435,10 +480,10 @@
                       aria-label="Stage 4: Secondary &amp; Hardening">
                       <path class="pizza-wedge-path" fill="url(#grad-slice-4)"
                         d="M 170.7,478.0 A 220,220 0 0,1 90.8,232.0 L 228.7,276.8 A 75,75 0 0,0 255.9,360.7 Z"></path>
-                      <text x="146" y="344" class="pizza-slice-text">
-                        <tspan x="146" dy="-4" class="slice-num">STAGE 04</tspan>
-                        <tspan x="146" dy="18" class="slice-name">SECONDARY &amp;</tspan>
-                        <tspan x="146" dy="16" class="slice-name">HARDENING</tspan>
+                      <text x="156" y="340" class="pizza-slice-text">
+                        <tspan x="156" dy="-10" class="slice-num">STAGE 04</tspan>
+                        <tspan x="156" dy="17" class="slice-name">SECONDARY &amp;</tspan>
+                        <tspan x="156" dy="15" class="slice-name">HARDENING</tspan>
                       </text>
                     </g>
 
@@ -447,10 +492,10 @@
                       aria-label="Stage 5: Finishing &amp; Dispatch">
                       <path class="pizza-wedge-path" fill="url(#grad-slice-5)"
                         d="M 90.8,232.0 A 220,220 0 0,1 300,80 L 300,225 A 75,75 0 0,0 228.7,276.8 Z"></path>
-                      <text x="206" y="168" class="pizza-slice-text">
-                        <tspan x="206" dy="-4" class="slice-num">STAGE 05</tspan>
-                        <tspan x="206" dy="18" class="slice-name">FINISHING &amp;</tspan>
-                        <tspan x="206" dy="16" class="slice-name">DISPATCH</tspan>
+                      <text x="212" y="176" class="pizza-slice-text">
+                        <tspan x="212" dy="-10" class="slice-num">STAGE 05</tspan>
+                        <tspan x="212" dy="17" class="slice-name">FINISHING &amp;</tspan>
+                        <tspan x="212" dy="15" class="slice-name">DISPATCH</tspan>
                       </text>
                     </g>
                   </g>

@@ -219,7 +219,8 @@ svg {
 
 .button.button-secondary:hover {
   border-color: var(--paper);
-  background-color: rgba(244, 241, 234, 0.1);
+  background-color: rgba(244, 241, 234, 0.14);
+  color: var(--paper);
 }
 
 /* Sections Base */
@@ -5051,6 +5052,7 @@ footer {
 
 .stage-cta-link:hover {
   background: linear-gradient(135deg, #f3dc94, var(--gold));
+  color: #111418;
   box-shadow: 0 6px 20px rgba(216, 179, 93, 0.5);
   transform: translateY(-2px);
 }
@@ -6231,6 +6233,7 @@ footer {
 
 .product-item-cta:hover {
   background: linear-gradient(135deg, #f3dc94, var(--gold));
+  color: #111418;
   box-shadow: 0 6px 20px rgba(216, 179, 93, 0.5);
   transform: translateY(-2px);
 }
@@ -8088,6 +8091,7 @@ body {
 
 .pillar-footer-cta:hover {
   background: var(--gold-light);
+  color: #111418;
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(216, 179, 93, 0.55);
 }
@@ -8492,6 +8496,7 @@ body {
 
 .hud-cta-btn:hover {
   background: var(--gold-light);
+  color: #111418;
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(216, 179, 93, 0.55);
 }
@@ -8832,6 +8837,7 @@ body {
   .company-hero-actions .button:nth-child(3):active {
     background: rgba(216, 179, 93, 0.15);
     border-color: var(--gold);
+    color: var(--gold-light);
   }
 
   .company-quick-jump-nav {
@@ -9482,6 +9488,7 @@ body {
   transform: translateY(-2px);
   box-shadow: 0 10px 28px rgba(216, 179, 93, 0.5);
   background: linear-gradient(135deg, var(--gold-light, #f3dc94) 0%, var(--gold, #d8b35d) 100%);
+  color: #0b0e14;
 }
 
 .clean-submit-btn:active {
@@ -9737,6 +9744,7 @@ body {
 .banner-btn-primary:hover {
   transform: translateY(-2px);
   background: linear-gradient(135deg, var(--gold-light, #f3dc94) 0%, var(--gold, #d8b35d) 100%);
+  color: #0d1014;
   box-shadow: 0 8px 24px rgba(216, 179, 93, 0.5);
 }
 
@@ -12759,4 +12767,49 @@ body {
     grid-column: auto;
     grid-row: auto;
   }
+}
+
+/* ==========================================================================
+   WHATSAPP OUTLINE INQUIRY BUTTON (HIGH-CONTRAST HOVER, SINGLE ARROW)
+   ========================================================================== */
+.whatsapp-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px 22px;
+  background: rgba(37, 211, 102, 0.08);
+  border: 1px solid rgba(76, 230, 117, 0.48);
+  border-radius: var(--radius-sm);
+  color: #4ce675;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.whatsapp-outline-btn .wa-arrow {
+  display: inline-block;
+  font-size: 13px;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.whatsapp-outline-btn:hover,
+.whatsapp-outline-btn:focus-visible {
+  background: linear-gradient(135deg, #4ce675 0%, #25d366 100%);
+  border-color: #4ce675;
+  color: #09140d;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+  transform: translateY(-2px);
+}
+
+.whatsapp-outline-btn:hover .wa-arrow,
+.whatsapp-outline-btn:focus-visible .wa-arrow {
+  transform: translate(3px, -2px);
 }

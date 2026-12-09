@@ -4,29 +4,39 @@
     "title": "Spur Gear",
     "category": "cylindrical",
     "categoryLabel": "Cylindrical",
-    "image": "images/final product images/some other iamges/SPUR GEAR.jpeg",
+    "image": "images/newwwproductss/spur gear external.png",
     "images": [
-      "images/final product images/some other iamges/SPUR GEAR.jpeg",
-      "images/newwwproductss/Spur Gear -1.jpg.jpeg",
-      "images/image copy 7.png",
-      "images/newwwproductss/Spur Gear-2.jpg.jpeg",
-      "images/final product images/some other iamges/SPUR GEAR2.jpeg",
-      "images/newwwproductss/Spur Gear-3.jpg.jpeg"
+      "images/newwwproductss/spur gear external.png",
+      "images/newwwproductss/spur gear type1.png",
+      "images/newwwproductss/spur gear type b.png",
+      "images/newwwproductss/spur gear type c.png",
+      "images/newwwproductss/spur gear interanal .png",
+      "images/newwwproductss/spur gear rack and pinono.png",
+      "images/newwwproductss/spur gear spline line .png",
+      "images/newwwproductss/plastic spur gear .png"
     ],
-    "description": "High-efficiency straight teeth spur gears designed for reliable, positive power transmission across machine tools, textile equipment, and heavy industrial drives.",
+    "description": "Precision cylindrical spur gears with straight parallel teeth in Type A (flat), Type B (single-sided boss), Type C (both-side boss), External, Internal, Rack & Pinion, Spline, and Plastic Metal-Core configurations.",
     "tags": [
-      "CNC HOBBED",
-      "AGMA CLASS 10+",
-      "CASE HARDENED",
-      "STRAIGHT TEETH"
+      "TYPE A / B / C",
+      "EXTERNAL & INTERNAL",
+      "RACK & SPLINE",
+      "METAL-CORE PLASTIC"
     ],
     "link": "spur-gear.html",
     "scopeBadge": "SPECIFICATION & CUSTOMIZATION PARAMETERS",
-    "scopeDescription": "Client customizable technical fields. Submit your drawing or required parameters for an exact quotation.",
+    "scopeDescription": "Client customizable technical fields for Type A, Type B, Type C, External, Internal, Rack & Pinion, Spline, and Plastic Metal-Core spur gears. Submit your drawing or required parameters for an exact quotation.",
     "parameters": [
       {
         "key": "MODULE / PITCH",
         "val": "0.2 MOD TO 12 MOD; 2DP TO 164 DP"
+      },
+      {
+        "key": "DESIGN TYPES",
+        "val": "TYPE A (FLAT), TYPE B (1-SIDE BOSS), TYPE C (BOTH-SIDE BOSS)"
+      },
+      {
+        "key": "TOOTH & SPECIAL TYPES",
+        "val": "EXTERNAL, INTERNAL, RACK & PINION, SPLINE, PLASTIC+METAL CORE"
       },
       {
         "key": "PRESSURE ANGLE",
@@ -68,7 +78,48 @@
         "Case / Through / Surface Hardened Steel"
       ]
     },
-    "manufacturedTypes": []
+    "manufacturedTypes": [
+      {
+        "num": "DESIGN TYPE A",
+        "badge": "FLAT / WITHOUT-BOSS",
+        "title": "Type A Spur Gear",
+        "desc": "Simple cylindrical gear without a protruding hub (boss) on either side, making both faces completely flat for compact, lightweight, cost-effective assemblies.",
+        "tags": ["Flat Profile", "Space-Saving", "Lightweight", "Cost-Effective"],
+        "link": "contact.html?type=Type%20A%20Spur%20Gear#quote"
+      },
+      {
+        "num": "DESIGN TYPE B",
+        "badge": "SINGLE-SIDED BOSS",
+        "title": "Type B Spur Gear",
+        "desc": "Cylindrical gear with straight parallel teeth and a raised cylindrical hub (boss) extending from one side around the central bore for secure shaft fastening and alignment.",
+        "tags": ["Single-Sided Boss", "95-99% Efficiency", "Secure Fastening", "Built-In Spacing"],
+        "link": "contact.html?type=Type%20B%20Spur%20Gear#quote"
+      },
+      {
+        "num": "DESIGN TYPE C",
+        "badge": "BOTH-SIDE BOSS",
+        "title": "Type C Spur Gear",
+        "desc": "Cylindrical gear with straight teeth parallel to its rotational axis and a central hub (boss) extending symmetrically from both flat faces for superior stability and torque capacity.",
+        "tags": ["Double-Sided Hub", "Increased Bearing Surface", "Flexible Mounting", "Higher Torque"],
+        "link": "contact.html?type=Type%20C%20Spur%20Gear#quote"
+      },
+      {
+        "num": "TOOTH TYPE 01",
+        "badge": "OUTER TEETH",
+        "title": "External Spur Gears",
+        "desc": "Straight teeth distributed on the outer surface of the cylinder. Can mesh with another external spur gear or an internal spur gear.",
+        "tags": ["Outer Cylinder Teeth", "External / Internal Mesh", "Parallel Shafts"],
+        "link": "contact.html?type=External%20Spur%20Gear#quote"
+      },
+      {
+        "num": "TOOTH TYPE 02",
+        "badge": "INNER TEETH",
+        "title": "Internal Spur Gears",
+        "desc": "Straight teeth located on the inner surface of the cylinder. Can only mesh with an external spur gear.",
+        "tags": ["Inner Cylinder Teeth", "Meshes External Only", "Compact Planetary Drives"],
+        "link": "contact.html?type=Internal%20Spur%20Gear#quote"
+      }
+    ]
   },
   {
     "id": "#02",

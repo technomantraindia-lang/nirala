@@ -1,13 +1,726 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#111418" />
-  <title>Spur Gear | Precision Gears | Nirala Engineers</title>
-  <meta name="description" content="Precision engineered spur gears manufactured by Nirala Engineers in Vadodara, Gujarat. Straight teeth profile for high efficiency power transmission." />
+  <title>Spur Gear | Type A, B, C, External &amp; Internal | Nirala Engineers</title>
+  <meta name="description"
+    content="Precision spur gears by Nirala Engineers in Type A (flat / without-boss), Type B (single-sided boss), Type C (both-side boss), External and Internal configurations." />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ======================================================================
+       SPUR GEAR BESPOKE ENGINEERING SHOWCASE STYLES
+       ====================================================================== */
+    .spur-hero-band {
+      padding: 52px 0 46px;
+      border-bottom: 1px solid var(--ink-border);
+      background: radial-gradient(circle at 82% 20%, rgba(216, 179, 93, 0.08) 0%, rgba(22, 27, 34, 0) 55%);
+    }
+
+    .spur-hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .spur-hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(216, 179, 93, 0.3);
+      background: rgba(216, 179, 93, 0.08);
+      color: var(--gold-light);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .spur-hero-pill:hover {
+      background: rgba(216, 179, 93, 0.22);
+      border-color: var(--gold);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* Clean Neutral Studio Pedestal for Spur Gear Images */
+    .spur-studio-stage {
+      background: #ffffff !important;
+      border: 1px solid rgba(216, 179, 93, 0.45) !important;
+      padding: 28px 26px 48px !important;
+    }
+
+    .spur-studio-stage img {
+      filter: none !important;
+      mix-blend-mode: multiply;
+    }
+
+    .spur-stage-caption {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(17, 20, 24, 0.88);
+      border: 1px solid rgba(216, 179, 93, 0.4);
+      color: var(--gold-light);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .spur-thumbs-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 10px !important;
+    }
+
+    .spur-thumbs-grid .product-thumb-item {
+      height: 82px;
+      background: #f5f7fa;
+      border-color: rgba(216, 179, 93, 0.28);
+      padding: 6px;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .spur-thumbs-grid .product-thumb-item.active,
+    .spur-thumbs-grid .product-thumb-item:hover {
+      background: #ffffff;
+      border-color: var(--gold);
+    }
+
+    /* Spur Gear Design Types (Type A, Type B, Type C) Section */
+    .spur-architecture-section {
+      padding: 72px 0;
+      border-top: 1px solid var(--ink-border);
+      background: linear-gradient(180deg, rgba(22, 27, 34, 0.4) 0%, rgba(15, 19, 25, 0.95) 100%);
+    }
+
+    .spur-compare-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .spur-compare-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--ink-surface);
+      border: 1px solid var(--ink-border);
+      color: var(--paper);
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease, color 0.25s ease;
+    }
+
+    .spur-compare-pill:hover {
+      border-color: var(--gold);
+      background: rgba(216, 179, 93, 0.1);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .spur-compare-pill strong {
+      display: block;
+      font-size: 14px;
+      color: var(--paper);
+      letter-spacing: 0.02em;
+    }
+
+    .spur-compare-pill span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gold-light);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .spur-design-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .spur-design-card {
+      background: var(--ink-surface);
+      border: 1px solid var(--ink-border);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .spur-design-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-light);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5), 0 0 24px rgba(216, 179, 93, 0.14);
+    }
+
+    .spur-design-media {
+      height: 235px;
+      flex-shrink: 0;
+      background: #ffffff;
+      border-bottom: 1px solid var(--ink-border);
+      padding: 46px 18px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .spur-design-media img {
+      max-width: 100%;
+      max-height: 170px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      transition: transform 0.35s ease;
+    }
+
+    .spur-design-card:hover .spur-design-media img {
+      transform: scale(1.04);
+    }
+
+    .spur-design-code {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #111418;
+      color: var(--gold-light);
+      border: 1px solid rgba(216, 179, 93, 0.45);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .spur-design-subbadge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(17, 20, 24, 0.85);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .spur-design-body {
+      padding: 22px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 14px;
+    }
+
+    .spur-design-overview {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spur-feature-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .spur-feature-blocks .spur-feature-block:last-child {
+      flex: 1;
+    }
+
+    @media (min-width: 1101px) {
+      .spur-design-overview {
+        min-height: 148px;
+      }
+    }
+
+    .spur-design-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--paper);
+      line-height: 1.25;
+    }
+
+    .spur-design-intro {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--muted);
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    .spur-feature-block {
+      background: rgba(17, 20, 24, 0.55);
+      border: 1px solid var(--ink-border);
+      border-radius: 10px;
+      padding: 14px 15px;
+    }
+
+    .spur-feature-block h4 {
+      margin: 0 0 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .spur-feature-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .spur-feature-list li {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+      padding-left: 15px;
+      position: relative;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    .spur-feature-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--gold);
+      font-size: 11px;
+    }
+
+    .spur-feature-list li strong {
+      color: var(--paper);
+      font-weight: 700;
+    }
+
+    .spur-design-cta {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(216, 179, 93, 0.4);
+      background: rgba(216, 179, 93, 0.1);
+      color: var(--gold-light);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+
+    .spur-design-cta:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #111418;
+    }
+
+    /* External vs Internal Tooth Configuration Section */
+    .spur-mesh-section {
+      padding: 68px 0;
+      border-top: 1px solid var(--ink-border);
+    }
+
+    .spur-mesh-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+    }
+
+    .spur-mesh-card {
+      background: var(--ink-surface);
+      border: 1px solid var(--ink-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      align-items: stretch;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .spur-mesh-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .spur-mesh-media {
+      background: #ffffff;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--ink-border);
+    }
+
+    .spur-mesh-media img {
+      max-width: 100%;
+      max-height: 200px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .spur-mesh-body {
+      padding: 24px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .spur-mesh-tag {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(216, 179, 93, 0.12);
+      border: 1px solid rgba(216, 179, 93, 0.32);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .spur-mesh-body h3 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--paper);
+    }
+
+    .spur-mesh-question {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gold-light);
+      letter-spacing: 0.03em;
+    }
+
+    .spur-mesh-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.68;
+      color: var(--muted);
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    .spur-mesh-compat {
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 1px solid var(--ink-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--paper);
+    }
+
+    .spur-mesh-compat a {
+      color: var(--gold-light);
+      font-weight: 700;
+      transition: color 0.2s ease;
+    }
+
+    .spur-mesh-compat a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Special Spur Gear Combinations Grid (3 Uniform Cards) */
+    .spur-special-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .spur-special-card {
+      background: var(--ink-surface);
+      border: 1px solid var(--ink-border);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .spur-special-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-light);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5), 0 0 24px rgba(216, 179, 93, 0.14);
+    }
+
+    .spur-special-media {
+      height: 230px;
+      flex-shrink: 0;
+      background: #ffffff;
+      border-bottom: 1px solid var(--ink-border);
+      padding: 42px 20px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .spur-special-media img {
+      max-width: 100%;
+      max-height: 168px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      transition: transform 0.35s ease;
+    }
+
+    .spur-special-card:hover .spur-special-media img {
+      transform: scale(1.04);
+    }
+
+    .spur-special-body {
+      padding: 22px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 13px;
+    }
+
+    .spur-special-overview {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .spur-special-body h3 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--paper);
+      line-height: 1.3;
+    }
+
+    @media (min-width: 1101px) {
+      .spur-special-body h3 {
+        min-height: 50px;
+      }
+      .spur-special-overview {
+        min-height: 195px;
+      }
+    }
+
+    .spur-special-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--muted);
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    .spur-special-card .spur-feature-block {
+      flex: 1;
+    }
+
+    /* Engineering Mounting & Gear Selection Guide Section */
+    .spur-guide-section {
+      padding: 64px 0 40px;
+      border-top: 1px solid var(--ink-border);
+      background: linear-gradient(180deg, rgba(17, 20, 24, 0.95) 0%, rgba(22, 27, 34, 0.55) 100%);
+    }
+
+    .spur-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .spur-guide-card {
+      background: var(--ink-surface);
+      border: 1px solid var(--ink-border);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 28px 28px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      height: 100%;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .spur-guide-card:hover {
+      border-color: var(--gold-light);
+      transform: translateY(-3px);
+    }
+
+    .spur-guide-card h3 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--paper);
+      line-height: 1.3;
+    }
+
+    .spur-guide-card p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.72;
+      color: var(--muted);
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    .spur-mounting-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .spur-mounting-list li {
+      background: rgba(17, 20, 24, 0.65);
+      border: 1px solid var(--ink-border);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    .spares-group-card p,
+    .alteration-text p {
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    .spur-mounting-list li strong {
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 3px;
+      font-size: 13.5px;
+    }
+
+    .spur-selection-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .spur-selection-pill {
+      background: rgba(17, 20, 24, 0.65);
+      border: 1px solid var(--ink-border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--paper);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spur-selection-pill span {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1100px) {
+      .spur-design-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .spur-mesh-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .spur-special-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .spur-guide-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .spur-compare-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .spur-thumbs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+
+      .spur-selection-pills {
+        grid-template-columns: 1fr;
+      }
+
+      .spur-mesh-card {
+        grid-template-columns: 1fr;
+      }
+
+      .spur-mesh-media {
+        border-right: none;
+        border-bottom: 1px solid var(--ink-border);
+        min-height: 190px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
   <!-- Site Navigation Header -->
@@ -46,7 +759,7 @@
             <li><a href="helical-gear.html">Helical Gear</a></li>
             <li><a href="sprockets.html">Sprockets</a></li>
             <li><a href="timing-pulleys.html">Timing Pulleys</a></li>
-            <li><a href="rack-pinion.html">Rack & Pinion</a></li>
+            <li><a href="rack-pinion.html">Rack &amp; Pinion</a></li>
             <li><a href="worm-shaft.html">Worm Shaft</a></li>
             <li><a href="worm-wheel.html">Worm Wheel</a></li>
             <li><a href="splines.html">Splines</a></li>
@@ -54,7 +767,7 @@
             <li><a href="spiral-bevel-gears.html">Spiral Bevel Gears</a></li>
             <li><a href="internal-gear-cutting.html">Internal Gear Cutting</a></li>
             <li><a href="teeth-grinding.html">Teeth Grinding</a></li>
-            <li><a href="ratchet-clutch.html">Ratchet & Clutch</a></li>
+            <li><a href="ratchet-clutch.html">Ratchet &amp; Clutch</a></li>
             <li><a href="gear-coupling.html">Gear Coupling</a></li>
           </ul>
         </li>
@@ -78,59 +791,115 @@
 
   <main style="padding-top: 90px;">
     <!-- Breadcrumb & Product Hero -->
-    <section class="section section-alt" style="padding: 50px 0;">
+    <section class="section section-alt spur-hero-band">
       <div class="container">
-        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--gold-light); margin-bottom: 12px; text-transform: uppercase;">
+        <div
+          style="font-family: var(--font-mono); font-size: 11px; color: var(--gold-light); margin-bottom: 12px; text-transform: uppercase;">
           <a href="index.html">Home</a> / <a href="products.html">Products</a> / <span>Spur Gear</span>
         </div>
-        <div class="section-heading" style="margin-bottom: 0;">
+        <div class="section-heading" style="margin-bottom: 0; max-width: 820px;">
+          <div class="eyebrow">Cylindrical Straight-Tooth Transmission · Zero Axial Thrust</div>
           <h2>Spur Gear <em>Family.</em></h2>
-          <p>High-efficiency straight teeth spur gears designed for reliable, positive power transmission across machine tools, textile equipment, and heavy industrial drives.</p>
+          <p>
+            Precision cylindrical gears with straight, parallel teeth engineered for 95–99% mechanical efficiency across
+            parallel shafts — manufactured in Type A (flat / without-boss), Type B (single-sided boss), Type C
+            (both-side boss), External, Internal, Rack &amp; Pinion, Spline Spur Gear, and Plastic Metal-Core
+            configurations.
+          </p>
+          <div class="spur-hero-badges">
+            <a href="#spur-design-types" class="spur-hero-pill">Type A · Flat Profile</a>
+            <a href="#spur-design-types" class="spur-hero-pill">Type B · Single-Sided Boss</a>
+            <a href="#spur-design-types" class="spur-hero-pill">Type C · Both-Side Boss</a>
+            <a href="#spur-tooth-types" class="spur-hero-pill">External, Internal &amp; Special Types</a>
+            <a href="#spur-selection-guide" class="spur-hero-pill">Mounting &amp; Selection Guide</a>
+          </div>
         </div>
       </div>
     </section>
 
-
-    <!-- Product Details Content Grid -->
+    <!-- Product Gallery & Specification Parameters -->
     <section class="section">
       <div class="container">
         <div class="product-detail-grid">
           <div class="reveal-left">
-            <div class="product-detail-img-box">
-              <img id="mainProductImg" src="images/final product images/some other iamges/SPUR GEAR.jpeg" alt="Precision Spur Gear Manufacturing by Nirala Engineers" />
+            <div class="product-detail-img-box spur-studio-stage">
+              <img id="mainProductImg" src="images/newwwproductss/spur gear external.png"
+                alt="External Spur Gear by Nirala Engineers" />
+              <span class="spur-stage-caption" id="spurStageCaption">External Spur Gear · Straight Outer Teeth</span>
             </div>
 
-            <!-- Multi-Photo Gallery Thumbnails -->
-            <div class="product-gallery-thumbs" aria-label="Product Photo Gallery">
-              <button type="button" class="product-thumb-item" onclick="switchMainProductImage(this, 'images/newwwproductss/Spur Gear -1.jpg.jpeg')" onmouseover="switchMainProductImage(this, 'images/newwwproductss/Spur Gear -1.jpg.jpeg')">
-                <img src="images/newwwproductss/Spur Gear -1.jpg.jpeg" alt="Spur Gear Main View" />
+            <!-- 8-Image Gallery Selector -->
+            <div class="product-gallery-thumbs spur-thumbs-grid" aria-label="Spur Gear Product Gallery">
+              <button type="button" class="product-thumb-item active"
+                onclick="selectSpurImage(this, 'images/newwwproductss/spur gear external.png', 'External Spur Gear · Straight Outer Teeth')"
+                onmouseover="selectSpurImage(this, 'images/newwwproductss/spur gear external.png', 'External Spur Gear · Straight Outer Teeth')"
+                title="External Spur Gear">
+                <img src="images/newwwproductss/spur gear external.png" alt="External Spur Gear" />
               </button>
-              <button type="button" class="product-thumb-item" onclick="switchMainProductImage(this, 'images/image copy 7.png')" onmouseover="switchMainProductImage(this, 'images/image copy 7.png')">
-                <img src="images/image copy 7.png" alt="Spur Gear Hobbing in Workshop" title="Spur Gear Tooth Hobbing Process" />
+
+              <button type="button" class="product-thumb-item"
+                onclick="selectSpurImage(this, 'images/newwwproductss/spur gear type1.png', 'Type A Spur Gear · Flat / Without-Boss')"
+                onmouseover="selectSpurImage(this, 'images/newwwproductss/spur gear type1.png', 'Type A Spur Gear · Flat / Without-Boss')"
+                title="Type A Spur Gear (Flat)">
+                <img src="images/newwwproductss/spur gear type1.png" alt="Type A Spur Gear" />
               </button>
-              <button type="button" class="product-thumb-item" onclick="switchMainProductImage(this, 'images/newwwproductss/Spur Gear-2.jpg.jpeg')" onmouseover="switchMainProductImage(this, 'images/newwwproductss/Spur Gear-2.jpg.jpeg')">
-                <img src="images/newwwproductss/Spur Gear-2.jpg.jpeg" alt="Spur Gear View 2" />
+
+              <button type="button" class="product-thumb-item"
+                onclick="selectSpurImage(this, 'images/newwwproductss/spur gear type b.png', 'Type B Spur Gear · Single-Sided Boss (Hub)')"
+                onmouseover="selectSpurImage(this, 'images/newwwproductss/spur gear type b.png', 'Type B Spur Gear · Single-Sided Boss (Hub)')"
+                title="Type B Spur Gear (Single-Sided Boss)">
+                <img src="images/newwwproductss/spur gear type b.png" alt="Type B Spur Gear" />
               </button>
-              <button type="button" class="product-thumb-item active" onclick="switchMainProductImage(this, 'images/final product images/some other iamges/SPUR GEAR.jpeg')" onmouseover="switchMainProductImage(this, 'images/final product images/some other iamges/SPUR GEAR.jpeg')" title="Precision Spur Gear Workshop Capture">
-                <img src="images/final product images/some other iamges/SPUR GEAR.jpeg" alt="Precision Spur Gear Workshop Capture" />
+
+              <button type="button" class="product-thumb-item"
+                onclick="selectSpurImage(this, 'images/newwwproductss/spur gear type c.png', 'Type C Spur Gear · Both-Side Boss (Double Hub)')"
+                onmouseover="selectSpurImage(this, 'images/newwwproductss/spur gear type c.png', 'Type C Spur Gear · Both-Side Boss (Double Hub)')"
+                title="Type C Spur Gear (Both-Side Boss)">
+                <img src="images/newwwproductss/spur gear type c.png" alt="Type C Spur Gear" />
               </button>
-              <button type="button" class="product-thumb-item" onclick="switchMainProductImage(this, 'images/final product images/some other iamges/SPUR GEAR2.jpeg')" onmouseover="switchMainProductImage(this, 'images/final product images/some other iamges/SPUR GEAR2.jpeg')" title="High-Precision Spur Gear Batch">
-                <img src="images/final product images/some other iamges/SPUR GEAR2.jpeg" alt="High-Precision Spur Gear Batch" />
+
+              <button type="button" class="product-thumb-item"
+                onclick="selectSpurImage(this, 'images/newwwproductss/spur gear interanal .png', 'Internal Spur Gear · Straight Inner Teeth')"
+                onmouseover="selectSpurImage(this, 'images/newwwproductss/spur gear interanal .png', 'Internal Spur Gear · Straight Inner Teeth')"
+                title="Internal Spur Gear">
+                <img src="images/newwwproductss/spur gear interanal .png" alt="Internal Spur Gear" />
               </button>
-              <button type="button" class="product-thumb-item" onclick="switchMainProductImage(this, 'images/newwwproductss/Spur Gear-3.jpg.jpeg')" onmouseover="switchMainProductImage(this, 'images/newwwproductss/Spur Gear-3.jpg.jpeg')">
-                <img src="images/newwwproductss/Spur Gear-3.jpg.jpeg" alt="Spur Gear View 3" />
+
+              <button type="button" class="product-thumb-item"
+                onclick="selectSpurImage(this, 'images/newwwproductss/spur gear rack and pinono.png', 'Rack and Pinion · Linear + Rotary Combination')"
+                onmouseover="selectSpurImage(this, 'images/newwwproductss/spur gear rack and pinono.png', 'Rack and Pinion · Linear + Rotary Combination')"
+                title="Rack and Pinion">
+                <img src="images/newwwproductss/spur gear rack and pinono.png" alt="Rack and Pinion Spur Gear" />
+              </button>
+
+              <button type="button" class="product-thumb-item"
+                onclick="selectSpurImage(this, 'images/newwwproductss/spur gear spline line .png', 'Spline Spur Gear · Parallel Bore Splines')"
+                onmouseover="selectSpurImage(this, 'images/newwwproductss/spur gear spline line .png', 'Spline Spur Gear · Parallel Bore Splines')"
+                title="Spline Spur Gear">
+                <img src="images/newwwproductss/spur gear spline line .png" alt="Spline Spur Gear" />
+              </button>
+
+              <button type="button" class="product-thumb-item"
+                onclick="selectSpurImage(this, 'images/newwwproductss/plastic spur gear .png', 'Plastic Spur Gear With Metal Core')"
+                onmouseover="selectSpurImage(this, 'images/newwwproductss/plastic spur gear .png', 'Plastic Spur Gear With Metal Core')"
+                title="Plastic Spur Gear With Metal Core">
+                <img src="images/newwwproductss/plastic spur gear .png" alt="Plastic Spur Gear With Metal Core" />
               </button>
             </div>
-            
+
             <div class="spares-group-card">
-              <h3>Technical Overview &amp; Manufacturing Route</h3>
+              <h3>Technical Overview &amp; Manufacturing Scope</h3>
               <p style="color: var(--muted); line-height: 1.8;">
-                Our spur gears are hobbed or shaped on high-precision CNC gear cutting machinery. Available in external and internal tooth configurations, hardened alloy steel, forged steel, or bronze to match your exact load and operating speed requirements.
+                Our spur gears are precision hobbed, shaped, and ground to match customer drawings and worn sample
+                dimensions. We manufacture flat Type A blanks as well as Type B single-boss and Type C both-side boss
+                gears in external and internal tooth profiles for smooth, zero-axial-thrust parallel-shaft power
+                transmission.
               </p>
               <div class="stage-tags-row" style="margin-top: 16px;">
-                <span class="stage-tag-pill">CNC HOBBED</span>
-                <span class="stage-tag-pill">AGMA CLASS 10+</span>
-                <span class="stage-tag-pill">CASE HARDENED</span>
+                <span class="stage-tag-pill">TYPE A / B / C</span>
+                <span class="stage-tag-pill">EXTERNAL &amp; INTERNAL</span>
+                <span class="stage-tag-pill">CNC HOBBED &amp; SHAPED</span>
+                <span class="stage-tag-pill">ZERO AXIAL THRUST</span>
               </div>
             </div>
           </div>
@@ -139,56 +908,513 @@
             <div class="spares-group-card" style="border-top: 3px solid var(--gold);">
               <h3>Specification &amp; Customization Parameters</h3>
               <p style="color: var(--muted); font-size: 13.5px; margin-bottom: 20px;">
-                Client customizable technical fields. Submit your drawing or required parameters for an exact quotation.
+                Client customizable technical fields for Type A, Type B, Type C, External, Internal, Rack &amp; Pinion,
+                Spline, and Plastic Metal-Core spur gears. Submit your drawing or required parameters for an exact
+                quotation.
               </p>
-              
-              <ul style="list-style: none; padding: 0; margin: 0 0 24px 0; display: grid; gap: 14px; font-family: var(--font-mono); font-size: 13px;">
-                <li style="border-bottom: 1px solid var(--ink-border); padding-bottom: 10px; display: flex; justify-content: space-between;">
+
+              <ul
+                style="list-style: none; padding: 0; margin: 0 0 24px 0; display: grid; gap: 14px; font-family: var(--font-mono); font-size: 13px;">
+                <li
+                  style="border-bottom: 1px solid var(--ink-border); padding-bottom: 10px; display: flex; justify-content: space-between; gap: 12px;">
                   <span style="color: var(--gold-light);">MODULE / PITCH:</span>
-                  <span style="color: var(--paper);">0.2 MOD TO 12 MOD; 2DP TO 164 DP</span>
+                  <span style="color: var(--paper); text-align: right;">0.2 MOD TO 12 MOD; 2DP TO 164 DP</span>
                 </li>
-                <li style="border-bottom: 1px solid var(--ink-border); padding-bottom: 10px; display: flex; justify-content: space-between;">
+                <li
+                  style="border-bottom: 1px solid var(--ink-border); padding-bottom: 10px; display: flex; justify-content: space-between; gap: 12px;">
+                  <span style="color: var(--gold-light);">DESIGN TYPES:</span>
+                  <span style="color: var(--paper); text-align: right;">TYPE A (FLAT), TYPE B (1-SIDE BOSS), TYPE C
+                    (BOTH-SIDE BOSS)</span>
+                </li>
+                <li
+                  style="border-bottom: 1px solid var(--ink-border); padding-bottom: 10px; display: flex; justify-content: space-between; gap: 12px;">
+                  <span style="color: var(--gold-light);">SPECIAL TYPES:</span>
+                  <span style="color: var(--paper); text-align: right;">EXTERNAL, INTERNAL, RACK &amp; PINION, SPLINE,
+                    PLASTIC+METAL CORE</span>
+                </li>
+                <li
+                  style="border-bottom: 1px solid var(--ink-border); padding-bottom: 10px; display: flex; justify-content: space-between; gap: 12px;">
                   <span style="color: var(--gold-light);">PRESSURE ANGLE:</span>
-                  <span style="color: var(--paper);">DEPENDS ON REQUIREMENT</span>
+                  <span style="color: var(--paper); text-align: right;">DEPENDS ON REQUIREMENT</span>
                 </li>
-                <li style="border-bottom: 1px solid var(--ink-border); padding-bottom: 10px; display: flex; justify-content: space-between;">
+                <li
+                  style="border-bottom: 1px solid var(--ink-border); padding-bottom: 10px; display: flex; justify-content: space-between; gap: 12px;">
                   <span style="color: var(--gold-light);">MAX DIAMETER:</span>
-                  <span style="color: var(--paper);">DIA. 2MM TO 5000MM</span>
+                  <span style="color: var(--paper); text-align: right;">DIA. 2MM TO 5000MM</span>
                 </li>
-                <li style="border-bottom: 1px solid var(--ink-border); padding-bottom: 10px; display: flex; justify-content: space-between;">
+                <li
+                  style="border-bottom: 1px solid var(--ink-border); padding-bottom: 10px; display: flex; justify-content: space-between; gap: 12px;">
                   <span style="color: var(--gold-light);">MATERIAL:</span>
-                  <span style="color: var(--paper);">DEPENDS ON REQUIREMENT</span>
+                  <span style="color: var(--paper); text-align: right;">DEPENDS ON REQUIREMENT</span>
                 </li>
-                <li style="border-bottom: 1px solid var(--ink-border); padding-bottom: 10px; display: flex; justify-content: space-between;">
+                <li
+                  style="border-bottom: 1px solid var(--ink-border); padding-bottom: 10px; display: flex; justify-content: space-between; gap: 12px;">
                   <span style="color: var(--gold-light);">HEAT TREATMENT:</span>
-                  <span style="color: var(--paper);">DEPENDS ON REQUIREMENT</span>
+                  <span style="color: var(--paper); text-align: right;">DEPENDS ON REQUIREMENT</span>
                 </li>
-                <li style="padding-bottom: 8px; display: flex; justify-content: space-between;">
+                <li style="padding-bottom: 8px; display: flex; justify-content: space-between; gap: 12px;">
                   <span style="color: var(--gold-light);">PRECISION CLASS:</span>
-                  <span style="color: var(--paper);">DEPENDS ON REQUIREMENT</span>
+                  <span style="color: var(--paper); text-align: right;">DEPENDS ON REQUIREMENT</span>
                 </li>
               </ul>
 
-              <a href="contact.html#quote" class="product-item-cta" style="width: 100%;">REQUEST QUOTE FOR SPUR GEAR →</a>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <a href="contact.html#quote" class="product-item-cta" style="width: 100%;">REQUEST QUOTE FOR SPUR GEAR
+                  →</a>
+                <a href="https://wa.me/917203029826?text=Hello%20Nirala%20Engineers,%20I%20need%20a%20quotation%20for%20Spur%20Gears."
+                  class="whatsapp-outline-btn" target="_blank" rel="noopener noreferrer">
+                  FAST WHATSAPP INQUIRY <span class="wa-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Engineering Product Specifications Card & Capability Matrix (Adhering to Official Specification Data) -->
-        <div class="product-specifications-container reveal-scale">
+    <!-- ================================================================
+         SPUR GEAR DESIGN TYPES (TYPE A, TYPE B, TYPE C)
+         ================================================================ -->
+    <section class="spur-architecture-section" id="spur-design-types">
+      <div class="container">
+        <div class="section-heading reveal" style="margin-bottom: 28px;">
+          <span class="eyebrow">Hub &amp; Boss Engineering Configurations</span>
+          <h2>Spur Gear <em>Design Types.</em></h2>
+          <p>Choose between flat hubless, single-sided boss, or symmetric double-sided boss constructions engineered for
+            your shaft mounting, axial clearance, and torque capacity.</p>
+        </div>
+
+        <!-- Quick Architecture Comparison Strip -->
+        <div class="spur-compare-strip reveal">
+          <a href="#type-a-card" class="spur-compare-pill">
+            <div>
+              <span>Design Type A</span>
+              <strong>Flat / Without-Boss Spur Gear</strong>
+            </div>
+            <span style="font-size: 16px;">→</span>
+          </a>
+          <a href="#type-b-card" class="spur-compare-pill">
+            <div>
+              <span>Design Type B</span>
+              <strong>Single-Sided Boss (Hub) Spur Gear</strong>
+            </div>
+            <span style="font-size: 16px;">→</span>
+          </a>
+          <a href="#type-c-card" class="spur-compare-pill">
+            <div>
+              <span>Design Type C</span>
+              <strong>Both-Side Boss (Double Hub) Spur Gear</strong>
+            </div>
+            <span style="font-size: 16px;">→</span>
+          </a>
+        </div>
+
+        <!-- 3 Detailed Design Type Cards -->
+        <div class="spur-design-grid">
+          <!-- TYPE A SPUR GEAR -->
+          <article class="spur-design-card reveal" id="type-a-card">
+            <div class="spur-design-media">
+              <span class="spur-design-code">TYPE A</span>
+              <span class="spur-design-subbadge">FLAT / WITHOUT-BOSS</span>
+              <img src="images/newwwproductss/spur gear type1.png" alt="Type A Spur Gear - Flat or Without-Boss"
+                loading="lazy" />
+            </div>
+            <div class="spur-design-body">
+              <div class="spur-design-overview">
+                <h3 class="spur-design-title">Type A Spur Gear</h3>
+                <p class="spur-design-intro">
+                  Type A spur gear (also known as a flat or without-boss spur gear) is a simple, cylindrical gear
+                  without a protruding hub (boss) on either side, making both faces completely flat.
+                </p>
+              </div>
+
+              <div class="spur-feature-blocks">
+                <div class="spur-feature-block">
+                  <h4>Key Characteristics</h4>
+                  <ul class="spur-feature-list">
+                    <li><strong>Flat Profile:</strong> The gear consists solely of a toothed outer rim and a central
+                      bore (hole), keeping its total axial width equal to the face width of the teeth.</li>
+                    <li><strong>Space-Saving Design:</strong> Because there is no extended hub, it fits into compact,
+                      narrow, or tight assemblies where axial clearance is limited.</li>
+                    <li><strong>Lightweight:</strong> Removing the extra hub material reduces overall weight and
+                      rotational inertia.</li>
+                    <li><strong>Cost-Effective:</strong> Its simple geometry requires less raw material and fewer
+                      machining steps compared to boss-type gears (Type B or Type C).</li>
+                  </ul>
+                </div>
+
+                <div class="spur-feature-block">
+                  <h4>Common Shaft Mounting Methods</h4>
+                  <ul class="spur-feature-list">
+                    <li><strong>Keyway and Key:</strong> A slot is broached into the central bore to fit a shaft key,
+                      preventing rotational slip.</li>
+                    <li><strong>Press Fit / Shrink Fit:</strong> The bore is machined slightly smaller than the shaft
+                      diameter for a tight interference fit.</li>
+                    <li><strong>Retaining Rings or Collars:</strong> Snap rings (circlips), spacers, or shaft collars
+                      hold the gear axially.</li>
+                    <li><strong>Bolt-On / Pinning:</strong> Bolted directly to a flange or pinned to a rotating
+                      component.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <a href="contact.html?type=Type%20A%20Spur%20Gear#quote" class="spur-design-cta">Request Quote: Type A
+                Spur Gear →</a>
+            </div>
+          </article>
+
+          <!-- TYPE B SPUR GEAR -->
+          <article class="spur-design-card reveal" id="type-b-card">
+            <div class="spur-design-media">
+              <span class="spur-design-code">TYPE B</span>
+              <span class="spur-design-subbadge">SINGLE-SIDED BOSS</span>
+              <img src="images/newwwproductss/spur gear type b.png" alt="Type B Spur Gear with Single-Sided Boss Hub"
+                loading="lazy" />
+            </div>
+            <div class="spur-design-body">
+              <div class="spur-design-overview">
+                <h3 class="spur-design-title">Type B Spur Gear (With Boss / Hub)</h3>
+                <p class="spur-design-intro">
+                  Type B spur gear with a boss (hub) is a cylindrical gear with straight, parallel teeth that features a
+                  raised cylindrical projection—known as a boss or hub—extending from one side around the central bore.
+                  This design transmits rotational motion and torque between parallel shafts while providing extra axial
+                  length for secure shaft mounting.
+                </p>
+              </div>
+
+              <div class="spur-feature-blocks">
+                <div class="spur-feature-block">
+                  <h4>Key Structural Features</h4>
+                  <ul class="spur-feature-list">
+                    <li><strong>Straight-cut teeth:</strong> The teeth run parallel to the gear's axis of rotation,
+                      ensuring high power transmission efficiency (typically 95–99%) without generating axial thrust
+                      loads.</li>
+                    <li><strong>Single-sided boss (Type B):</strong> Unlike a flat, hubless gear (Type A) or a gear with
+                      hubs on both sides (Type C), a Type B gear has a hub projecting from only one face.</li>
+                    <li><strong>Central bore:</strong> The hole running through both the gear body and the boss allows
+                      the component to slide onto a drive shaft.</li>
+                  </ul>
+                </div>
+
+                <div class="spur-feature-block">
+                  <h4>Functions of the Boss (Hub)</h4>
+                  <ul class="spur-feature-list">
+                    <li><strong>Secure shaft fastening:</strong> The added thickness provides enough material to drill
+                      and tap radial holes for set screws or to machine a longer keyway, preventing the gear from
+                      slipping or spinning on the shaft.</li>
+                    <li><strong>Improved alignment and stability:</strong> Increasing the contact length along the shaft
+                      reduces wobble, especially on narrow-faced gears.</li>
+                    <li><strong>Built-in spacing:</strong> The boss acts as an integrated spacer, keeping the gear teeth
+                      positioned at the proper distance from bearings, housings, or adjacent components.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <a href="contact.html?type=Type%20B%20Spur%20Gear#quote" class="spur-design-cta">Request Quote: Type B
+                Spur Gear →</a>
+            </div>
+          </article>
+
+          <!-- TYPE C SPUR GEAR -->
+          <article class="spur-design-card reveal" id="type-c-card">
+            <div class="spur-design-media">
+              <span class="spur-design-code">TYPE C</span>
+              <span class="spur-design-subbadge">BOTH-SIDE BOSS</span>
+              <img src="images/newwwproductss/spur gear type c.png" alt="Type C Spur Gear with Both-Side Boss"
+                loading="lazy" />
+            </div>
+            <div class="spur-design-body">
+              <div class="spur-design-overview">
+                <h3 class="spur-design-title">Type C Spur Gear (Both-Side Boss)</h3>
+                <p class="spur-design-intro">
+                  Type C spur gear (both-side boss) is a cylindrical gear with straight teeth parallel to its rotational
+                  axis and a central hub (boss) extending symmetrically from both flat faces of the gear blank.
+                </p>
+              </div>
+
+              <div class="spur-feature-blocks">
+                <div class="spur-feature-block">
+                  <h4>Key Design Features</h4>
+                  <ul class="spur-feature-list">
+                    <li><strong>Double-Sided Hub (Type C):</strong> Unlike Type A gears (flat with no hub) or Type B
+                      gears (hub on one side only), Type C gears feature an extended cylindrical projection on both
+                      sides of the pitch face.</li>
+                    <li><strong>Straight-Cut Teeth:</strong> The teeth run parallel to the bore axis, designed for
+                      transmitting motion and power between parallel shafts without generating axial thrust.</li>
+                    <li><strong>Increased Bearing Surface:</strong> Having a boss on both sides significantly increases
+                      the bore length, providing greater contact area with the shaft.</li>
+                  </ul>
+                </div>
+
+                <div class="spur-feature-block">
+                  <h4>Primary Advantages</h4>
+                  <ul class="spur-feature-list">
+                    <li><strong>Superior Stability:</strong> The extended hub length prevents the gear from wobbling,
+                      tilting, or cocking on the shaft under heavy loads.</li>
+                    <li><strong>Flexible Mounting:</strong> The extra material on both hubs allows for the installation
+                      of set screws (grub screws), dowel pins, or keyways on either side without interfering with the
+                      gear teeth.</li>
+                    <li><strong>Higher Torque Capacity:</strong> Better alignment and shaft support allow Type C gears
+                      to handle higher radial and torsional loads than thinner, hubless gears.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <a href="contact.html?type=Type%20C%20Spur%20Gear#quote" class="spur-design-cta">Request Quote: Type C
+                Spur Gear →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TYPES OF SPUR GEARS (EXTERNAL, INTERNAL & SPECIALIZED COMBINATIONS)
+         ================================================================ -->
+    <section class="spur-mesh-section" id="spur-tooth-types">
+      <div class="container">
+        <div class="section-heading reveal" style="margin-bottom: 30px;">
+          <span class="eyebrow">Tooth Geometry &amp; Specialized Combinations</span>
+          <h2>Types of <em>Spur Gears.</em></h2>
+          <p>External, internal, rack and pinion, splined bore, and hybrid plastic metal-core spur gear geometries
+            engineered for exact application requirements.</p>
+        </div>
+
+        <div class="spur-mesh-grid">
+          <!-- External Spur Gears -->
+          <article class="spur-mesh-card reveal-left">
+            <div class="spur-mesh-media">
+              <img src="images/newwwproductss/spur gear external.png" alt="External Spur Gear" loading="lazy" />
+            </div>
+            <div class="spur-mesh-body">
+              <span class="spur-mesh-tag">OUTER CYLINDER TEETH</span>
+              <h3>External Spur Gears</h3>
+              <p class="spur-mesh-question">What is an external spur gear?</p>
+              <p class="spur-mesh-desc">
+                An external spur gear refers to a gear with straight teeth distributed on the outer surface of the
+                cylinder. It can mesh with another external spur gear or an internal spur gear.
+              </p>
+              <div class="spur-mesh-compat">
+                <span>Meshes with: External or Internal Spur Gear</span>
+                <a href="contact.html?type=External%20Spur%20Gear#quote">Inquire External →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Internal Spur Gears -->
+          <article class="spur-mesh-card reveal-right">
+            <div class="spur-mesh-media">
+              <img src="images/newwwproductss/spur gear interanal .png" alt="Internal Spur Gear" loading="lazy" />
+            </div>
+            <div class="spur-mesh-body">
+              <span class="spur-mesh-tag">INNER CYLINDER TEETH</span>
+              <h3>Internal Spur Gears</h3>
+              <p class="spur-mesh-question">What is an internal spur gear?</p>
+              <p class="spur-mesh-desc">
+                An internal spur gear is a gear with straight teeth located on the inner surface of the cylinder. It can
+                only mesh with an external spur gear.
+              </p>
+              <div class="spur-mesh-compat">
+                <span>Meshes with: External Spur Gear Only</span>
+                <a href="contact.html?type=Internal%20Spur%20Gear#quote">Inquire Internal →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 3 Uniform Specialized Spur Gear Cards -->
+        <div class="spur-special-grid">
+          <!-- Rack and Pinion -->
+          <article class="spur-special-card reveal">
+            <div class="spur-special-media">
+              <span class="spur-design-code">SPECIAL COMBINATION</span>
+              <span class="spur-design-subbadge">LINEAR + ROTARY</span>
+              <img src="images/newwwproductss/spur gear rack and pinono.png" alt="Rack and Pinion Spur Gear Combination"
+                loading="lazy" />
+            </div>
+            <div class="spur-special-body">
+              <div class="spur-special-overview">
+                <span class="spur-mesh-tag">INFINITE RADIUS SPUR GEAR</span>
+                <h3>Rack and Pinion — A Special Combination Type</h3>
+                <p class="spur-mesh-question">What is a rack and pinion?</p>
+                <p class="spur-special-desc">
+                  The rack and pinion is a complementary combination type of spur gears. The pinion is a type of spur gear, while the rack can be regarded as a linear variant of a spur gear, equivalent to a spur gear with an infinite radius.
+                </p>
+              </div>
+              <div class="spur-feature-block">
+                <h4>Key Engineering Highlights</h4>
+                <ul class="spur-feature-list">
+                  <li><strong>Linear Motion Conversion:</strong> Translates rotational pinion torque into precise linear displacement along the rack track.</li>
+                  <li><strong>Matching Straight Teeth:</strong> Precision straight spur tooth engagement delivers rigid, repeatable positioning without axial thrust.</li>
+                  <li><strong>Industrial Applications:</strong> Ideal for CNC machine slides, gantry drives, heavy gates, and linear actuation systems.</li>
+                </ul>
+              </div>
+              <a href="contact.html?type=Rack%20and%20Pinion%20Spur%20Gear#quote" class="spur-design-cta">Request Quote:
+                Rack &amp; Pinion →</a>
+            </div>
+          </article>
+
+          <!-- Spline Spur Gear -->
+          <article class="spur-special-card reveal">
+            <div class="spur-special-media">
+              <span class="spur-design-code">SPLINED BORE</span>
+              <span class="spur-design-subbadge">HIGH TORQUE</span>
+              <img src="images/newwwproductss/spur gear spline line .png"
+                alt="Spline Spur Gear with Parallel Splined Bore" loading="lazy" />
+            </div>
+            <div class="spur-special-body">
+              <div class="spur-special-overview">
+                <span class="spur-mesh-tag">STRAIGHT · INVOLUTE · SERRATED</span>
+                <h3>Spline Spur Gear</h3>
+                <p class="spur-special-desc">
+                  Spline spur gears possess parallel ridges (splines) in the bore that align with matching grooves or teeth on a drive shaft. This connection maximizes torque transfer and allows axial movement if necessary, with high accuracy and durability.
+                </p>
+              </div>
+              <div class="spur-feature-block">
+                <h4>Spline Profiles &amp; Applications</h4>
+                <ul class="spur-feature-list">
+                  <li><strong>Spline Varieties:</strong> Engineered in straight, involute, and serrated profiles—each tailored for specific load and alignment needs.</li>
+                  <li><strong>Maximum Torque Lock:</strong> Multi-tooth bore distribution carries higher torsional stress than standard single-keyway hubs.</li>
+                  <li><strong>Primary Sectors:</strong> Commonly used in automotive transmissions, aerospace actuators, industrial pumps, and couplings.</li>
+                </ul>
+              </div>
+              <a href="contact.html?type=Spline%20Spur%20Gear#quote" class="spur-design-cta">Request Quote: Spline Spur
+                Gear →</a>
+            </div>
+          </article>
+
+          <!-- Plastic Spur Gears With Metal Core -->
+          <article class="spur-special-card reveal">
+            <div class="spur-special-media">
+              <span class="spur-design-code">HYBRID DESIGN</span>
+              <span class="spur-design-subbadge">METAL INSERT CORE</span>
+              <img src="images/newwwproductss/plastic spur gear .png" alt="Plastic Spur Gear With Metal Core"
+                loading="lazy" />
+            </div>
+            <div class="spur-special-body">
+              <div class="spur-special-overview">
+                <span class="spur-mesh-tag">NYLON / ACETAL + METAL HUB</span>
+                <h3>Plastic Spur Gears With Metal Core</h3>
+                <p class="spur-special-desc">
+                  Plastic spur gears with metal cores combine the lightweight, corrosion-resistant, and noise-dampening benefits of advanced engineering plastics (such as nylon or acetal) with the superior strength and dimensional stability provided by a metal insert.
+                </p>
+              </div>
+              <div class="spur-feature-block">
+                <h4>Hybrid Benefits &amp; Applications</h4>
+                <ul class="spur-feature-list">
+                  <li><strong>Clean-Duty Industries:</strong> Popular in food processing, medical devices, electronics, and printers requiring low friction, low noise, and moisture or chemical resistance.</li>
+                  <li><strong>Lubrication-Free Wear:</strong> High-performance thermoplastics may outperform metal gears in certain wear and dry-running settings.</li>
+                  <li><strong>Zero Bore Expansion:</strong> The rigid metal core prevents thermal expansion under load and extends operational lifespan.</li>
+                </ul>
+              </div>
+              <a href="contact.html?type=Plastic%20Spur%20Gear%20With%20Metal%20Core#quote"
+                class="spur-design-cta">Request Quote: Metal-Core Plastic Gear →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         COMMON MOUNTING METHODS & GEAR SELECTION GUIDE
+         ================================================================ -->
+    <section class="spur-guide-section" id="spur-selection-guide">
+      <div class="container">
+        <div class="section-heading reveal" style="margin-bottom: 30px;">
+          <span class="eyebrow">Application Engineering &amp; Shaft Assembly</span>
+          <h2>Mounting &amp; Gear <em>Selection Guide.</em></h2>
+          <p>Proven shaft fastening methods for Type A hubless spur gears alongside critical mechanical selection
+            parameters for continuous-duty performance.</p>
+        </div>
+
+        <div class="spur-guide-grid">
+          <!-- Card 1: Common Mounting Methods of Spur Gear -->
+          <article class="spur-guide-card reveal-left" id="spur-mounting-methods">
+            <span class="spur-mesh-tag">TYPE A HUBLESS SHAFT LOCKING</span>
+            <h3>Common Mounting Methods of Spur Gear</h3>
+            <p>
+              Since a Type A gear lacks a hub to hold a set screw, it is typically secured to a shaft using one of the
+              following methods:
+            </p>
+            <ul class="spur-mounting-list">
+              <li>
+                <strong>Keyway and Key</strong>
+                A slot is broached into the central bore to fit a shaft key, preventing rotational slip.
+              </li>
+              <li>
+                <strong>Press Fit / Shrink Fit</strong>
+                The bore is machined slightly smaller than the shaft diameter for a tight interference fit.
+              </li>
+              <li>
+                <strong>Retaining Rings or Collars</strong>
+                Snap rings (circlips), spacers, or shaft collars are placed on either side of the gear to hold it in
+                place axially.
+              </li>
+              <li>
+                <strong>Bolt-On / Pinning</strong>
+                It can be bolted directly to a flange or pinned to a rotating component.
+              </li>
+            </ul>
+          </article>
+
+          <!-- Card 2: How to Select the Right Gear for Your Application -->
+          <article class="spur-guide-card reveal-right">
+            <span class="spur-mesh-tag">ENGINEERING BUYER'S CHECKLIST</span>
+            <h3>How to Select the Right Gear for Your Application</h3>
+            <p>
+              When choosing a gear for your specific application, several technical factors must be considered to ensure
+              long-term reliability and cost-effective performance. Important selection criteria include required gear
+              ratio, torque capacity, shaft alignment, operating speed, material compatibility, maintenance needs,
+              required accuracy, and noise/vibration considerations.
+            </p>
+
+            <div class="spur-selection-pills" aria-label="Core Gear Selection Criteria">
+              <div class="spur-selection-pill"><span>01</span> Required Gear Ratio &amp; Speed</div>
+              <div class="spur-selection-pill"><span>02</span> Torque &amp; Load Capacity</div>
+              <div class="spur-selection-pill"><span>03</span> Pressure Angle &amp; Module / DP</div>
+              <div class="spur-selection-pill"><span>04</span> Shaft Alignment &amp; Hub Type</div>
+              <div class="spur-selection-pill"><span>05</span> Material &amp; Lubrication Method</div>
+              <div class="spur-selection-pill"><span>06</span> Accuracy &amp; Noise Targets</div>
+            </div>
+
+            <p>
+              For high-load and continuous-duty applications, gear designers should evaluate the pressure angle, module
+              or diametral pitch, addendum modification, lubrication method, and whether a standard or custom gear
+              solution best fits the system constraints.
+            </p>
+            <p>
+              Working with reputable gear manufacturers ensures access to expert guidance, quality certifications,
+              precise engineering, and a wide range of standard and custom options. By understanding the properties and
+              applications of each gear type, engineers and buyers can confidently select the right spur gear,
+              optimizing mechanical power transmission and reducing downtime in industrial systems.
+            </p>
+            <a href="contact.html#quote" class="spur-design-cta">Consult Nirala Engineering Team →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Product Specifications Card & Capability Matrix -->
+    <section class="section" style="padding-top: 20px;">
+      <div class="container">
+        <div class="product-specifications-container reveal-scale" style="margin-top: 0;">
           <div class="product-spec-card">
             <div class="product-spec-header">
               <div class="product-spec-badge-row">
                 <span class="product-spec-badge-gold">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="display:inline-block; vertical-align:middle; margin-right:4px;"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07l14.14-14.14"/></svg>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    style="display:inline-block; vertical-align:middle; margin-right:4px;">
+                    <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07l14.14-14.14" />
+                  </svg>
                   ENGINEERING SPECIFICATIONS
                 </span>
                 <span class="product-spec-badge-mono">OFFICIAL DIN / AGMA CAPABILITY MATRIX</span>
               </div>
               <h3 class="product-spec-title">Product <em>Specifications</em></h3>
-              <p class="product-spec-subtitle">Official manufacturing dimensions, pitch sizes, and metallurgy capability matrix for spur gears.</p>
+              <p class="product-spec-subtitle">Official manufacturing dimensions, pitch sizes, and metallurgy capability
+                matrix for spur gears.</p>
             </div>
-            
+
             <div class="product-spec-table-wrap">
               <table class="product-spec-table">
                 <thead>
@@ -205,7 +1431,8 @@
                       <span class="product-spec-gear-name">SPUR GEAR</span>
                     </td>
                     <td class="col-dim"><span class="product-spec-val-text">DIA. 2MM TO 5000MM</span></td>
-                    <td class="col-pitch"><span class="product-spec-val-text">0.2 MOD TO 12 MOD;<br>2DP TO 164 DP</span></td>
+                    <td class="col-pitch"><span class="product-spec-val-text">0.2 MOD TO 12 MOD;<br>2DP TO 164 DP</span>
+                    </td>
                     <td class="col-mat">
                       <ul class="spec-materials-list">
                         <li><span class="spec-bullet">•</span> Carbon Steel</li>
@@ -217,8 +1444,10 @@
                         <li><span class="spec-bullet">•</span> Manganese Molybdenum</li>
                         <li><span class="spec-bullet">•</span> Chromium Molybdenum</li>
                         <li><span class="spec-bullet">•</span> Graded Cast Iron</li>
-                        <li><span class="spec-bullet">•</span> Non-Ferrous (Aluminium, Gun Metal, P.H Bronze, Al Bronze etc.)</li>
-                        <li><span class="spec-bullet">•</span> Non-Metal (Nylon-6, Nylon-66, Delrin, Hylam, Cast Nylon, Teflon etc.)</li>
+                        <li><span class="spec-bullet">•</span> Non-Ferrous (Aluminium, Gun Metal, P.H Bronze, Al Bronze
+                          etc.)</li>
+                        <li><span class="spec-bullet">•</span> Non-Metal (Nylon-6, Nylon-66, Delrin, Hylam, Cast Nylon,
+                          Teflon etc.)</li>
                         <li><span class="spec-bullet">•</span> Case / Through / Surface Hardened Steel</li>
                       </ul>
                     </td>
@@ -229,23 +1458,27 @@
 
             <div class="product-spec-footer-bar">
               <div class="product-spec-footer-note">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Custom dimensions, pitches, teeth hardening, and specialized materials engineered to client drawings.</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Custom dimensions, pitches, teeth hardening, and specialized materials engineered to client
+                  drawings.</span>
               </div>
               <a href="contact.html#quote" class="product-spec-footer-cta">Inquire for Custom Specifications →</a>
             </div>
           </div>
         </div>
 
-        <!-- ================================================================
-             MANDATORY ALTERATION SERVICES & ADDITIONAL COMPONENT PRODUCTS SECTION
-             (NOTE: HIGHLIGHTED IN RED / APPEARS AFTER DESCRIPTION ON EVERY PAGE)
-             ================================================================ -->
+        <!-- Additional Component Products & Alteration Services -->
         <div class="alteration-services-card">
           <div class="alteration-card-header">
             <div class="alteration-badge-row">
               <span class="alteration-badge-cyan">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="display:inline-block; vertical-align:middle; margin-right:4px;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  style="display:inline-block; vertical-align:middle; margin-right:4px;">
+                  <path
+                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg>
                 COMPONENT PRODUCTS &amp; ALTERATION SERVICES
               </span>
               <span class="alteration-badge-mono">TAILORED TO CLIENT SPECIFICATIONS</span>
@@ -259,54 +1492,51 @@
           </div>
 
           <div class="alteration-grid">
-            <!-- 1. Hole patterns -->
             <div class="alteration-item">
               <span class="alteration-diamond">❖</span>
               <div class="alteration-text">
                 <h4>Hole patterns:</h4>
-                <p>drilling, countersinking, spot facing, tapping</p>
+                <p>Drilling, countersinking, spot facing, and radial tapping for set screws (grub screws).</p>
               </div>
             </div>
 
-            <!-- 2. Re-boring and/or counter-boring -->
             <div class="alteration-item">
               <span class="alteration-diamond">❖</span>
               <div class="alteration-text">
                 <h4>Re-boring and/or counter-boring:</h4>
-                <p>splitting (with or without hubs)</p>
+                <p>Custom bore sizing, keyway broaching, and splitting (with or without hubs).</p>
               </div>
             </div>
 
-            <!-- 3. Assembly to other Sprocket Type B, C, Taper-Lock, Double Single, etc. -->
             <div class="alteration-item">
               <span class="alteration-diamond">❖</span>
               <div class="alteration-text">
-                <h4>Assembly:</h4>
-                <p>Assembly to other Sprocket Type B, C, Taper-Lock, Double Single, etc.</p>
+                <h4>Boss &amp; Hub Assembly:</h4>
+                <p>Assembly with Type B single-sided hubs, Type C both-side hubs, dowel pins, and keyed shafts.</p>
               </div>
             </div>
 
-            <!-- 4. Plating, Blackening or surface grinding -->
             <div class="alteration-item">
               <span class="alteration-diamond">❖</span>
               <div class="alteration-text">
                 <h4>Surface Finishing:</h4>
-                <p>Plating, Blackening or surface grinding</p>
+                <p>Plating, blackening, teeth hardening, or precision surface and tooth grinding.</p>
               </div>
             </div>
 
-            <!-- 5. Special milling for application assembly, debris removal etc. -->
             <div class="alteration-item" style="grid-column: 1 / -1;">
               <span class="alteration-diamond">❖</span>
               <div class="alteration-text">
                 <h4>Special milling:</h4>
-                <p>Special milling for application assembly, debris removal etc.</p>
+                <p>Special milling for application assembly, lightening pockets, and custom industrial modifications.
+                </p>
               </div>
             </div>
           </div>
 
           <div class="alteration-footer-cta">
-            <span>Please inquire for pricing of additional component products or custom alteration services. Fast turnaround to client drawings.</span>
+            <span>Please inquire for pricing of additional component products or custom alteration services. Fast
+              turnaround to client drawings.</span>
             <a href="contact.html#quote" class="alteration-btn">INQUIRE FOR ALTERATION SERVICES →</a>
           </div>
         </div>
@@ -323,11 +1553,14 @@
             <img src="images/ne logo 2026.jpeg" alt="Nirala Engineers Logo" class="footer-logo" />
             <div class="brand-text">
               <strong style="font-size: 18px; color: var(--paper);">NIRALA ENGINEERS</strong>
-              <span style="color: var(--gold-light); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;">PRECISION GEARS SINCE 1961</span>
+              <span
+                style="color: var(--gold-light); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;">PRECISION
+                GEARS SINCE 1961</span>
             </div>
           </div>
           <p style="font-size: 13px; color: var(--muted); line-height: 1.7;">
-            Pioneers in manufacturing precision gears, custom-built gearboxes, CNC components, and specialized machine spares for industrial machine manufacturers.
+            Pioneers in manufacturing precision gears, custom-built gearboxes, CNC components, and specialized machine
+            spares for industrial machine manufacturers.
           </p>
         </div>
 
@@ -351,8 +1584,8 @@
             <li><a href="helical-gear.html">Helical Gears</a></li>
             <li><a href="sprockets.html">Sprockets</a></li>
             <li><a href="timing-pulleys.html">Timing Pulleys</a></li>
-            <li><a href="rack-pinion.html">Rack & Pinion</a></li>
-            <li><a href="worm-shaft.html">Worm Shaft & Wheel</a></li>
+            <li><a href="rack-pinion.html">Rack &amp; Pinion</a></li>
+            <li><a href="worm-shaft.html">Worm Shaft &amp; Wheel</a></li>
             <li><a href="bevel-gears.html">Bevel Gears</a></li>
           </ul>
         </div>
@@ -379,19 +1612,38 @@
     <a href="https://wa.me/917203029826?text=Hello%20Nirala%20Engineers,%20I%20have%20an%20enquiry%20regarding%20spur%20gears."
       class="float-btn float-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
       <svg class="float-btn-icon" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984 0 1.763.459 3.486 1.332 5.002L2 22l5.127-1.34c1.464.798 3.116 1.218 4.88 1.219h.005c5.507 0 9.991-4.479 9.991-9.986 0-2.668-1.039-5.176-2.926-7.062A9.923 9.923 0 0 0 12.012 2zm5.38 14.343c-.223.628-1.303 1.202-1.792 1.258-.458.053-1.049.091-3.047-.694-2.559-1.006-4.209-3.627-4.337-3.799-.126-.172-1.039-1.385-1.039-2.64 0-1.256.657-1.874.893-2.128.236-.254.515-.318.687-.318.172 0 .344.002.493.009.157.007.368-.06.575.438.214.515.729 1.782.793 1.912.064.13.107.28.021.452-.086.172-.129.28-.258.43-.129.151-.271.338-.387.453-.13.13-.265.271-.114.53.15.258.667 1.102 1.43 1.781.981.873 1.809 1.144 2.067 1.273.258.13.409.108.559-.065.15-.172.644-.753.816-1.011.172-.258.344-.215.58-.129.236.086 1.503.709 1.761.838.258.129.43.193.493.301.065.108.065.625-.158 1.253z"/>
+        <path
+          d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984 0 1.763.459 3.486 1.332 5.002L2 22l5.127-1.34c1.464.798 3.116 1.218 4.88 1.219h.005c5.507 0 9.991-4.479 9.991-9.986 0-2.668-1.039-5.176-2.926-7.062A9.923 9.923 0 0 0 12.012 2zm5.38 14.343c-.223.628-1.303 1.202-1.792 1.258-.458.053-1.049.091-3.047-.694-2.559-1.006-4.209-3.627-4.337-3.799-.126-.172-1.039-1.385-1.039-2.64 0-1.256.657-1.874.893-2.128.236-.254.515-.318.687-.318.172 0 .344.002.493.009.157.007.368-.06.575.438.214.515.729 1.782.793 1.912.064.13.107.28.021.452-.086.172-.129.28-.258.43-.129.151-.271.338-.387.453-.13.13-.265.271-.114.53.15.258.667 1.102 1.43 1.781.981.873 1.809 1.144 2.067 1.273.258.13.409.108.559-.065.15-.172.644-.753.816-1.011.172-.258.344-.215.58-.129.236.086 1.503.709 1.761.838.258.129.43.193.493.301.065.108.065.625-.158 1.253z" />
       </svg>
       <span class="float-btn-tooltip">Chat on WhatsApp</span>
     </a>
 
     <a href="tel:+917203029826" class="float-btn float-call" aria-label="Call Nirala Engineers Now">
       <svg class="float-btn-icon" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+        <path
+          d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
       </svg>
       <span class="float-btn-tooltip">Call +91 72030 29826</span>
     </a>
   </div>
 
   <script src="app.js"></script>
+  <script>
+    function selectSpurImage(btn, src, caption) {
+      if (typeof window.switchMainProductImage === 'function') {
+        window.switchMainProductImage(btn, src);
+      } else {
+        const mainI = t.getElementById('mainProductImg');
+        if (mainImg && src) mainImg.src = src;
+        if (btn) {
+          document.querySelectorAll('.product-gallery-thumbs .product-thumb-item').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        }
+      }
+      const capEl = document.getElementById('spurStageCaption');
+      if (capEl && caption) capEl.textContent = caption;
+    }
+  </script>
 </body>
+
 </html>

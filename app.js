@@ -2562,6 +2562,17 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.product-gallery-thumbs .product-thumb-item').forEach((b, i) => {
         b.classList.toggle('active', i === idx);
       });
+      const spurCap = document.getElementById('spurStageCaption');
+      if (spurCap) {
+        const captions = [
+          'External Spur Gear · Straight Outer Teeth',
+          'Type A Spur Gear · Flat / Without-Boss',
+          'Type B Spur Gear · Single-Sided Boss (Hub)',
+          'Type C Spur Gear · Both-Side Boss (Double Hub)',
+          'Internal Spur Gear · Straight Inner Teeth'
+        ];
+        if (captions[idx]) spurCap.textContent = captions[idx];
+      }
     }
   };
 
@@ -2650,9 +2661,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const isLast = (i === product.parameters.length - 1);
         const borderStyle = isLast ? 'padding-bottom: 8px;' : 'border-bottom: 1px solid var(--ink-border); padding-bottom: 10px;';
         return `
-          <li style="${borderStyle} display: flex; justify-content: space-between; align-items: center;">
+          <li style="${borderStyle} display: flex; justify-content: space-between; align-items: center; gap: 14px;">
             <span style="color: var(--gold-light);">${param.key}:</span>
-            <span style="color: var(--paper); font-weight: 600;">${param.val}</span>
+            <span style="color: var(--paper); font-weight: 600; text-align: right;">${param.val}</span>
           </li>`;
       }).join('');
     }

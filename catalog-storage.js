@@ -142,10 +142,23 @@
   const NiralaStorage = {
     // 1. Get Products: Checks IDB -> localStorage -> static JSON
     async getProducts() {
+      const needsSpurRefresh = (list) => {
+        try {
+          if (localStorage.getItem('nirala_spur_v3') === '1') return false;
+          const spur = Array.isArray(list) ? list.find(p => p && p.link === 'spur-gear.html') : null;
+          if (!spur) return false;
+          const hasLegacyImg = typeof spur.image === 'string' && spur.image.includes('SPUR GEAR.jpeg');
+          const needsNewGallery = !Array.isArray(spur.images) || spur.images.length < 8;
+          return hasLegacyImg || needsNewGallery;
+        } catch (e) {
+          return false;
+        }
+      };
+
       // Step A: Check IndexedDB (always has newest user uploads with no size cap)
       try {
         const idbProducts = await idbGet(STORE_PRODUCTS, 'catalog');
-        if (Array.isArray(idbProducts) && idbProducts.length > 0) {
+        if (Array.isArray(idbProducts) && idbProducts.length > 0 && !needsSpurRefresh(idbProducts)) {
           return idbProducts;
         }
       } catch (e) {}
@@ -155,7 +168,7 @@
         const local = localStorage.getItem('nirala_products');
         if (local) {
           const parsed = JSON.parse(local);
-          if (Array.isArray(parsed) && parsed.length > 0) {
+          if (Array.isArray(parsed) && parsed.length > 0 && !needsSpurRefresh(parsed)) {
             // Populate IDB in background for future fast loads
             idbSet(STORE_PRODUCTS, 'catalog', parsed);
             return parsed;
@@ -169,6 +182,7 @@
         if (apiRes.ok) {
           const list = await apiRes.json();
           if (Array.isArray(list) && list.length > 0) {
+            try { localStorage.setItem('nirala_spur_v3', '1'); } catch (e) {}
             this.saveProducts(list, false);
             return list;
           }
@@ -181,6 +195,7 @@
         if (jsonRes.ok) {
           const list = await jsonRes.json();
           if (Array.isArray(list) && list.length > 0) {
+            try { localStorage.setItem('nirala_spur_v3', '1'); } catch (e) {}
             // Save to IDB & localStorage
             this.saveProducts(list, false);
             return list;

@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111418" />
+  <title>Product Specifications | Precision Gears | Nirala Engineers</title>
+  <meta name="description" content="Precision engineered industrial gear & transmission components by Nirala Engineers, Vadodara, Gujarat." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .dyn-hero-band {
+      padding: 50px 0 44px;
+      border-bottom: 1px solid var(--ink-border);
+      background: radial-gradient(circle at 82% 20%, rgba(216, 179, 93, 0.08) 0%, rgba(22, 27, 34, 0) 55%);
+    }
+
+    .dyn-hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .dyn-id-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 6px;
+      background: rgba(216, 179, 93, 0.14);
+      border: 1px solid rgba(216, 179, 93, 0.4);
+      color: var(--gold-light);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .dyn-cat-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(244, 241, 234, 0.06);
+      border: 1px solid var(--ink-border);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .dyn-detail-stage {
+      position: relative;
+      background: linear-gradient(145deg, rgba(22, 27, 34, 0.96), rgba(14, 17, 22, 0.99));
+      padding: 24px 24px 48px !important;
+    }
+
+    .dyn-detail-stage img {
+      border-radius: 10px;
+      max-height: 360px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .dyn-stage-caption {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      background: rgba(17, 20, 24, 0.9);
+      border: 1px solid rgba(216, 179, 93, 0.35);
+      color: var(--gold-light);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .dyn-overview-text {
+      color: var(--muted);
+      line-height: 1.8;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    /* Manufactured Sub-Types Section */
+    .dyn-types-section {
+      padding: 64px 0 36px;
+      border-top: 1px solid var(--ink-border);
+      background: linear-gradient(180deg, rgba(22, 27, 34, 0.4) 0%, rgba(15, 19, 25, 0.95) 100%);
+    }
+
+    .dyn-types-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .dyn-type-card {
+      background: var(--ink-surface);
+      border: 1px solid var(--ink-border);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .dyn-type-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-light);
+    }
+
+    .dyn-type-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dyn-type-num {
+      background: rgba(216, 179, 93, 0.14);
+      border: 1px solid rgba(216, 179, 93, 0.4);
+      color: var(--gold-light);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .dyn-type-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--paper);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .dyn-type-card h3 {
+      margin: 2px 0 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--paper);
+      line-height: 1.3;
+    }
+
+    .dyn-type-card p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--muted);
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+      flex: 1;
+    }
+
+    .dyn-type-cta {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(216, 179, 93, 0.4);
+      background: rgba(216, 179, 93, 0.1);
+      color: var(--gold-light);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+
+    .dyn-type-cta:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #111418;
+    }
+
+    /* Missing / Fallback state */
+    .dyn-not-found {
+      max-width: 640px;
+      margin: 40px auto;
+      padding: 44px 32px;
+      text-align: center;
+      background: var(--ink-surface);
+      border: 1px solid var(--ink-border);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius-md);
+    }
+
+    .dyn-not-found h2 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      color: var(--paper);
+    }
+
+    .dyn-not-found p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body data-dynamic-product-page="true">
+
+  <!-- Site Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav container">
+      <a href="index.html" class="brand" aria-label="Nirala Engineers Home">
+        <img src="images/ne logo 2026.jpeg" alt="Nirala Engineers Logo" class="brand-logo-img" />
+        <div class="brand-text-group">
+          <strong class="brand-name">NIRALA ENGINEERS</strong>
+          <div class="brand-sub">
+            <span class="since-tag">SINCE 1961</span>
+            <span class="brand-sub-dot">•</span>
+            <span class="brand-location">VADODARA</span>
+          </div>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-item has-dropdown">
+          <a href="company.html" class="nav-link">The Company <span class="arrow">▼</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="company.html#about">About Us</a></li>
+            <li><a href="company.html#history">History</a></li>
+            <li><a href="company.html#quality">Quality Policy</a></li>
+            <li><a href="company.html#jobs">Job Opportunities</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="process.html" class="nav-link">Production Process</a></li>
+        <li class="nav-item has-dropdown active">
+          <a href="products.html" class="nav-link">Products <span class="arrow">▼</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="spur-gear.html">Spur Gear</a></li>
+            <li><a href="helical-gear.html">Helical Gear</a></li>
+            <li><a href="sprockets.html">Sprockets</a></li>
+            <li><a href="timing-pulleys.html">Timing Pulleys</a></li>
+            <li><a href="rack-pinion.html">Rack &amp; Pinion</a></li>
+            <li><a href="worm-shaft.html">Worm Shaft</a></li>
+            <li><a href="worm-wheel.html">Worm Wheel</a></li>
+            <li><a href="splines.html">Splines</a></li>
+            <li><a href="bevel-gears.html">Bevel Gears</a></li>
+            <li><a href="spiral-bevel-gears.html">Spiral Bevel Gears</a></li>
+            <li><a href="internal-gear-cutting.html">Internal Gear Cutting</a></li>
+            <li><a href="teeth-grinding.html">Teeth Grinding</a></li>
+            <li><a href="ratchet-clutch.html">Ratchet &amp; Clutch</a></li>
+            <li><a href="gear-coupling.html">Gear Coupling</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a href="spares-machine-manufacturers.html" class="nav-link">Machine Spares</a></li>
+
+        <li class="nav-item has-dropdown">
+          <a href="gallery.html" class="nav-link">Gallery <span class="arrow">▼</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="gallery.html#photos">Photos</a></li>
+            <li><a href="gallery.html#videos">Videos</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a href="contact.html" class="nav-link">Contact Us</a></li>
+      </ul>
+
+      <a href="contact.html#quote" class="nav-cta">Request a Quote</a>
+    </div>
+  </header>
+
+  <main style="padding-top: 90px;" id="dynamicProductMain">
+    <!-- Hero Band -->
+    <section class="section section-alt dyn-hero-band">
+      <div class="container">
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--gold-light); margin-bottom: 14px; text-transform: uppercase;">
+          <a href="index.html">Home</a> / <a href="products.html">Products</a> / <span id="dynBreadcrumbTitle">Product</span>
+        </div>
+        <div class="dyn-hero-meta" id="dynHeroMeta">
+          <span class="dyn-id-pill" id="dynIdBadge">#--</span>
+          <span class="dyn-cat-pill" id="dynCategoryBadge">Precision Engineering</span>
+        </div>
+        <div class="section-heading" style="margin-bottom: 0; max-width: 840px;">
+          <h2 id="dynHeroTitle">Loading Product...</h2>
+          <p id="dynHeroDesc">Fetching technical specifications and component documentation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Not Found Panel (hidden unless product lookup fails) -->
+    <section class="section" id="dynNotFoundSection" style="display: none;">
+      <div class="container">
+        <div class="dyn-not-found">
+          <h2>Product Not Found</h2>
+          <p>The requested product entry could not be located in the active catalog. It may have been renamed or removed from the Admin Portal.</p>
+          <a href="products.html" class="product-item-cta" style="display: inline-flex; width: auto; padding: 14px 28px;">← Back to All Products</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Gallery & Specification Parameters -->
+    <section class="section" id="dynContentSection">
+      <div class="container">
+        <div class="product-detail-grid">
+          <div>
+            <div class="product-detail-img-box dyn-detail-stage">
+              <img id="mainProductImg" src="images/stage-1-inspection.jpg" alt="Precision Product by Nirala Engineers" onerror="this.onerror=null; this.src='images/stage-1-inspection.jpg'" />
+              <span class="dyn-stage-caption" id="dynStageCaption">Nirala Engineers · Precision Component</span>
+            </div>
+
+            <!-- Multi-Photo Gallery Thumbnails -->
+            <div class="product-gallery-thumbs" id="dynThumbsGrid" aria-label="Product Photo Gallery" style="display: none;"></div>
+
+            <div class="spares-group-card">
+              <h3>Technical Overview &amp; Manufacturing Scope</h3>
+              <p class="dyn-overview-text" id="dynOverviewText">
+                Precision manufactured to client drawings and industrial transmission requirements.
+              </p>
+              <div class="stage-tags-row" id="dynTagsRow" style="margin-top: 16px;"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="spares-group-card" style="border-top: 3px solid var(--gold);">
+              <h3 id="dynScopeTitle">Specification &amp; Customization Parameters</h3>
+              <p id="dynScopeDesc" style="color: var(--muted); font-size: 13.5px; margin-bottom: 20px; text-align: justify; hyphens: auto;">
+                Client customizable technical fields. Submit your drawing or required parameters for an exact quotation.
+              </p>
+
+              <ul id="dynParamsList" style="list-style: none; padding: 0; margin: 0 0 24px 0; display: grid; gap: 14px; font-family: var(--font-mono); font-size: 13px;"></ul>
+
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <a href="contact.html#quote" id="dynQuoteBtn" class="product-item-cta" style="width: 100%;">REQUEST QUOTE →</a>
+                <a href="https://wa.me/917203029826?text=Hello%20Nirala%20Engineers,%20I%20need%20a%20quotation." id="dynWhatsappBtn" class="whatsapp-outline-btn" target="_blank" rel="noopener noreferrer">
+                  FAST WHATSAPP INQUIRY <span class="wa-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manufactured Sub-Types Section (rendered dynamically if defined in Admin) -->
+    <section class="dyn-types-section" id="dynTypesSection" style="display: none;">
+      <div class="container">
+        <div class="section-heading" style="margin-bottom: 28px;">
+          <span class="eyebrow">Configurations &amp; Sub-Families</span>
+          <h2>Manufactured <em>Sub-Types &amp; Variants.</em></h2>
+          <p id="dynTypesSubtitle">Custom engineering variants engineered for specific torque, alignment, and mounting constraints.</p>
+        </div>
+        <div class="dyn-types-grid" id="dynTypesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Engineering Product Specifications Card & Capability Matrix -->
+    <section class="section" id="dynMatrixSection" style="padding-top: 24px;">
+      <div class="container">
+        <div class="product-specifications-container" style="margin-top: 0;">
+          <div class="product-spec-card">
+            <div class="product-spec-header">
+              <div class="product-spec-badge-row">
+                <span class="product-spec-badge-gold">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="display:inline-block; vertical-align:middle; margin-right:4px;"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07l14.14-14.14"/></svg>
+                  ENGINEERING SPECIFICATIONS
+                </span>
+                <span class="product-spec-badge-mono">OFFICIAL DIN / AGMA CAPABILITY MATRIX</span>
+              </div>
+              <h3 class="product-spec-title">Product <em>Specifications</em></h3>
+              <p class="product-spec-subtitle" id="dynMatrixSubtitle">Official manufacturing dimensions, pitch sizes, and metallurgy capability matrix.</p>
+            </div>
+
+            <div class="product-spec-table-wrap">
+              <table class="product-spec-table">
+                <thead>
+                  <tr>
+                    <th>TYPES OF GEARS</th>
+                    <th>DIMENSIONS</th>
+                    <th>PITCH SIZE</th>
+                    <th>MATERIAL</th>
+                  </tr>
+                </thead>
+                <tbody id="dynMatrixBody"></tbody>
+              </table>
+            </div>
+
+            <div class="product-spec-footer-bar">
+              <div class="product-spec-footer-note">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Custom dimensions, pitches, teeth hardening, and specialized materials engineered to client drawings.</span>
+              </div>
+              <a href="contact.html#quote" id="dynMatrixCta" class="product-spec-footer-cta">Inquire for Custom Specifications →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional Component Products & Alteration Services -->
+        <div class="alteration-services-card">
+          <div class="alteration-card-header">
+            <div class="alteration-badge-row">
+              <span class="alteration-badge-cyan">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="display:inline-block; vertical-align:middle; margin-right:4px;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                COMPONENT PRODUCTS &amp; ALTERATION SERVICES
+              </span>
+              <span class="alteration-badge-mono">TAILORED TO CLIENT SPECIFICATIONS</span>
+            </div>
+            <h3 class="alteration-title">
+              Additional Component Products &amp; <em>Alteration Services</em>
+            </h3>
+            <p class="alteration-subtitle">
+              Please inquire for pricing of additional component products or alteration services such as:
+            </p>
+          </div>
+
+          <div class="alteration-grid">
+            <div class="alteration-item">
+              <span class="alteration-diamond">❖</span>
+              <div class="alteration-text">
+                <h4>Hole patterns:</h4>
+                <p>Drilling, countersinking, spot facing, and radial tapping for set screws.</p>
+              </div>
+            </div>
+            <div class="alteration-item">
+              <span class="alteration-diamond">❖</span>
+              <div class="alteration-text">
+                <h4>Re-boring and/or counter-boring:</h4>
+                <p>Custom bore sizing, keyway broaching, and splitting (with or without hubs).</p>
+              </div>
+            </div>
+            <div class="alteration-item">
+              <span class="alteration-diamond">❖</span>
+              <div class="alteration-text">
+                <h4>Assembly:</h4>
+                <p>Assembly to other sprockets, hubs (Type B, Type C), taper-lock, and keyed shafts.</p>
+              </div>
+            </div>
+            <div class="alteration-item">
+              <span class="alteration-diamond">❖</span>
+              <div class="alteration-text">
+                <h4>Surface Finishing:</h4>
+                <p>Plating, blackening, teeth hardening, or precision surface and tooth grinding.</p>
+              </div>
+            </div>
+            <div class="alteration-item" style="grid-column: 1 / -1;">
+              <span class="alteration-diamond">❖</span>
+              <div class="alteration-text">
+                <h4>Special milling:</h4>
+                <p>Special milling for application assembly, lightening pockets, and debris removal.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="alteration-footer-cta">
+            <span>Please inquire for pricing of additional component products or custom alteration services. Fast turnaround to client drawings.</span>
+            <a href="contact.html#quote" class="alteration-btn">INQUIRE FOR ALTERATION SERVICES →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-col">
+          <div class="footer-brand" style="margin-bottom: 16px;">
+            <img src="images/ne logo 2026.jpeg" alt="Nirala Engineers Logo" class="footer-logo" />
+            <div class="brand-text">
+              <strong style="font-size: 18px; color: var(--paper);">NIRALA ENGINEERS</strong>
+              <span style="color: var(--gold-light); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;">PRECISION GEARS SINCE 1961</span>
+            </div>
+          </div>
+          <p style="font-size: 13px; color: var(--muted); line-height: 1.7;">
+            Pioneers in manufacturing precision gears, custom-built gearboxes, CNC components, and specialized machine spares for industrial machine manufacturers.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Quick Navigation</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="company.html">The Company</a></li>
+            <li><a href="process.html">Production Process</a></li>
+            <li><a href="products.html">Product Universe</a></li>
+            <li><a href="spares-machine-manufacturers.html">Machine Spares</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Product Universe</h5>
+          <ul>
+            <li><a href="spur-gear.html">Spur Gears</a></li>
+            <li><a href="helical-gear.html">Helical Gears</a></li>
+            <li><a href="sprockets.html">Sprockets</a></li>
+            <li><a href="timing-pulleys.html">Timing Pulleys</a></li>
+            <li><a href="rack-pinion.html">Rack &amp; Pinion</a></li>
+            <li><a href="worm-shaft.html">Worm Shaft &amp; Wheel</a></li>
+            <li><a href="bevel-gears.html">Bevel Gears</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Factory Address</h5>
+          <p style="font-size: 13px; color: var(--muted); line-height: 1.7;">
+            826, G.I.D.C. Makarpura Industrial Estate, Makarpura, Vadodara, Gujarat 390010, India.<br><br>
+            Phone: +91 72030 29826<br>
+            Email: niralagears@gmail.com
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© <span id="currentYearText">2026</span> Nirala Engineers. All Rights Reserved.</div>
+        <div>Established 1961 · Vadodara, Gujarat</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Action Buttons: WhatsApp & Direct Call -->
+  <div class="floating-actions" aria-label="Quick Contact Actions">
+    <a href="https://wa.me/917203029826?text=Hello%20Nirala%20Engineers,%20I%20have%20an%20enquiry%20regarding%20products."
+      class="float-btn float-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg class="float-btn-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984 0 1.763.459 3.486 1.332 5.002L2 22l5.127-1.34c1.464.798 3.116 1.218 4.88 1.219h.005c5.507 0 9.991-4.479 9.991-9.986 0-2.668-1.039-5.176-2.926-7.062A9.923 9.923 0 0 0 12.012 2zm5.38 14.343c-.223.628-1.303 1.202-1.792 1.258-.458.053-1.049.091-3.047-.694-2.559-1.006-4.209-3.627-4.337-3.799-.126-.172-1.039-1.385-1.039-2.64 0-1.256.657-1.874.893-2.128.236-.254.515-.318.687-.318.172 0 .344.002.493.009.157.007.368-.06.575.438.214.515.729 1.782.793 1.912.064.13.107.28.021.452-.086.172-.129.28-.258.43-.129.151-.271.338-.387.453-.13.13-.265.271-.114.53.15.258.667 1.102 1.43 1.781.981.873 1.809 1.144 2.067 1.273.258.13.409.108.559-.065.15-.172.644-.753.816-1.011.172-.258.344-.215.58-.129.236.086 1.503.709 1.761.838.258.129.43.193.493.301.065.108.065.625-.158 1.253z"/>
+      </svg>
+      <span class="float-btn-tooltip">Chat on WhatsApp</span>
+    </a>
+
+    <a href="tel:+917203029826" class="float-btn float-call" aria-label="Call Nirala Engineers Now">
+      <svg class="float-btn-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+      </svg>
+      <span class="float-btn-tooltip">Call +91 72030 29826</span>
+    </a>
+  </div>
+
+  <script src="catalog-storage.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (async function renderDynamicProductPage() {
+      const esc = (str) => String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+      const params = new URLSearchParams(window.location.search);
+      const qId = params.get('id') || '';
+      const qSlug = params.get('slug') || '';
+      const qLink = params.get('link') || '';
+      const pathFile = decodeURIComponent((window.location.pathname || '').split('/').pop() || '');
+
+      let products = [];
+      if (window.NiralaStorage && typeof window.NiralaStorage.getProducts === 'function') {
+        try { products = await window.NiralaStorage.getProducts(); } catch (e) {}
+      }
+      if (!Array.isArray(products) || products.length === 0) {
+        try {
+          const r = await fetch('/api/products', { cache: 'no-store' });
+          if (r.ok) products = await r.json();
+        } catch (e) {}
+      }
+      if (!Array.isArray(products) || products.length === 0) {
+        try {
+          const r = await fetch('data/products.json', { cache: 'no-store' });
+          if (r.ok) products = await r.json();
+        } catch (e) {}
+      }
+
+      let product = null;
+      if (Array.isArray(products) && products.length > 0) {
+        if (window.NiralaStorage && typeof window.NiralaStorage.findProductByTarget === 'function') {
+          product = window.NiralaStorage.findProductByTarget(products, { id: qId, slug: qSlug, link: qLink, pathFile });
+        } else {
+          const slugify = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          const normPath = pathFile.toLowerCase();
+          product =
+            (qId && products.find(p => p && String(p.id || '').toLowerCase() === qId.toLowerCase())) ||
+            (qSlug && products.find(p => p && (slugify(p.slug || p.title) === qSlug.toLowerCase() || (p.link || '').toLowerCase().includes(qSlug.toLowerCase())))) ||
+            (normPath && normPath !== 'product.html' && normPath !== 'product' &&
+              products.find(p => p && ((p.link || '').toLowerCase() === normPath || (slugify(p.title) + '.html') === normPath)));
+        }
+      }
+
+      if (!product) {
+        document.title = 'Product Not Found | Nirala Engineers';
+        document.getElementById('dynHeroTitle').textContent = 'Product Not Found';
+        document.getElementById('dynHeroDesc').textContent = 'We could not find the requested catalog entry.';
+        document.getElementById('dynBreadcrumbTitle').textContent = 'Not Found';
+        document.getElementById('dynContentSection').style.display = 'none';
+        document.getElementById('dynMatrixSection').style.display = 'none';
+        document.getElementById('dynTypesSection').style.display = 'none';
+        document.getElementById('dynNotFoundSection').style.display = 'block';
+        return;
+      }
+
+      const title = product.title || 'Custom Product';
+      const idLabel = product.id || '#Custom';
+      const catLabel = product.categoryLabel || product.category || 'Precision Engineering';
+
+      document.title = `${title} | Precision Gears | Nirala Engineers`;
+      document.getElementById('dynBreadcrumbTitle').textContent = title;
+      document.getElementById('dynIdBadge').textContent = idLabel;
+      document.getElementById('dynCategoryBadge').textContent = catLabel;
+      document.getElementById('dynHeroTitle').innerHTML = `${esc(title)}.`;
+      document.getElementById('dynHeroDesc').textContent = product.description || 'Precision industrial gear and transmission component by Nirala Engineers.';
+      document.getElementById('dynStageCaption').textContent = `${title} · ${catLabel}`;
+
+      // Main photo & gallery
+      const gallery = (Array.isArray(product.images) && product.images.length > 0)
+        ? product.images.filter(Boolean)
+        : (product.image ? [product.image] : ['images/stage-1-inspection.jpg']);
+
+      const mainImg = document.getElementById('mainProductImg');
+      mainImg.src = gallery[0];
+      mainImg.alt = `${title} by Nirala Engineers`;
+      window.__activeProductGallery = gallery;
+
+      const thumbsGrid = document.getElementById('dynThumbsGrid');
+      if (gallery.length > 1) {
+        thumbsGrid.style.display = '';
+        thumbsGrid.innerHTML = gallery.map((src, idx) => `
+          <button type="button" class="product-thumb-item ${idx === 0 ? 'active' : ''}" onclick="switchMainProductImageByIndex(${idx})" onmouseover="switchMainProductImageByIndex(${idx})" title="${esc(title)} Photo #${idx + 1}">
+            <img src="${esc(src)}" alt="${esc(title)} View #${idx + 1}" onerror="this.onerror=null; this.src='images/stage-1-inspection.jpg'" />
+          </button>
+        `).join('');
+      } else {
+        thumbsGrid.style.display = 'none';
+      }
+
+      // Overview & Tags
+      document.getElementById('dynOverviewText').textContent =
+        product.description || 'Precision machined to exact industrial drawings, DIN / AGMA quality classes, and OEM operational requirements.';
+
+      const tagsRow = document.getElementById('dynTagsRow');
+      const tags = Array.isArray(product.tags) && product.tags.length > 0
+        ? product.tags
+        : ['PRECISION MACHINED', 'CUSTOM SPECIFICATIONS', 'INDUSTRIAL QUALITY'];
+      tagsRow.innerHTML = tags.map(t => `<span class="stage-tag-pill">${esc(t)}</span>`).join('');
+
+      // Specification Parameters Card
+      document.getElementById('dynScopeTitle').textContent =
+        product.scopeBadge && product.scopeBadge !== 'SPECIFICATION & CUSTOMIZATION PARAMETERS'
+          ? product.scopeBadge
+          : 'Specification & Customization Parameters';
+      document.getElementById('dynScopeDesc').textContent =
+        product.scopeDescription || `Client customizable technical fields for ${title}. Submit your drawing or required parameters for an exact quotation.`;
+
+      const paramsList = Array.isArray(product.parameters) && product.parameters.length > 0
+        ? product.parameters
+        : [
+            { key: 'MODULE / PITCH', val: 'DEPENDS ON REQUIREMENT' },
+            { key: 'DIMENSIONS', val: 'DEPENDS ON REQUIREMENT' },
+            { key: 'MATERIAL', val: 'DEPENDS ON REQUIREMENT' },
+            { key: 'HEAT TREATMENT', val: 'DEPENDS ON REQUIREMENT' }
+          ];
+
+      document.getElementById('dynParamsList').innerHTML = paramsList.map((p, idx) => {
+        const border = idx < paramsList.length - 1 ? 'border-bottom: 1px solid var(--ink-border); padding-bottom: 10px;' : 'padding-bottom: 8px;';
+        return `
+          <li style="${border} display: flex; justify-content: space-between; align-items: center; gap: 14px;">
+            <span style="color: var(--gold-light);">${esc(p.key)}:</span>
+            <span style="color: var(--paper); font-weight: 600; text-align: right;">${esc(p.val)}</span>
+          </li>`;
+      }).join('');
+
+      const quoteBtn = document.getElementById('dynQuoteBtn');
+      const quoteUrl = `contact.html?type=${encodeURIComponent(title)}#quote`;
+      quoteBtn.href = quoteUrl;
+      quoteBtn.textContent = `REQUEST QUOTE FOR ${title.toUpperCase()} →`;
+
+      const waBtn = document.getElementById('dynWhatsappBtn');
+      waBtn.href = `https://wa.me/917203029826?text=${encodeURIComponent(`Hello Nirala Engineers, I need a quotation for ${title}.`)}`;
+
+      // Manufactured Sub-Types Section
+      const types = Array.isArray(product.manufacturedTypes) ? product.manufacturedTypes.filter(t => t && t.title) : [];
+      if (types.length > 0) {
+        const sec = document.getElementById('dynTypesSection');
+        sec.style.display = 'block';
+        document.getElementById('dynTypesGrid').innerHTML = types.map(t => `
+          <article class="dyn-type-card">
+            <div class="dyn-type-card-top">
+              <span class="dyn-type-num">${esc(t.num || 'VARIANT')}</span>
+              ${t.badge ? `<span class="dyn-type-badge">${esc(t.badge)}</span>` : ''}
+            </div>
+            <h3>${esc(t.title)}</h3>
+            <p>${esc(t.desc || '')}</p>
+            ${Array.isArray(t.tags) && t.tags.length > 0 ? `<div class="stage-tags-row">${t.tags.map(tag => `<span class="stage-tag-pill">${esc(tag)}</span>`).join('')}</div>` : ''}
+            <a href="${esc(t.link || quoteUrl)}" class="dyn-type-cta">Inquire: ${esc(t.title)} →</a>
+          </article>
+        `).join('');
+      }
+
+      // Capability Matrix
+      const matrix = product.matrix || {};
+      const dims = matrix.dimensions || 'DEPENDS ON REQUIREMENT';
+      const pitch = matrix.pitchSize || 'DEPENDS ON REQUIREMENT';
+      const matsHeader = matrix.materialsHeader || 'Official metallurgy & material options:';
+      const mats = Array.isArray(matrix.materials) && matrix.materials.length > 0
+        ? matrix.materials
+        : ['Carbon Steel', 'Alloy Steel', 'Cast Iron / Ductile Iron', 'Non-Ferrous Bronze / Aluminium', 'Engineering Plastics'];
+
+      document.getElementById('dynMatrixSubtitle').textContent = `Official manufacturing dimensions, pitch sizes, and metallurgy capability matrix for ${title}.`;
+      document.getElementById('dynMatrixCta').href = quoteUrl;
+      document.getElementById('dynMatrixBody').innerHTML = `
+        <tr>
+          <td class="col-gear"><span class="product-spec-gear-name">${esc(title.toUpperCase())}</span></td>
+          <td class="col-dim"><span class="product-spec-val-text">${esc(dims)}</span></td>
+          <td class="col-pitch"><span class="product-spec-val-text">${esc(pitch).replace(/;\s*/g, ';<br>')}</span></td>
+          <td class="col-mat">
+            ${matsHeader ? `<div style="font-weight: 600; color: #38bdf8; margin-bottom: 6px;">${esc(matsHeader)}</div>` : ''}
+            <ul class="spec-materials-list">
+              ${mats.map(m => `<li><span class="spec-bullet">•</span> ${esc(m)}</li>`).join('')}
+            </ul>
+          </td>
+        </tr>
+      `;
+    })();
+  </script>
+</body>
+</html>

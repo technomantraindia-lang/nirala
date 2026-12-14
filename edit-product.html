@@ -1269,8 +1269,11 @@
       document.title = `Edit ${p.title} | Nirala Engineers`;
 
       const liveBtn = document.getElementById('viewLivePageBtn');
-      if (p.link) {
-        liveBtn.href = p.link;
+      const liveHref = (window.NiralaStorage && typeof window.NiralaStorage.getProductPageUrl === 'function')
+        ? window.NiralaStorage.getProductPageUrl(p)
+        : (p.link || '');
+      if (liveHref) {
+        liveBtn.href = liveHref;
         liveBtn.style.display = 'inline-flex';
       } else {
         liveBtn.style.display = 'none';
@@ -1672,12 +1675,23 @@
 
       const existing = (currentProductIndex >= 0 && currentProductIndex < allProducts.length ? allProducts[currentProductIndex] : {});
       const autoId = existing.id || '#' + String(currentProductIndex + 1).padStart(2, '0');
-      const autoLink = existing.link || (title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.html');
+      const productSlug = window.NiralaStorage
+        ? window.NiralaStorage.slugify(title)
+        : title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      const existingFile = String(existing.link || '').split('?')[0].split('#')[0].split('/').pop().toLowerCase();
+      const isBuiltInStatic = Boolean(
+        existingFile && window.NiralaStorage && window.NiralaStorage.BUILT_IN_PRODUCT_PAGES &&
+        window.NiralaStorage.BUILT_IN_PRODUCT_PAGES.has(existingFile)
+      );
+      const autoLink = isBuiltInStatic
+        ? existing.link
+        : `product.html?slug=${encodeURIComponent(productSlug)}&id=${encodeURIComponent(autoId)}`;
       const primaryImage = (productImages.length > 0 ? productImages[0] : (existing.image || 'images/stage-1-inspection.jpg'));
 
       const productObj = {
         ...existing,
         id: autoId,
+        slug: isBuiltInStatic ? (existing.slug || productSlug) : productSlug,
         title,
         category,
         categoryLabel: category.charAt(0).toUpperCase() + category.slice(1),

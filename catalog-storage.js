@@ -475,7 +475,92 @@
       return { products, spares, gallery };
     },
 
-    // 11. Image Compression Utility
+    // 11. Built-in Product Pages & Smart URL Routing Helpers
+    BUILT_IN_PRODUCT_PAGES: new Set([
+      'spur-gear.html',
+      'helical-gear.html',
+      'sprockets.html',
+      'timing-pulleys.html',
+      'rack-pinion.html',
+      'worm-shaft.html',
+      'worm-wheel.html',
+      'splines.html',
+      'bevel-gears.html',
+      'spiral-bevel-gears.html',
+      'internal-gear-cutting.html',
+      'teeth-grinding.html',
+      'ratchet-clutch.html',
+      'gear-coupling.html'
+    ]),
+
+    slugify(text) {
+      return String(text || '')
+        .toLowerCase()
+        .replace(/&/g, ' and ')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'custom-product';
+    },
+
+    getProductSlug(product) {
+      if (!product) return 'custom-product';
+      if (product.slug) return this.slugify(product.slug);
+      const rawLink = String(product.link || '').split('?')[0].split('#')[0].split('/').pop();
+      if (rawLink && rawLink.endsWith('.html') && rawLink !== 'product.html') {
+        return this.slugify(rawLink.replace(/\.html$/i, ''));
+      }
+      if (product.link && product.link.includes('slug=')) {
+        try {
+          const u = new URL(product.link, 'http://localhost');
+          const s = u.searchParams.get('slug');
+          if (s) return this.slugify(s);
+        } catch (e) {}
+      }
+      return this.slugify(product.title || product.id || 'custom-product');
+    },
+
+    getProductPageUrl(product) {
+      if (!product) return 'products.html';
+      const rawFile = String(product.link || '').split('?')[0].split('#')[0].split('/').pop().toLowerCase();
+      if (rawFile && this.BUILT_IN_PRODUCT_PAGES.has(rawFile)) {
+        return product.link;
+      }
+      const slug = this.getProductSlug(product);
+      const idParam = product.id ? `&id=${encodeURIComponent(product.id)}` : '';
+      return `product.html?slug=${encodeURIComponent(slug)}${idParam}`;
+    },
+
+    findProductByTarget(list, { id = '', slug = '', link = '', pathFile = '' } = {}) {
+      if (!Array.isArray(list) || list.length === 0) return null;
+      const norm = (s) => String(s || '').trim().toLowerCase();
+      const normId = norm(id);
+      const normSlug = norm(slug);
+      const normLink = norm(link).split('?')[0].split('#')[0].split('/').pop();
+      const normPath = norm(pathFile).split('?')[0].split('#')[0];
+
+      if (normId) {
+        const byId = list.find(p => p && norm(p.id) === normId);
+        if (byId) return byId;
+      }
+      if (normSlug) {
+        const bySlug = list.find(p => p && (
+          this.getProductSlug(p) === normSlug ||
+          this.slugify(p.title) === normSlug ||
+          norm(p.link).split('?')[0].replace(/\.html$/, '') === normSlug
+        ));
+        if (bySlug) return bySlug;
+      }
+      const targetFile = normLink || (normPath && normPath !== 'product.html' && normPath !== 'product' ? normPath : '');
+      if (targetFile) {
+        const fileSlug = this.slugify(targetFile.replace(/\.html$/i, ''));
+        return list.find(p => p && (
+          norm(p.link).split('?')[0] === targetFile ||
+          this.getProductSlug(p) === fileSlug
+        )) || null;
+      }
+      return null;
+    },
+
+    // 12. Image Compression Utility
     compressImage: compressImage
   };
 

@@ -211,6 +211,26 @@ const server = http.createServer(async (req, res) => {
     filePath = filePath + '.html';
   }
 
+  // Fallback for dynamically created product pages (e.g. /tester.html or clean product slug)
+  if (!fs.existsSync(filePath)) {
+    const cleanName = path.basename(pathname);
+    const dynamicProductTemplate = path.join(PUBLIC_DIR, 'product.html');
+    if (fs.existsSync(dynamicProductTemplate)) {
+      const products = readJson('products.json', []);
+      const normReq = cleanName.toLowerCase();
+      const normReqSlug = normReq.replace(/\.html$/i, '');
+      const matchesCatalogProduct = Array.isArray(products) && products.some(p => {
+        if (!p) return false;
+        const pLink = String(p.link || '').split('?')[0].split('#')[0].split('/').pop().toLowerCase();
+        const pSlug = String(p.slug || p.title || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        return pLink === normReq || (pSlug && (pSlug === normReqSlug || `${pSlug}.html` === normReq));
+      });
+      if (matchesCatalogProduct || /^\/[a-z0-9][a-z0-9-]*\.html$/i.test(pathname)) {
+        filePath = dynamicProductTemplate;
+      }
+    }
+  }
+
   if (!fs.existsSync(filePath)) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     return res.end(`404 Not Found: ${pathname}`);

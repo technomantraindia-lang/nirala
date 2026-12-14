@@ -885,7 +885,7 @@ window.viewHelicalPhoto = function(imgSrc, thumbIndex) {
 document.addEventListener('DOMContentLoaded', () => {
   try {
     const urlParams = new URLSearchParams(window.location.search);
-    const typeParam = urlParams.get('type');
+    const typeParam = urlParams.get('type') || urlParams.get('product');
     const subjectParam = urlParams.get('subject');
     
     const subjectSelect = document.getElementById('userSubject');
@@ -2512,23 +2512,49 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (Array.isArray(list) && list.length > 0) {
+        const BUILT_IN_PAGES = new Set([
+          'spur-gear.html', 'helical-gear.html', 'sprockets.html', 'timing-pulleys.html',
+          'rack-pinion.html', 'worm-shaft.html', 'worm-wheel.html', 'splines.html',
+          'bevel-gears.html', 'spiral-bevel-gears.html', 'internal-gear-cutting.html',
+          'teeth-grinding.html', 'ratchet-clutch.html', 'gear-coupling.html'
+        ]);
+        const escHtml = (v) => String(v == null ? '' : v)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+        const resolveLink = (item) => {
+          if (window.NiralaStorage && typeof window.NiralaStorage.getProductPageUrl === 'function') {
+            return window.NiralaStorage.getProductPageUrl(item);
+          }
+          const rawFile = String(item.link || '').split('?')[0].split('#')[0].split('/').pop().toLowerCase();
+          if (rawFile && BUILT_IN_PAGES.has(rawFile)) return item.link;
+          const slug = String(item.slug || item.title || item.id || 'custom-product')
+            .toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+          return `product.html?slug=${encodeURIComponent(slug)}${item.id ? '&id=' + encodeURIComponent(item.id) : ''}`;
+        };
+
         grid.innerHTML = list.map((item, index) => {
-          const idTag = item.id || '#' + String(index + 1).padStart(2, '0');
-          const catLabel = item.categoryLabel || (item.category ? item.category.charAt(0).toUpperCase() + item.category.slice(1) : 'Precision');
-          const tagsHtml = (item.tags || []).map(t => `<span class="stage-tag-pill">${t}</span>`).join('\n                ');
-          const link = item.link || 'spur-gear.html';
+          const idTag = escHtml(item.id || '#' + String(index + 1).padStart(2, '0'));
+          const catLabel = escHtml(item.categoryLabel || (item.category ? item.category.charAt(0).toUpperCase() + item.category.slice(1) : 'Precision'));
+          const tagsHtml = (item.tags || []).map(t => `<span class="stage-tag-pill">${escHtml(t)}</span>`).join('\n                ');
+          const link = escHtml(resolveLink(item));
+          const titleEsc = escHtml(item.title || 'Custom Product');
+          const descEsc = escHtml(item.description || '');
+          const rfqLink = `contact.html?type=${encodeURIComponent(item.title || 'Custom Gear')}#quote`;
           return `
-          <article class="product-item-card reveal" data-category="${item.category || 'cylindrical'}" data-title="${item.title}">
+          <article class="product-item-card reveal" data-category="${escHtml(item.category || 'cylindrical')}" data-title="${titleEsc}">
             <div class="product-card-top-bar">
               <span class="product-index-tag">${idTag}</span>
               <span class="product-category-chip">${catLabel}</span>
             </div>
             <div class="product-item-img-wrap">
-              <img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.onerror=null; this.src='images/stage-1-inspection.jpg'" />
+              <img src="${escHtml(item.image || 'images/stage-1-inspection.jpg')}" alt="${titleEsc}" loading="lazy" onerror="this.onerror=null; this.src='images/stage-1-inspection.jpg'" />
             </div>
             <div class="product-item-body">
-              <h3>${item.title}</h3>
-              <p>${item.description}</p>
+              <h3>${titleEsc}</h3>
+              <p>${descEsc}</p>
               <div class="stage-tags-row">
                 ${tagsHtml}
               </div>
@@ -2537,11 +2563,29 @@ document.addEventListener('DOMContentLoaded', () => {
                   <span>EXPLORE PRODUCT</span>
                   <span class="cta-arrow">→</span>
                 </a>
-                <a href="contact.html#quote" class="product-quote-cta">Quick RFQ ↗</a>
+                <a href="${rfqLink}" class="product-quote-cta">Quick RFQ ↗</a>
               </div>
             </div>
           </article>`;
         }).join('\n');
+
+        // Keep total results label & category filter counts accurate with newly added products
+        const totalEl = document.querySelector('.products-results-count');
+        if (totalEl) {
+          totalEl.innerHTML = `Showing <strong id="productCountVal">${list.length}</strong> of ${list.length} precision families`;
+        }
+        const catCounts = { all: list.length, cylindrical: 0, 'right-angle': 0, transmission: 0, precision: 0 };
+        list.forEach(p => {
+          const c = (p && p.category) ? p.category.toLowerCase() : '';
+          if (Object.prototype.hasOwnProperty.call(catCounts, c)) catCounts[c]++;
+        });
+        productFilterPills.forEach(pill => {
+          const cat = pill.getAttribute('data-category');
+          const badge = pill.querySelector('.filter-count-badge');
+          if (badge && Object.prototype.hasOwnProperty.call(catCounts, cat)) {
+            badge.textContent = catCounts[cat];
+          }
+        });
 
         productCards = document.querySelectorAll('#productCardsGrid .product-item-card');
         filterProductCatalog();
@@ -2592,6 +2636,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Dynamic Product Detail Page Hydration (Spur Gear, Helical Gear, etc.)
   async function hydrateProductDetailPage() {
+    if (document.body.getAttribute('data-dynamic-product-page') === 'true') return;
     const detailGrid = document.querySelector('.product-detail-grid');
     if (!detailGrid) return;
 

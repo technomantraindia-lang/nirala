@@ -1904,7 +1904,7 @@
               ${(item.tags || []).slice(0, 4).map(t => `<span class="item-tag">${escapeHtml(t)}</span>`).join('')}
             </div>
             <div class="item-card-footer">
-              <a href="${escapeHtml(item.link || 'products.html')}" target="_blank" class="item-card-link">View Page ↗</a>
+              <a href="${escapeHtml((window.NiralaStorage && window.NiralaStorage.getProductPageUrl) ? window.NiralaStorage.getProductPageUrl(item) : (item.link || 'products.html'))}" target="_blank" class="item-card-link">View Page ↗</a>
               <div class="item-card-actions">
                 <a href="edit-product.html?index=${realIndex}" class="admin-btn admin-btn-primary admin-btn-sm">✏️ Edit</a>
                 <button type="button" class="admin-btn admin-btn-danger admin-btn-sm" onclick="deleteProduct(${realIndex})">🗑️</button>
